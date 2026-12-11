@@ -43,7 +43,7 @@ def save(inventory):
         json.dump(inventory, file, indent=4)
 
 
-def load(inventory):
+def load():
     """Return the inventory from a JSON file"""
     filepath = input("File path: ")
     with open(filepath, "r") as file:
@@ -69,7 +69,7 @@ def main():
         elif command == "save":
             save(inventory)
         elif command == "load":
-            inventory = load(inventory)
+            inventory = load()
         elif command == "exit":
             running = False
             print("Exiting...")
