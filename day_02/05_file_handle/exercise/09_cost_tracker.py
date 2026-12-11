@@ -25,16 +25,17 @@ def save(expenses):
     """Save the expenses in a text file"""
 
 
-def load(expenses):
+def load():
     """Return the list of expenses from a text file"""
     return []
+
 
 def main():
     running = True
     current_expenses = []
 
     while running:
-        command = input("Command: ")
+        command = input("Command: ").strip().lower()
         if command == "spend":
             spend(current_expenses)
         elif command == "refund":
@@ -44,7 +45,7 @@ def main():
         elif command == "save":
             save(current_expenses)
         elif command == "load":
-            current_expenses = load(current_expenses)
+            current_expenses = load()
         elif command == "exit":
             running = False
 

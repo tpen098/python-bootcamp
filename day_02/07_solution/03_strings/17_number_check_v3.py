@@ -1,7 +1,7 @@
 # Ask the user for an input
 user_input = input("Enter number: ")
 
-user_input = user_input.replace(" ", "")
+user_input = user_input.strip()
 user_input = user_input.replace(",", "")
 
 if user_input.isnumeric():

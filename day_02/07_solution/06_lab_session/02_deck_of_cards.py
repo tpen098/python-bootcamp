@@ -26,8 +26,9 @@ def show(deck):
 
 
 def add_top(deck, other):
-    for card in other:
-        deck.insert(0, card)
+    # Insert in order so the cards in other keep their order
+    for index, card in enumerate(other):
+        deck.insert(index, card)
 
 
 def add_bottom(deck: list[str], other: list[str]):

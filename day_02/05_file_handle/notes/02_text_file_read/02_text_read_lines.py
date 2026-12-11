@@ -1,2 +1,2 @@
 with open("test.txt", "r") as file:
-    file_contents = file.read()
+    file_contents = file.readlines()

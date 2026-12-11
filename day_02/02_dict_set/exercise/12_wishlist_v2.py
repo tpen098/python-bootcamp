@@ -1,10 +1,12 @@
 # TODO: Fill in the details of the items you plan to buy
-order = {
-    "Name": ...,
-    "Info": ...,
-}
+wishlist = [
+    {
+        "Name": ...,
+        "Info": ...,
+    },
+]
 
-# TODO: Print the item details in the following format (for each order):
+# TODO: Print the item details in the following format (for each item):
 """
 Order:
 	Name: item name
