@@ -15,7 +15,7 @@ wishlist = [
 
 for order in wishlist:
     print("Order:")
-    print("\t Item:", order['Name'])
+    print("\t Name:", order['Name'])
     print("\t Info:", order['Info'])
     print("\t Price:", order['Price'])
     print("\t Stock:", order['Stock'])
