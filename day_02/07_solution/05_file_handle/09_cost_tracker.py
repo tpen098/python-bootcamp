@@ -36,12 +36,13 @@ def load():
         print(f"Loaded expenses from expenses.txt")
         return [float(line) for line in file.read().splitlines()]
 
+
 def main():
     running = True
     current_expenses = []
 
     while running:
-        command = input("Command: ")
+        command = input("Command: ").strip().lower()
         if command == "spend":
             spend(current_expenses)
         elif command == "refund":

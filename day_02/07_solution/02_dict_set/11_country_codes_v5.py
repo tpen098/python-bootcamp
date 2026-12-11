@@ -10,5 +10,10 @@ country_codes = {
 country_code = input("Enter country code: ")
 print(country_codes.get(country_code, "Unknown"))
 
-print("Keys:\t", country_codes.keys())
-print("Values:\t", country_codes.keys())
+# Print all codes
+for code in country_codes.keys():
+    print(code)
+
+# Print all countries
+for country in country_codes.values():
+    print(country)
