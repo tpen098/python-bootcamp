@@ -1,6 +1,6 @@
 student_records = {
-	"Juan": 70,
-	"Maria": 98,
+    "Juan": 70,
+    "Maria": 98,
     "Joseph": 81,
     "Elise": 80,
 }

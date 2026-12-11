@@ -37,7 +37,7 @@ def save(inventory):
     """Save the inventory to a JSON file"""
 
 
-def load(inventory):
+def load():
     """Return the inventory from a JSON file"""
     return []
 
@@ -62,7 +62,7 @@ def main():
         elif command == "save":
             save(inventory)
         elif command == "load":
-            inventory = load(inventory)
+            inventory = load()
         elif command == "exit":
             running = False
             print("Exiting...")
