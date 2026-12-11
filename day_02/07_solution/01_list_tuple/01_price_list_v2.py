@@ -12,5 +12,5 @@ prices[-1] //= 2
 
 # Print the first, third, and last item again to see new price
 print("New Price:", prices[0])
-print("Item Price:", prices[2])
-print("Item Price:", prices[-1])
+print("New Price:", prices[2])
+print("New Price:", prices[-1])

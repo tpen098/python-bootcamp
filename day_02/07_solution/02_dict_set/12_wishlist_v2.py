@@ -1,4 +1,4 @@
-# Fill in the details of the item you plan to buy
+# Fill in the details of the items you plan to buy
 wishlist = [
     {
         'Name': 'Smartphone',
@@ -20,7 +20,7 @@ wishlist = [
     },
 ]
 
-# Print the item details in the following format:
+# Print the item details in the following format (for each item):
 for order in wishlist:
     print("Order:")
     for key, value in order.items():

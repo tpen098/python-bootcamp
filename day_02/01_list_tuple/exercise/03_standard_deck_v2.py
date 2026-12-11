@@ -4,8 +4,7 @@ cards = []
 
 # TODO: Create every possible pairing of ranks and suits
 #   And add it to the empty list of cards
-""" 
-
+"""
     A of Hearts
     2 of Hearts
     3 of Hearts

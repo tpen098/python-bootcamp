@@ -61,7 +61,7 @@ def playlist_app():
     """
     playlist = []
     while True:
-        print("\nCommands: add, remove, play, show, save, load, quit")
+        print("\nCommands: add, remove, play, show, save, load, exit")
         user_choice = input("Select command: ").strip().lower()
 
         if user_choice == "add":
@@ -86,7 +86,7 @@ def playlist_app():
             filepath = input("Enter filename to load from: ").strip()
             playlist = load(filepath)
 
-        elif user_choice == "quit":
+        elif user_choice == "exit":
             print("Exiting playlist app...")
             break
 

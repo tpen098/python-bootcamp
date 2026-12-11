@@ -1,2 +1,2 @@
-text = 'left aligned'
-print(f"|{text:<30}|")
+text = 'right aligned'
+print(f"|{text:>30}|")

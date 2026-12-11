@@ -16,10 +16,13 @@ def remove(inventory):
 def read(inventory):
     """TODO:
         Ask for item index (int)
-                Show item in that index in inventory
+        Show item in that index in inventory
     """
+
+
 def show(inventory):
     """TODO: Print items line-by-line"""
+
 
 def main():
     """Created to test functions"""
