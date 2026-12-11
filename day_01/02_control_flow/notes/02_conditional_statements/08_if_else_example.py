@@ -1,4 +1,4 @@
-balance = 150
+balance = int(input("Balance: "))
 price = 200
 
 if balance >= price:

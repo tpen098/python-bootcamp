@@ -6,4 +6,4 @@ password_input = input("Please provide password: ")
 
 # Notify user if password is valid
 correct_password_given = password_input == correct_password
-print("Access:", correct_password_given)
+print(correct_password_given)

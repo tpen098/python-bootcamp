@@ -1,5 +1,5 @@
-money = float(input("Enter money: "))
-stock = int(input("Enter stock: "))
+money = float(input("Money: "))
+stock = int(input("Stock: "))
 
 if money >= 100 and stock > 0:
     print("You can buy the item!")

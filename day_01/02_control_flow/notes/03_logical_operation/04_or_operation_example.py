@@ -1,3 +1,3 @@
-response = input("Continue? ")
-if response == "yes" or response == "YES":
+user = input("Continue? ")
+if user == "yes" or user == "YES":
     print("We will continue!")

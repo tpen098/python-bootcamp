@@ -5,8 +5,8 @@ def positive_input():
         try:
             number = int(number)
 
-            if number < 0:
-                raise ValueError("Number cannot be negative.")
+            if number <= 0:
+                raise ValueError("Number must be greater than zero.")
 
             return number
 
@@ -14,5 +14,4 @@ def positive_input():
             print("Please enter a positive number.")
 
 
-positive_input()
 print("Entered:", positive_input())

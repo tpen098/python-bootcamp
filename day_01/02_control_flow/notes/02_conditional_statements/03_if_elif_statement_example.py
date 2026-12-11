@@ -1,4 +1,4 @@
-battery = int(input("Battery percentage: "))
+battery = int(input("Battery: "))
 
 if battery >= 80:
     print("Full Battery")
