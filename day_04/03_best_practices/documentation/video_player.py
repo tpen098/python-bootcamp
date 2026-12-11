@@ -7,7 +7,7 @@ class VideoPlayer:
     def __init__(self, video):
         """Provides functions for playing and processing video files
 
-            Args:
-                video (str): Filename of video
+        Args:
+            video (str): Filename of video
         """
         self.video = video
