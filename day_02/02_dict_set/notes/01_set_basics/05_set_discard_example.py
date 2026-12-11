@@ -7,6 +7,6 @@ for _ in range(attendee_count):
     attendee_names.add(attendee_name)
 
 exempted = input("Exempted name: ")
-attendee_names.remove(exempted)
+attendee_names.discard(exempted)
 
 print(attendee_names)

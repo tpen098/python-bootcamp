@@ -4,8 +4,9 @@ import json
 def add(inventory):
     item_name = input("Item name: ")
     item_info = input("Item info: ")
+    item_stock = int(input("Item stock: "))
 
-    item = {"Name": item_name, "Info": item_info}
+    item = {"Name": item_name, "Info": item_info, "Stock": item_stock}
     inventory.append(item)
 
     print(f"{item} added to inventory\n")
@@ -28,8 +29,8 @@ def show(inventory):
         print("Inventory is empty.\n")
         return
 
-    for number, info_detail in enumerate(inventory, start=1):
-        print(f"Item {number}:")
+    for index, info_detail in enumerate(inventory):
+        print(f"Item {index}:")
 
         for key, value in info_detail.items():
             print(f"\t{key}: {value}")
@@ -42,7 +43,7 @@ def save(inventory):
         json.dump(inventory, file, indent=4)
 
 
-def load(inventory):
+def load():
     """Return the inventory from a JSON file"""
     filepath = input("File path: ")
     with open(filepath, "r") as file:
@@ -68,7 +69,7 @@ def main():
         elif command == "save":
             save(inventory)
         elif command == "load":
-            inventory = load(inventory)
+            inventory = load()
         elif command == "exit":
             running = False
             print("Exiting...")
