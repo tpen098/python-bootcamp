@@ -1,4 +1,4 @@
-# Follow PEMDAS
+# Python's order is like PEMDAS
 result = 3 + 5 * 2 - 8 / 4
 print(result)
 
