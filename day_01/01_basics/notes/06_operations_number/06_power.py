@@ -3,4 +3,4 @@ number2 = int(input("Enter second number: "))
 
 # Power
 # Example: 5 ** 3 = 5 * 5 * 5
-print("Floor Division:", number1 ** number2)
+print("Power:", number1 ** number2)
