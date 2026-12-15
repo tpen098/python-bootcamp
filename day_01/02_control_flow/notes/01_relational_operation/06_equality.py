@@ -1,5 +1,7 @@
-first_number = int(input("Enter the first number: "))
-second_number = int(input("Enter the second number: "))
+# Equal
+print(11 == 2)
+print("Hi" == "Hi")
 
-equal = first_number == second_number
-print(f"Equal: {equal}")
+# Not equal
+print(11 != 2)
+print("Hi" != "Hi")

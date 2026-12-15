@@ -4,4 +4,4 @@ try:
         raise ValueError()
 
 except ValueError:
-    print("We don’t accept strings or negatives!")
+    print("We don't accept strings or negatives!")

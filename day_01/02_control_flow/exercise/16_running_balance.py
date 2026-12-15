@@ -8,9 +8,9 @@ while running:
         # TODO: Add that number to the total
         # TODO: Print the current total
         pass
-    if command == "sub":
+    elif command == "sub":
         # TODO: Ask for number
-        # TODO: Add that number to the total
+        # TODO: Subtract that number from the total
         # TODO: Print the current total
         pass
     elif command == "exit":

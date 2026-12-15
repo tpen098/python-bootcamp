@@ -2,7 +2,7 @@ outer_variable = 10
 
 
 def function():
-    # Local, new variable. Not same as outer_variable outside
+    # A new local variable
     outer_variable = 999
     print("Inner", outer_variable)
 

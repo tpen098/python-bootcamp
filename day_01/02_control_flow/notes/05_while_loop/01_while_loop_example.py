@@ -1,3 +1,3 @@
 password = input()
-while password != "pass":
+while password != "open sesame":
     password = input()
