@@ -1,3 +1,5 @@
+# Lab option 1 (Core, 20 min): Multiplication Table
+
 # TODO: Ask the user for an integer input
 number = int(input("Pick a number: "))
 

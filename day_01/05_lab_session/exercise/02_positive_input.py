@@ -1,3 +1,5 @@
+# Lab option 2 (Stretch, 20 min): Positive Input
+
 # TODO: Define positive_input() to ask for and return a positive integer.
 number = input("Enter number: ")
 

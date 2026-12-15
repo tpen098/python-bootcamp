@@ -11,6 +11,8 @@ Python examples, exercises, and solutions by Stephen Singer.
 
 Open the relevant `day_01/` through `day_04/` folder in PyCharm and use a Python 3 interpreter. Start with the examples, try the exercises, then check the solutions.
 
+Day 1 uses one file per storyline, with numbered Core and Stretch steps. See [day_01/README.md](day_01/README.md) for the setup checklist and the list of exercise files.
+
 Additional material is in [bonus](bonus/).
 
 [MIT License](LICENSE)
