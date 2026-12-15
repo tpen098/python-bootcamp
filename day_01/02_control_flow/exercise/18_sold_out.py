@@ -1,5 +1,5 @@
-menu = ["adobo", "lechon", "pancit"]
-sold_out = "lechon"
+menu = ["tea", "cake", "pie"]
+sold_out = "cake"
 
 for dish in menu:
     # TODO: Skip the sold-out dish
