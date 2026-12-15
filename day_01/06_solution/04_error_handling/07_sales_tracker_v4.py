@@ -2,7 +2,7 @@ def get_number(instructions):
     invalid = True
 
     while invalid:
-        number = input("Enter item cost: ")
+        number = input(instructions)
 
         try:
             number = int(number)
@@ -13,7 +13,7 @@ def get_number(instructions):
             invalid = False
 
         except ValueError:
-            print("Input not a positive number. Try again.")
+            print("Invalid number. Try again.")
 
     return number
 
