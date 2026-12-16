@@ -24,15 +24,18 @@
                 <tr><th>Energy</th><td>{{ character.energy }} / {{ character.max_energy }}</td></tr>
             </table>
 
-            <form class="action" method="POST" action="/characters/{{ character.character_id }}/heal">
+            <form class="action" method="POST"
+                  action="/characters/{{ character.character_id }}/heal">
                 <input type="number" name="amount" placeholder="Amount">
                 <button>Heal</button>
             </form>
-            <form class="action" method="POST" action="/characters/{{ character.character_id }}/damage">
+            <form class="action" method="POST"
+                  action="/characters/{{ character.character_id }}/damage">
                 <input type="number" name="amount" placeholder="Amount">
                 <button>Damage</button>
             </form>
-            <form class="action" method="POST" action="/characters/{{ character.character_id }}/skill">
+            <form class="action" method="POST"
+                  action="/characters/{{ character.character_id }}/skill">
                 <select name="target">
                     {% for target in characters %}
                     <option value="{{ target.character_id }}">{{ target.name }}</option>
@@ -40,7 +43,8 @@
                 </select>
                 <button>Use skill</button>
             </form>
-            <form class="action" method="POST" action="/characters/{{ character.character_id }}/rest">
+            <form class="action" method="POST"
+                  action="/characters/{{ character.character_id }}/rest">
                 <button>Rest</button>
             </form>
 

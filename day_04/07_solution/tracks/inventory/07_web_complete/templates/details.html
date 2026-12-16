@@ -27,11 +27,13 @@
                 <tr><th>Delivery fee for one</th><td>PHP {{ "{:,.2f}".format(product.calculate_delivery_fee(1)) }}</td></tr>
             </table>
 
-            <form class="action" method="POST" action="/products/{{ product.product_code }}/restock">
+            <form class="action" method="POST"
+                  action="/products/{{ product.product_code }}/restock">
                 <input type="number" name="quantity" placeholder="Quantity">
                 <button>Restock</button>
             </form>
-            <form class="action" method="POST" action="/products/{{ product.product_code }}/sell">
+            <form class="action" method="POST"
+                  action="/products/{{ product.product_code }}/sell">
                 <input type="number" name="quantity" placeholder="Quantity">
                 <button>Sell</button>
             </form>

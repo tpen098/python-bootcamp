@@ -24,11 +24,13 @@
                 <tr><th>Pay for one day</th><td>PHP {{ "{:,.2f}".format(employee.calculate_pay(1)) }}</td></tr>
             </table>
 
-            <form class="action" method="POST" action="/employees/{{ employee.employee_id }}/add-leave">
+            <form class="action" method="POST"
+                  action="/employees/{{ employee.employee_id }}/add-leave">
                 <input type="number" name="days" placeholder="Days">
                 <button>Add leave</button>
             </form>
-            <form class="action" method="POST" action="/employees/{{ employee.employee_id }}/take-leave">
+            <form class="action" method="POST"
+                  action="/employees/{{ employee.employee_id }}/take-leave">
                 <input type="number" name="days" placeholder="Days">
                 <button>Take leave</button>
             </form>

@@ -27,11 +27,13 @@
                 <tr><th>Fee per withdrawal</th><td>PHP {{ account.calculate_fee() }}</td></tr>
             </table>
 
-            <form class="action" method="POST" action="/accounts/{{ account.account_number }}/deposit">
+            <form class="action" method="POST"
+                  action="/accounts/{{ account.account_number }}/deposit">
                 <input type="number" name="amount" placeholder="Amount">
                 <button>Deposit</button>
             </form>
-            <form class="action" method="POST" action="/accounts/{{ account.account_number }}/withdraw">
+            <form class="action" method="POST"
+                  action="/accounts/{{ account.account_number }}/withdraw">
                 <input type="number" name="amount" placeholder="Amount">
                 <button>Withdraw</button>
             </form>
