@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add employee · Employee Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Employee Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/employees">Employees</a>
+            <a href="/employees/new">Add employee</a>
+        </nav>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Add employee</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="/employees/new">
+                <label>Employee ID <input name="employee_id" value="{{ form.employee_id }}"></label>
+                <label>Name <input name="name" value="{{ form.name }}"></label>
+                <label>Leave days <input type="number" name="leave_days" value="{{ form.leave_days }}"></label>
+                <button>Add employee</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

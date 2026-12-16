@@ -1,0 +1,2 @@
+class InsufficientLeaveError(ValueError):
+    pass

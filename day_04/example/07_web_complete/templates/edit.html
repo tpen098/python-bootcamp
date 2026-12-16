@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit {{ employee.name }} · Employee Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Employee Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/employees">Employees</a>
+            <a href="/employees/new">Add employee</a>
+        </nav>
+    </header>
+    <main>
+        <a href="/employees/{{ employee.employee_id }}">Back to {{ employee.name }}</a>
+        <section class="card">
+            <h2>Edit {{ employee.name }}</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="/employees/{{ employee.employee_id }}/edit">
+                <label>Name <input name="name" value="{{ employee.name }}"></label>
+                <button>Save changes</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
