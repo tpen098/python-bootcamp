@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create character · Character Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Character Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/characters">Characters</a>
+            <a href="/characters/new">Create character</a>
+        </nav>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Create character</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="/characters/new">
+                <label>Character ID <input name="character_id" value="{{ form.character_id }}"></label>
+                <label>Name <input name="name" value="{{ form.name }}"></label>
+                <label>Health <input type="number" name="health" value="{{ form.health }}"></label>
+                <button>Create character</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

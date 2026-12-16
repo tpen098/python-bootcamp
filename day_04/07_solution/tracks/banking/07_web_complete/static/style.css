@@ -1,0 +1,16 @@
+body {
+    background-color: #ecfdf5;
+}
+
+header {
+    background-color: #065f46;
+}
+
+h2 {
+    color: #065f46;
+}
+
+.welcome {
+    padding: 32px;
+    border-top: 6px solid #065f46;
+}

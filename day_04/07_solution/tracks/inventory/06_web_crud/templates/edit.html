@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit {{ product.name }} · Inventory Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Inventory Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+            <a href="/products/new">Register product</a>
+        </nav>
+    </header>
+    <main>
+        <a href="/products/{{ product.product_code }}">Back to {{ product.name }}</a>
+        <section class="card">
+            <h2>Edit {{ product.name }}</h2>
+            <form method="POST" action="/products/{{ product.product_code }}/edit">
+                <label>Name <input name="name" value="{{ product.name }}"></label>
+                <button>Save changes</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
