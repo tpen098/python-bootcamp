@@ -49,8 +49,7 @@ class Character(ABC):
         self._health = max(self._health - amount, 0)
 
     def rest(self):
-        # TODO: Call rest() on the selected character
-        self.refresh()
+        self._energy = self.max_energy
 
     def spend_energy(self, cost):
         if cost > self._energy:
