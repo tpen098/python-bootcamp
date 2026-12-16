@@ -1,7 +1,7 @@
 wishlist = [
-    {"name": "Avocado", "price": 120.0, "organic": True},
-    {"name": "Rice", "price": 55.5, "organic": False},
-    {"name": "Honey", "price": 350.0, "organic": True},
+    {"name": "Avocado", "price": 120.0},
+    {"name": "Rice", "price": 55.5},
+    {"name": "Honey", "price": 350.0},
 ]
 budget = 200
 

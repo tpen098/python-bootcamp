@@ -1,5 +1,5 @@
-set1 = {'a', 'b', 'c', 'd', 'e', 'f'}
-set2 = {'d', 'e', 'f', 'g', 'h', 'i'}
+set1 = {'a', 'b', 'c', 'd'}
+set2 = {'c', 'd', 'e', 'f'}
 
 print(set1.intersection(set2))
 print(set1 & set2)
