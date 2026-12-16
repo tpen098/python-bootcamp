@@ -14,4 +14,4 @@ with ThreadPoolExecutor(max_workers=4) as pool:
     results = list(pool.map(process, tasks))
 
 print(results)
-print(f"Elapsed: {perf_counter() - start:.2f} seconds")
+print(f"Took {perf_counter() - start:.2f} s")

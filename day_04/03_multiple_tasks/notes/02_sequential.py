@@ -12,4 +12,4 @@ start = perf_counter()
 for task in tasks:
     process(task)
 
-print(f"Elapsed: {perf_counter() - start:.2f} seconds")
+print(f"Took {perf_counter() - start:.2f} s")

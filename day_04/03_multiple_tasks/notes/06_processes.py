@@ -4,10 +4,8 @@ from time import perf_counter
 
 def calculate(limit):
     total = 0
-
     for number in range(limit):
         total += number * number
-
     return total
 
 
@@ -19,7 +17,7 @@ def main():
         results = list(pool.map(calculate, inputs))
 
     print(len(results), "results")
-    print(f"Elapsed: {perf_counter() - start:.2f} seconds")
+    print(f"Took {perf_counter() - start:.2f} s")
 
 
 if __name__ == "__main__":

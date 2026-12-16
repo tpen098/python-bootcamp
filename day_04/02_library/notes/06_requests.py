@@ -4,7 +4,7 @@ from pathlib import Path
 import requests
 
 URL = "https://open.er-api.com/v6/latest/USD"
-OFFLINE_FILE = Path(__file__).parent / "data" / "exchange_rates.json"
+OFFLINE_FILE = Path(__file__).parent / "data" / "rates.json"
 
 try:
     response = requests.get(URL, timeout=10)
