@@ -1,7 +1,7 @@
 # Track: RPG Character Manager
-# Build every step in this one file.
+# Build every part in this one file.
 
-# Step 1: Character
+# Character
 # TODO: Character(character_id, name, health=100, energy=50) stores all four values
 # TODO: Also store max_energy, which starts equal to energy
 # TODO: heal(amount) adds to health

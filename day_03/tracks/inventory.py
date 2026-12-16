@@ -1,7 +1,7 @@
 # Track: Inventory Management System
-# Build every step in this one file.
+# Build every part in this one file.
 
-# Step 1: Product
+# Product
 # TODO: Product(product_code, name, stock=0) stores all three values
 # TODO: restock(quantity) adds to stock
 # TODO: sell(quantity) takes from stock

@@ -1,7 +1,7 @@
 # Track: Personal Banking System
-# Build every step in this one file.
+# Build every part in this one file.
 
-# Step 1: BankAccount
+# BankAccount
 # TODO: BankAccount(account_number, owner, balance=0) stores all three values
 # TODO: deposit(amount) adds to balance
 # TODO: withdraw(amount) takes from balance
