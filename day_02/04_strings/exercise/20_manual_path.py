@@ -1,11 +1,4 @@
-folders = [
-    'python_bootcamp',
-    'day_02',
-    '04_strings',
-    'manual_path.py'
-]
-
-# TODO: Create a proper filepath to the given file
+folders = ['python_bootcamp', 'day_02', '04_strings', 'manual_path.py']
 # python_bootcamp/day_02/04_strings/manual_path.py
 path = ''
 print(path)
