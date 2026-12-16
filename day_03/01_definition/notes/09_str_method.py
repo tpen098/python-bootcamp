@@ -7,5 +7,5 @@ class Book:
         return f"{self.title} by {self.author}"
 
 
-book = Book("The Hobbit", "Tolkien")
+book = Book("Dune", "Herbert")
 print(book)

@@ -1,19 +1,14 @@
 class Employee:
-    def __init__(self, name, employee_id):
-        self.name = name
-        self.employee_id = employee_id
+    def __init__(self):
         self.tasks = []
 
     def work(self, task):
         self.tasks.append(task)
 
 
-employee1 = Employee("Richard", "E001")
-employee2 = Employee("Jelly", "E002")
+richard = Employee()
+jelly = Employee()
 
-employee1.work("slides")
-employee1.work("handouts")
-employee2.work("the report")
-
-print(employee1.tasks)
-print(employee2.tasks)
+richard.work("slides")
+jelly.work("report")
+print(richard.tasks, jelly.tasks)

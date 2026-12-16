@@ -12,5 +12,4 @@ player = Fighter()
 enemy = Fighter(defense=5)
 
 player.attack(enemy)
-print(enemy.health)
-print(player.health)
+print(player.health, enemy.health)
