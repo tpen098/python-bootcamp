@@ -123,37 +123,50 @@ def read_amount(text):
     return int(text)
 
 
+def action_button(master, text, command, grid, color="#2563eb"):
+    button = PushButton(master, text=text, command=command, grid=grid, width=9)
+    button.bg = color
+    button.text_color = "white"
+    return button
+
+
 class GameApp:
     def __init__(self, party):
         self.party = party
 
-        self.app = App(title="Character Manager", width=660, height=360)
-        Text(self.app, text="Character Manager", size=18)
+        self.app = App(title="Character Manager", width=680, height=380, bg="#f8fafc")
+        Text(
+            self.app, text="Character Manager", size=18, bold=True,
+            color="white", bg="#4c1d95", width="fill", height=2,
+        )
+        Box(self.app, width="fill", height=12)
 
         body = Box(self.app, layout="grid")
         self.character_list = ListBox(
             body, items=[], command=self.show_selected,
             width=220, height=240, grid=[0, 0],
         )
+        self.character_list.bg = "white"
 
         details = Box(body, grid=[1, 0], align="top")
-        self.details_text = Text(details, text="Select a character")
+        self.details_text = Text(details, text="Select a character", size=13)
+        Box(details, width="fill", height=8)
 
         form = Box(details, layout="grid")
         Text(form, text="Amount", grid=[0, 0])
-        self.amount_box = TextBox(form, grid=[1, 0])
-        PushButton(form, text="Heal", command=self.heal, grid=[2, 0])
-        PushButton(form, text="Damage", command=self.damage, grid=[3, 0])
+        self.amount_box = TextBox(form, width=10, grid=[1, 0])
+        action_button(form, "Heal", self.heal, [2, 0])
+        action_button(form, "Damage", self.damage, [3, 0])
 
         Text(form, text="Target", grid=[0, 1])
         self.target_combo = Combo(form, options=[], grid=[1, 1])
-        PushButton(form, text="Use skill", command=self.use_skill, grid=[2, 1])
-        PushButton(form, text="Rest", command=self.rest, grid=[3, 1])
+        action_button(form, "Use skill", self.use_skill, [2, 1])
+        action_button(form, "Rest", self.rest, [3, 1])
 
         Text(form, text="New name", grid=[0, 2])
-        self.name_box = TextBox(form, grid=[1, 2])
-        PushButton(form, text="Rename", command=self.rename, grid=[2, 2])
-        PushButton(form, text="Remove", command=self.remove, grid=[3, 2])
+        self.name_box = TextBox(form, width=10, grid=[1, 2])
+        action_button(form, "Rename", self.rename, [2, 2])
+        action_button(form, "Remove", self.remove, [3, 2], color="#dc2626")
 
         self.refresh()
 

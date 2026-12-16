@@ -108,32 +108,45 @@ def read_amount(text):
     return int(text)
 
 
+def action_button(master, text, command, grid, color="#2563eb"):
+    button = PushButton(master, text=text, command=command, grid=grid, width=9)
+    button.bg = color
+    button.text_color = "white"
+    return button
+
+
 class BankingApp:
     def __init__(self, bank):
         self.bank = bank
 
-        self.app = App(title="Personal Banking", width=620, height=340)
-        Text(self.app, text="Personal Banking", size=18)
+        self.app = App(title="Personal Banking", width=640, height=360, bg="#f8fafc")
+        Text(
+            self.app, text="Personal Banking", size=18, bold=True,
+            color="white", bg="#065f46", width="fill", height=2,
+        )
+        Box(self.app, width="fill", height=12)
 
         body = Box(self.app, layout="grid")
         self.account_list = ListBox(
             body, items=[], command=self.show_selected,
             width=220, height=220, grid=[0, 0],
         )
+        self.account_list.bg = "white"
 
         details = Box(body, grid=[1, 0], align="top")
-        self.details_text = Text(details, text="Select an account")
+        self.details_text = Text(details, text="Select an account", size=13)
+        Box(details, width="fill", height=8)
 
         form = Box(details, layout="grid")
         Text(form, text="Amount", grid=[0, 0])
-        self.amount_box = TextBox(form, grid=[1, 0])
-        PushButton(form, text="Deposit", command=self.deposit, grid=[2, 0])
-        PushButton(form, text="Withdraw", command=self.withdraw, grid=[3, 0])
+        self.amount_box = TextBox(form, width=10, grid=[1, 0])
+        action_button(form, "Deposit", self.deposit, [2, 0])
+        action_button(form, "Withdraw", self.withdraw, [3, 0])
 
         Text(form, text="New owner", grid=[0, 1])
-        self.owner_box = TextBox(form, grid=[1, 1])
-        PushButton(form, text="Rename", command=self.rename, grid=[2, 1])
-        PushButton(form, text="Close", command=self.close, grid=[3, 1])
+        self.owner_box = TextBox(form, width=10, grid=[1, 1])
+        action_button(form, "Rename", self.rename, [2, 1])
+        action_button(form, "Close", self.close, [3, 1], color="#dc2626")
 
         self.refresh()
 
