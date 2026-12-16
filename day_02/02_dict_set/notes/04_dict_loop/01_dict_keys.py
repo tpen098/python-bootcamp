@@ -5,6 +5,6 @@ student_records = {
     "Elise": 80,
 }
 
-for student_name in student_records.keys():
-    print(student_name)
+for name in student_records.keys():
+    print(name)
 

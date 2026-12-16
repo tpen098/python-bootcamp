@@ -1,13 +1,8 @@
-# TODO: Fill in the details of the item you plan to buy
-order = {
-    "Name": ...,
-    "Info": ...,
-}
+name = "Avocado"
+price = 120.0
+organic = True
 
-# TODO: Print the item details in the following format:
-"""
-Order:
-	Name: item name
-	Info: item info
-	...
-"""
+# TODO: Store the details in one dictionary
+item = {}
+
+# TODO: Print each key and value

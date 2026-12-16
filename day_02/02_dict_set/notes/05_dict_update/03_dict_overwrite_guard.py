@@ -4,7 +4,7 @@ student_records = {
     "Elise": 80,
 }
 if "Joseph" in student_records:
-    print("Joseph is already recorded!")
+    print("Already recorded!")
 else:
     student_records["Joseph"] = 100
 print(student_records["Joseph"])

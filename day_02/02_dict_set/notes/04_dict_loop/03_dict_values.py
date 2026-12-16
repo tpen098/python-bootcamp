@@ -5,5 +5,5 @@ student_records = {
     "Elise": 80,
 }
 
-for student_score in student_records.values():
-    print(student_score)
+for score in student_records.values():
+    print(score)
