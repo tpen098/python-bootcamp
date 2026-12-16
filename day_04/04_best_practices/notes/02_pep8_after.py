@@ -7,7 +7,6 @@ MAX_ROLLS = 3
 def roll_dice(sides):
     if sides == 6:
         return random.randint(1, sides)
-
     return math.ceil(random.random() * sides)
 
 
