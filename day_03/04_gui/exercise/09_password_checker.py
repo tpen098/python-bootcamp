@@ -14,6 +14,7 @@ app = App(title="Password Checker", width=300, height=160)
 Text(app, text="Enter your password")
 password_box = TextBox(app, hide_text=True)
 # TODO: Add a Submit button that runs check_password
+# TODO: Style the window with bg, color, font, and size
 result = Text(app, text="")
 
 app.display()
