@@ -11,6 +11,8 @@ Python examples, exercises, and solutions by Stephen Singer.
 
 Open the relevant `day_01/` through `day_04/` folder in PyCharm and use a Python 3 interpreter. Start with the examples, try the exercises, then check the solutions.
 
+Day 3's desktop apps use guizero. Install it once with `pip install guizero`, or add it under the interpreter settings in PyCharm.
+
 Additional material is in [bonus](bonus/).
 
 [MIT License](LICENSE)
