@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team</title>
+</head>
+<body>
+    <h1>Team</h1>
+    <ul>
+        {% for name, days in leave.items() %}
+        <li>
+            {{ name }}:
+            {% if days == 0 %}
+            no leave left
+            {% else %}
+            {{ days }} days
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
