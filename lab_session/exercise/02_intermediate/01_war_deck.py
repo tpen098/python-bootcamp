@@ -1,81 +1,72 @@
-class Card:
-    """Represents a playing card with a suit and rank."""
+import random
 
+SUITS = ["Hearts", "Diamonds", "Clubs", "Spades"]
+RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
+MAX_ROUNDS = 1000
+
+
+class Card:
     def __init__(self, suit: str, rank: str):
-        self.suit = suit  # e.g. "Hearts"
-        self.rank = rank  # e.g. "K", "10", "A"
+        self.suit = suit
+        self.rank = rank
 
     def value(self) -> int:
-        """
-        Returns the numeric value of the card.
-        TODO: Map ranks to values. 2-10 = 2-10, J = 11, Q = 12, K = 13, A = 14
-        """
-        pass
+        """TODO: Return 2 to 10 for number cards, J = 11, Q = 12, K = 13, A = 14"""
 
     def __str__(self) -> str:
-        """Returns string representation like 'A of Spades'."""
         return f"{self.rank} of {self.suit}"
 
 
 class Deck:
-    """Represents a standard 52-card deck."""
-
     def __init__(self):
-        self.cards: list = []  # list of Card objects
-        self._create_deck()
+        """TODO: Create one Card for every suit and rank (52 cards)"""
 
-    def _create_deck(self) -> None:
-        """
-        Populates the deck with 52 cards.
-        TODO: Create cards for all combinations of 4 suits and 13 ranks.
-        """
-        pass
+    def shuffle(self):
+        """TODO: Shuffle the cards"""
 
-    def shuffle(self) -> None:
-        """Randomly shuffles the deck."""
-        # TODO: Shuffle self.cards
-        pass
-
-    def split(self) -> tuple:
-        """
-        Splits the deck into two halves.
-        Returns:
-            (list, list): Two lists of Card objects
-        """
-        pass
+    def split(self) -> tuple[list[Card], list[Card]]:
+        """TODO: Return the two halves of the cards, one pile per player"""
 
 
-def play_round(card1: Card, card2: Card) -> int:
+def play_round(pile1: list[Card], pile2: list[Card]) -> int:
+    """TODO: Play one round and return the winner (1 or 2), who takes every card on the table
+
+    Each player flips the top card of their pile onto the table
+    The higher card wins, and the winner adds the table's cards to the bottom of their pile
+    Shuffle the table's cards first, or some games repeat the same rounds forever
+    A tie starts a war: each player puts up to 3 more cards face down (always keeping one to flip), then both flip again
+    A player who runs out of cards during a war loses the round
     """
-    Compares two cards and determines the winner.
-    Returns:
-        1 if card1 wins
-        2 if card2 wins
-        0 if tie
-    TODO: Compare using value()
-    """
-    pass
 
 
-def play_game(deck1: list, deck2: list) -> None:
+def play_game(pile1: list[Card], pile2: list[Card]):
+    """TODO: Play rounds until one pile is empty or MAX_ROUNDS is reached
+
+    Before each round, ask "Press Enter to flip, or type a to play the rest: " (stop asking after a)
+    After each round, print "Player 1 takes the cards · Player 1: 28 · Player 2: 24"
+    Finish with "Player 1 wins after 213 rounds!"
     """
-    Main game loop. Runs 26 rounds and tracks score.
-    TODO: Loop over both decks, compare cards, update scores, and print result.
-    """
-    pass
 
 
-def main() -> None:
-    """
-    Game entry point.
-    TODO:
-    - Create deck
-    - Shuffle
-    - Split into two decks
-    - Run play_game
-    """
-    pass
+def main():
+    """TODO: Shuffle a new deck, split it into two piles, and play the game"""
 
 
 if __name__ == "__main__":
     main()
+
+"""
+Example:
+Press Enter to flip, or type a to play the rest:
+Round 1
+  Player 1: 9 of Clubs  ·  Player 2: 4 of Hearts
+  Player 1 takes the cards · Player 1: 27 · Player 2: 25
+Press Enter to flip, or type a to play the rest:
+Round 2
+  Player 1: J of Spades  ·  Player 2: J of Diamonds
+  War!
+  Player 1: 3 of Hearts  ·  Player 2: 8 of Clubs
+  Player 2 takes the cards · Player 1: 22 · Player 2: 30
+"""
+
+# Challenge: Show how many wars happened and the longest war
