@@ -85,7 +85,7 @@ class Pokemon:
 
 
 # --------------------------
-# Step 3: Battle Simulation
+# Battle Simulation
 # --------------------------
 
 def battle(player: Pokemon):
@@ -93,12 +93,12 @@ def battle(player: Pokemon):
     Runs a basic turn-based battle.
 
     Steps:
-    1. Randomly generate an enemy Pokémon with random moves.
-    2. Let the player choose a move to use.
-        - If all moves have 0 PP, skip player's turn.
-    3. Let the enemy randomly pick and use a usable move.
-    4. Repeat until one Pokémon is knocked out. If neither can deal damage, end in a draw.
-    5. Print the result (win, loss, or draw).
+    - Randomly generate an enemy Pokémon with random moves.
+    - Let the player choose a move to use.
+        If all moves have 0 PP, skip player's turn.
+    - Let the enemy randomly pick and use a usable move.
+    - Repeat until one Pokémon is knocked out. If neither can deal damage, end in a draw.
+    - Print the result (win, loss, or draw).
 
     Tips:
     - Use `input()` to let user select a move.
@@ -127,12 +127,12 @@ CHALLENGES (If you want extra XP):
     - Skip moves with missing power. Their special effects are outside this exercise.
 
 3. Damage Randomization
-    - Add randomness to damage: e.g., multiply by a random float between 0.85 and 1.0.
+    - Add randomness to damage: e.g., multiply by a random float between 0.85 and 1.15.
     - Makes battles less predictable.
 
 4. Type Effectiveness (Bonus Hard Mode)
     - Add basic type effectiveness logic (e.g., Fire > Grass).
-    - Use type_chart.json from the solution folder or make your own table.
+    - Use type_chart.json or make your own table.
     - Check for immunities when deciding whether either Pokémon can deal damage.
 """
 
