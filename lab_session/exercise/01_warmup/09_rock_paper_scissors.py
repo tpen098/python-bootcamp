@@ -4,6 +4,8 @@ from guizero import App, Box, PushButton, Text
 
 CHOICES = ["Rock", "Paper", "Scissors"]
 BEATS = {"Rock": "Scissors", "Paper": "Rock", "Scissors": "Paper"}
+MESSAGES = {"win": "You win!", "lose": "You lose!", "draw": "It's a draw"}
+COLORS = {"win": "#15803d", "lose": "#b91c1c", "draw": "#475569"}
 
 score = {"win": 0, "lose": 0, "draw": 0}
 
@@ -15,7 +17,7 @@ def decide(player: str, computer: str) -> str:
 
 def play(player: str):
     # TODO: Pick the computer's move with random.choice(CHOICES)
-    # TODO: Show "You: Rock · Computer: Scissors · You win!" in result_text
+    # TODO: Show "You: Rock · Computer: Scissors · You win!" in result_text, using MESSAGES and COLORS
     # TODO: Add one to the matching count in score, then call show_score()
     pass
 
