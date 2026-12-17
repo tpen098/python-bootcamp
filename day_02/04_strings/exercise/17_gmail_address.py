@@ -1,8 +1,8 @@
 # Ask the user for an input
 email_input = input("Enter your email address: ")
 
-# TODO: If valid gmail address
-print("This is a valid gmail address")
+# TODO: If the input ends with @gmail.com
+print("Ends with @gmail.com")
 
 # TODO: Else
-print("This is NOT a valid gmail address")
+print("Does not end with @gmail.com")
