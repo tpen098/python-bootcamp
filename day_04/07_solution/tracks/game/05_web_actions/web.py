@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, redirect, render_template, request
 
 from models.party import create_sample_party
 
@@ -76,7 +76,7 @@ def use_skill(character_id):
 
     character.use_skill(target)
 
-    return redirect(url_for("show_character", character_id=character_id, target=target.character_id))
+    return redirect(f"/characters/{character_id}")
 
 
 if __name__ == "__main__":

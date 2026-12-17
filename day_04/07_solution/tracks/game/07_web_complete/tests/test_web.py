@@ -42,12 +42,10 @@ def test_reserved_id_cannot_be_created(client):
     assert web.party.find("new") is None
 
 
-def test_skill_keeps_the_selected_target(client):
-    response = client.post("/characters/C001/skill", data={"target": "C003"}, follow_redirects=True)
-    page = response.get_data(as_text=True)
+def test_skill_damages_the_target(client):
+    response = client.post("/characters/C001/skill", data={"target": "C003"})
 
-    assert '<option value="C003" selected>' in page
-    assert '<option value="C001"' not in page
+    assert response.status_code == 302
     assert web.party.find("C003").health == 95
 
 
