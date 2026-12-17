@@ -1,6 +1,3 @@
-from flask import Flask, redirect, render_template, request
-
-
 class Account:
     def __init__(self, username: str, password: str, name: str, bio: str = ""):
         self.username = username
@@ -31,9 +28,9 @@ class Accounts:
 
 
 app = Flask(__name__)
-accounts = Accounts()
-accounts.add(Account("ana", "cruz123", "Ana Cruz", "Learning Python one lab at a time"))
-accounts.add(Account("ben", "reyes456", "Ben Reyes"))
+# TODO: Make Accounts called accounts with two sample accounts:
+# TODO: ana, password cruz123, named Ana Cruz with the bio "Learning Python one lab at a time"
+# TODO: ben, password reyes456, named Ben Reyes with no bio
 
 
 @app.get("/")

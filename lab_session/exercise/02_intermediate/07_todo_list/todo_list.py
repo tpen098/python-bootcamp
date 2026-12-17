@@ -1,6 +1,3 @@
-import json
-from pathlib import Path
-
 SAVE_FILE = Path(__file__).parent / "todo.json"
 HELP = "Commands: add <task>, done <number>, delete <number>, quit"
 

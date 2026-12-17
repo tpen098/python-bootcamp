@@ -1,5 +1,3 @@
-import random
-
 SUITS = ["Hearts", "Diamonds", "Clubs", "Spades"]
 RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
 KINDS = {"Clubs": "monster", "Spades": "monster", "Diamonds": "weapon", "Hearts": "potion"}
@@ -32,7 +30,7 @@ class Card:
         """TODO: Return "monster", "weapon", or "potion" from KINDS"""
 
     def __str__(self) -> str:
-        return f"{self.rank} of {self.suit} ({self.kind} {self.value})"
+        """TODO: Return text such as "5 of Clubs (monster 5)" for printing"""
 
 
 def build_dungeon() -> list[Card]:

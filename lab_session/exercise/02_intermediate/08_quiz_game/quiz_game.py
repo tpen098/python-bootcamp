@@ -1,9 +1,3 @@
-import json
-import random
-from pathlib import Path
-
-from guizero import App, Box, PushButton, Text
-
 QUESTIONS_FILE = Path(__file__).parent / "questions.json"
 BEST_FILE = Path(__file__).parent / "best_score.json"
 
@@ -40,7 +34,7 @@ def save_best(path: Path, score: int):
     """TODO: Save {"best": score} to path"""
 
 
-quiz = Quiz(load_questions(QUESTIONS_FILE))
+# TODO: Make a Quiz called quiz from the questions in QUESTIONS_FILE
 
 
 def show_question():
@@ -78,7 +72,7 @@ feedback = Text(app, text="", font="Arial")
 next_button = PushButton(app, text="Next", command=next_question)
 play_again = PushButton(app, text="Play again", command=restart, visible=False)
 
-show_question()
+# TODO: Show the first question
 app.display()
 
 # Challenge: Add your own questions to questions.json

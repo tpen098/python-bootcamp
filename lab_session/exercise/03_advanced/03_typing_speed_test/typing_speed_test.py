@@ -1,10 +1,3 @@
-import json
-import random
-import time
-from pathlib import Path
-
-from guizero import App, PushButton, Text, TextBox
-
 SCORES_FILE = Path(__file__).parent / "high_scores.json"
 SENTENCES = [
     "The quick brown fox jumps over the lazy dog.",
@@ -75,8 +68,7 @@ print(check_scores)
 # [{'wpm': 50, 'accuracy': 99}, {'wpm': 40, 'accuracy': 97}, {'wpm': 30, 'accuracy': 95}]
 
 
-test = TypingTest(SENTENCES)
-scores = load_scores(SCORES_FILE)
+# TODO: Make a TypingTest called test with SENTENCES, and load the saved scores into scores
 
 
 def show_scores():
@@ -117,8 +109,7 @@ done_button = PushButton(app, text="Done", command=finish)
 PushButton(app, text="New sentence", command=next_sentence)
 high_scores = Text(app, text="", font="Arial")
 
-show_sentence()
-show_scores()
+# TODO: Show the first sentence and the high scores
 app.display()
 
 # Challenge: Turn each letter's color red or green as the student types

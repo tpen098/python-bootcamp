@@ -1,5 +1,3 @@
-from flask import Flask, redirect, render_template, request
-
 PRODUCTS = {
     "Apple": 25.00,
     "Bread": 65.00,
@@ -35,12 +33,13 @@ class Cart:
 
 
 app = Flask(__name__)
-cart = Cart()
+# TODO: Make a Cart called cart
 
 
 @app.get("/")
 def home():
-    return render_template("index.html", products=PRODUCTS, cart=cart)
+    # TODO: Show index.html with PRODUCTS and the cart
+    pass
 
 
 # TODO: POST "/add" adds the product named in request.form["name"], then goes back to "/"

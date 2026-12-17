@@ -1,7 +1,3 @@
-import random
-
-from guizero import App, Box, CheckBox, PushButton, Text
-
 ROWS = 9
 COLUMNS = 9
 MINES = 10
@@ -77,7 +73,7 @@ print(len(check.revealed), check.won)  # 8 True
 print(check.label(1, 1), check.label(0, 0) == "")  # 1 True
 
 
-board = Board(ROWS, COLUMNS, MINES)
+# TODO: Make a Board called board with ROWS, COLUMNS, and MINES
 
 
 def refresh():
@@ -117,7 +113,7 @@ for row in range(ROWS):
 flag_mode = CheckBox(app, text="Flag mode")
 PushButton(app, text="New game", command=new_game)
 
-refresh()
+# TODO: Show the starting board
 app.display()
 
 # Challenge: Add Easy, Medium, and Hard buttons that change the board size and the number of mines

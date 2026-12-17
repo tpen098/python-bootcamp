@@ -1,9 +1,3 @@
-import json
-from pathlib import Path
-
-import requests
-from flask import Flask, redirect, render_template, request
-
 URL = "https://open.er-api.com/v6/latest/USD"
 OFFLINE_FILE = Path(__file__).parent / "exchange_rates.json"
 
@@ -27,12 +21,13 @@ class ExchangeRates:
 
 
 app = Flask(__name__)
-exchange = ExchangeRates()
+# TODO: Make ExchangeRates called exchange
 
 
 @app.get("/")
 def home():
-    return render_template("index.html", exchange=exchange)
+    # TODO: Show index.html with exchange
+    pass
 
 
 @app.post("/convert")

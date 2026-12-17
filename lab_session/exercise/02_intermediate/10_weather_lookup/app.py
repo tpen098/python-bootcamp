@@ -1,6 +1,3 @@
-import requests
-from flask import Flask, render_template, request
-
 GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 WEATHER_CODES = {
@@ -50,12 +47,13 @@ def describe(code: int) -> str:
 
 
 app = Flask(__name__)
-recent = []
+# TODO: Make an empty list called recent for the places searched lately
 
 
 @app.get("/")
 def home():
-    return render_template("index.html", recent=recent)
+    # TODO: Show index.html with recent
+    pass
 
 
 @app.post("/weather")

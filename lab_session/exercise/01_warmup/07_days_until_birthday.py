@@ -1,6 +1,3 @@
-from datetime import date
-
-
 def next_birthday(month: int, day: int, today: date) -> date:
     """Return the date of the next birthday on or after today
 

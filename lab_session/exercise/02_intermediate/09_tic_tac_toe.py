@@ -1,5 +1,3 @@
-from guizero import App, Box, PushButton, Text
-
 LINES = [
     [(0, 0), (0, 1), (0, 2)],
     [(1, 0), (1, 1), (1, 2)],
@@ -25,8 +23,8 @@ print(winner([["O", "X", ""], ["X", "O", ""], ["", "X", "O"]]))  # O
 print(winner([["X", "O", "X"], ["X", "O", "O"], ["O", "X", "X"]]))  # None
 print(is_full([["X", "O", "X"], ["X", "O", "O"], ["O", "X", "X"]]))  # True
 
-game = {"board": [["", "", ""], ["", "", ""], ["", "", ""]], "turn": "X"}
-score = {"X": 0, "O": 0, "Draw": 0}
+# TODO: Make a game dict with an empty 3 by 3 board and "X" to play first
+# TODO: Make a score dict that counts wins for "X" and "O", and "Draw"
 
 
 def place(row: int, column: int):

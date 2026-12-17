@@ -1,13 +1,9 @@
-import random
-
-from guizero import App, Box, PushButton, Text
-
 CHOICES = ["Rock", "Paper", "Scissors"]
 BEATS = {"Rock": "Scissors", "Paper": "Rock", "Scissors": "Paper"}
 MESSAGES = {"win": "You win!", "lose": "You lose!", "draw": "It's a draw"}
 COLORS = {"win": "#15803d", "lose": "#b91c1c", "draw": "#475569"}
 
-score = {"win": 0, "lose": 0, "draw": 0}
+# TODO: Make a score dict that counts "win", "lose", and "draw", starting at 0
 
 
 def decide(player: str, computer: str) -> str:

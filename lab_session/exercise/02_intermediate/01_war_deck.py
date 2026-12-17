@@ -1,5 +1,3 @@
-import random
-
 SUITS = ["Hearts", "Diamonds", "Clubs", "Spades"]
 RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
 MAX_ROUNDS = 1000
@@ -14,7 +12,7 @@ class Card:
         """TODO: Return 2 to 10 for number cards, J = 11, Q = 12, K = 13, A = 14"""
 
     def __str__(self) -> str:
-        return f"{self.rank} of {self.suit}"
+        """TODO: Return text such as "9 of Clubs" for printing"""
 
 
 class Deck:

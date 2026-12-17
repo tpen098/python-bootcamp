@@ -1,9 +1,3 @@
-import json
-import random
-from pathlib import Path
-
-from flask import Flask, redirect, render_template, request
-
 DECKS_FILE = Path(__file__).parent / "decks.json"
 PROGRESS_FILE = Path(__file__).parent / "flashcard_progress.json"
 
@@ -99,14 +93,14 @@ print(check_study.current["front"])  # def
 
 
 app = Flask(__name__)
-decks = Decks(load_json(DECKS_FILE, {}))
-progress = Progress(load_json(PROGRESS_FILE, {}))
-study = Study(progress)
+# TODO: Load decks from DECKS_FILE and progress from PROGRESS_FILE, starting from {} when a file is missing
+# TODO: Make a Study called study that records into progress
 
 
 @app.get("/")
 def home():
-    return render_template("index.html", decks=decks.decks, progress=progress)
+    # TODO: Show index.html with the decks and progress
+    pass
 
 
 @app.post("/cards")

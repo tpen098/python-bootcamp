@@ -1,5 +1,3 @@
-from guizero import App, Box, PushButton, Text
-
 KEYS = [
     ["7", "8", "9", "/"],
     ["4", "5", "6", "*"],
@@ -66,7 +64,7 @@ for key in "7/0=":
     check.press(key)
 print(check.display)  # Error
 
-calculator = Calculator()
+# TODO: Make a Calculator called calculator
 
 
 def press(key: str):

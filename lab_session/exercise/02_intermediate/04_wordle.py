@@ -1,7 +1,3 @@
-import random
-
-from guizero import App, Box, PushButton, Text, TextBox
-
 WORDS = [
     "apple", "brave", "chair", "crane", "dance", "eagle", "flame", "grape",
     "house", "knife", "lemon", "mango", "noble", "ocean", "piano", "queen",
@@ -25,7 +21,7 @@ print(score_guess("crane", "crane"))  # all green
 print(score_guess("react", "crane"))  # ['yellow', 'yellow', 'green', 'yellow', 'grey']
 print(score_guess("eerie", "there"))  # ['yellow', 'grey', 'yellow', 'grey', 'green']
 
-game = {"secret": random.choice(WORDS), "row": 0}
+# TODO: Make a game dict that holds a random secret word from WORDS and the current row, starting at 0
 
 
 def submit_guess():

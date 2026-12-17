@@ -1,8 +1,3 @@
-import json
-from pathlib import Path
-
-from flask import Flask, redirect, render_template, request
-
 POLLS_FILE = Path(__file__).parent / "polls.json"
 
 
@@ -77,12 +72,13 @@ for bad_vote in [("ana", "Fruit"), ("", "Fruit"), ("Dee", "Tea")]:
 
 
 app = Flask(__name__)
-polls = load_polls(POLLS_FILE)
+# TODO: Load the saved polls from POLLS_FILE into polls
 
 
 @app.get("/")
 def home():
-    return render_template("index.html", polls=polls.polls)
+    # TODO: Show index.html with the list of polls
+    pass
 
 
 @app.post("/polls")

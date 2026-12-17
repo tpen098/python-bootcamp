@@ -1,8 +1,4 @@
-import random
-
-secret = random.randint(1, 100)
-attempts = 0
-
+# TODO: Pick a secret number from 1 to 100
 # TODO: Keep asking "Guess a number from 1 to 100: " until the guess is right
 # TODO: Print "Too low" or "Too high" after a wrong guess
 # TODO: Print "Enter a whole number" for anything that isn't one, without counting it
