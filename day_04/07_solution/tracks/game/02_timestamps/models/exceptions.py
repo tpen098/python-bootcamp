@@ -1,0 +1,2 @@
+class InsufficientEnergyError(ValueError):
+    pass

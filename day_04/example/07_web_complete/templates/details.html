@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ employee.name }} · Employee Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Employee Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/employees">Employees</a>
+            <a href="/employees/new">Add employee</a>
+        </nav>
+    </header>
+    <main>
+        <a href="/employees">Back to employees</a>
+        <section class="card">
+            <h2>{{ employee.name }}</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <table class="facts">
+                <tr><th>Employee ID</th><td>{{ employee.employee_id }}</td></tr>
+                <tr><th>Leave days</th><td>{{ employee.leave_days }}</td></tr>
+                <tr><th>Pay for one day</th><td>PHP {{ "{:,.2f}".format(employee.calculate_pay(1)) }}</td></tr>
+            </table>
+
+            <form class="action" method="POST"
+                  action="/employees/{{ employee.employee_id }}/add-leave">
+                <input type="number" name="days" placeholder="Days">
+                <button>Add leave</button>
+            </form>
+            <form class="action" method="POST"
+                  action="/employees/{{ employee.employee_id }}/take-leave">
+                <input type="number" name="days" placeholder="Days">
+                <button>Take leave</button>
+            </form>
+
+            <div class="row">
+                <a class="button" href="/employees/{{ employee.employee_id }}/edit">Edit</a>
+                <form method="POST" action="/employees/{{ employee.employee_id }}/delete">
+                    <button class="danger">Remove</button>
+                </form>
+            </div>
+        </section>
+
+        <h3>History</h3>
+        <ul class="history">
+            {% for entry in employee.history %}
+            <li>{{ entry }}</li>
+            {% else %}
+            <li>Nothing yet</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>

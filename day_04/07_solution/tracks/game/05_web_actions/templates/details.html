@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ character.name }} · Character Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Character Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/characters">Characters</a>
+        </nav>
+    </header>
+    <main>
+        <a href="/characters">Back to characters</a>
+        <section class="card">
+            <h2>{{ character.name }}</h2>
+            <table class="facts">
+                <tr><th>Character ID</th><td>{{ character.character_id }}</td></tr>
+                <tr><th>Health</th><td>{{ character.health }} / {{ character.max_health }}</td></tr>
+                <tr><th>Energy</th><td>{{ character.energy }} / {{ character.max_energy }}</td></tr>
+            </table>
+
+            <form class="action" method="POST"
+                  action="/characters/{{ character.character_id }}/heal">
+                <input type="number" name="amount" placeholder="Amount">
+                <button>Heal</button>
+            </form>
+            <form class="action" method="POST"
+                  action="/characters/{{ character.character_id }}/damage">
+                <input type="number" name="amount" placeholder="Amount">
+                <button>Damage</button>
+            </form>
+            <form class="action" method="POST"
+                  action="/characters/{{ character.character_id }}/skill">
+                <select name="target">
+                    {% for target in characters %}
+                    <option value="{{ target.character_id }}">{{ target.name }}</option>
+                    {% endfor %}
+                </select>
+                <button>Use skill</button>
+            </form>
+            <form class="action" method="POST"
+                  action="/characters/{{ character.character_id }}/rest">
+                <button>Rest</button>
+            </form>
+        </section>
+
+        <h3>History</h3>
+        <ul class="history">
+            {% for entry in character.history %}
+            <li>{{ entry }}</li>
+            {% else %}
+            <li>Nothing yet</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>

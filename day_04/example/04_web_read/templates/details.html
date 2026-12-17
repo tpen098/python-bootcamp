@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ employee.name }} · Employee Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Employee Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/employees">Employees</a>
+        </nav>
+    </header>
+    <main>
+        <a href="/employees">Back to employees</a>
+        <section class="card">
+            <h2>{{ employee.name }}</h2>
+            <table class="facts">
+                <tr><th>Employee ID</th><td>{{ employee.employee_id }}</td></tr>
+                <tr><th>Leave days</th><td>{{ employee.leave_days }}</td></tr>
+                <tr><th>Pay for one day</th><td>PHP {{ "{:,.2f}".format(employee.calculate_pay(1)) }}</td></tr>
+            </table>
+        </section>
+
+        <h3>History</h3>
+        <ul class="history">
+            {% for entry in employee.history %}
+            <li>{{ entry }}</li>
+            {% else %}
+            <li>Nothing yet</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accounts · Personal Banking</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Personal Banking</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/accounts">Accounts</a>
+            <a href="/accounts/new">Open account</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Accounts</h2>
+        <table>
+            <tr>
+                <th>Number</th>
+                <th>Owner</th>
+                <th>Balance</th>
+                <th>Status</th>
+            </tr>
+            {% for account in accounts %}
+            <tr>
+                <td>{{ account.account_number }}</td>
+                <td><a href="/accounts/{{ account.account_number }}">{{ account.owner }}</a></td>
+                <td>PHP {{ "{:,}".format(account.balance) }}</td>
+                <td>
+                    {% if account.balance == 0 %}
+                    <span class="tag tag-empty">Empty</span>
+                    {% else %}
+                    <span class="tag">Active</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a class="button" href="/accounts/new">Open account</a>
+    </main>
+</body>
+</html>

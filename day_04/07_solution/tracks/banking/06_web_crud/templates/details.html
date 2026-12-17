@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ account.owner }} · Personal Banking</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Personal Banking</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/accounts">Accounts</a>
+            <a href="/accounts/new">Open account</a>
+        </nav>
+    </header>
+    <main>
+        <a href="/accounts">Back to accounts</a>
+        <section class="card">
+            <h2>{{ account.owner }}</h2>
+            <table class="facts">
+                <tr><th>Account number</th><td>{{ account.account_number }}</td></tr>
+                <tr><th>Balance</th><td>PHP {{ "{:,}".format(account.balance) }}</td></tr>
+                <tr><th>Fee per withdrawal</th><td>PHP {{ account.calculate_fee() }}</td></tr>
+            </table>
+
+            <form class="action" method="POST"
+                  action="/accounts/{{ account.account_number }}/deposit">
+                <input type="number" name="amount" placeholder="Amount">
+                <button>Deposit</button>
+            </form>
+            <form class="action" method="POST"
+                  action="/accounts/{{ account.account_number }}/withdraw">
+                <input type="number" name="amount" placeholder="Amount">
+                <button>Withdraw</button>
+            </form>
+
+            <div class="row">
+                <a class="button" href="/accounts/{{ account.account_number }}/edit">Edit</a>
+                <form method="POST" action="/accounts/{{ account.account_number }}/delete">
+                    <button class="danger">Close account</button>
+                </form>
+            </div>
+        </section>
+
+        <h3>History</h3>
+        <ul class="history">
+            {% for entry in account.history %}
+            <li>{{ entry }}</li>
+            {% else %}
+            <li>Nothing yet</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>

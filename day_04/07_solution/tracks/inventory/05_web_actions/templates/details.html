@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }} · Inventory Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Inventory Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+        </nav>
+    </header>
+    <main>
+        <a href="/products">Back to products</a>
+        <section class="card">
+            <h2>{{ product.name }}</h2>
+            <table class="facts">
+                <tr><th>Product code</th><td>{{ product.product_code }}</td></tr>
+                <tr><th>Stock</th><td>{{ product.stock }}</td></tr>
+                <tr><th>Delivery fee for one</th><td>PHP {{ "{:,.2f}".format(product.calculate_delivery_fee(1)) }}</td></tr>
+            </table>
+
+            <form class="action" method="POST"
+                  action="/products/{{ product.product_code }}/restock">
+                <input type="number" name="quantity" placeholder="Quantity">
+                <button>Restock</button>
+            </form>
+            <form class="action" method="POST"
+                  action="/products/{{ product.product_code }}/sell">
+                <input type="number" name="quantity" placeholder="Quantity">
+                <button>Sell</button>
+            </form>
+        </section>
+
+        <h3>History</h3>
+        <ul class="history">
+            {% for entry in product.history %}
+            <li>{{ entry }}</li>
+            {% else %}
+            <li>Nothing yet</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ employee.name }}</title>
+</head>
+<body>
+    <h1>{{ employee.name }}</h1>
+    <p>Leave days: {{ employee.leave_days }}</p>
+
+    <form method="POST" action="/add-leave">
+        <input type="number" name="days">
+        <button>Add leave</button>
+    </form>
+
+    <form method="POST" action="/take-leave">
+        <input type="number" name="days">
+        <button>Take leave</button>
+    </form>
+</body>
+</html>

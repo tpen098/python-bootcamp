@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Open account · Personal Banking</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Personal Banking</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/accounts">Accounts</a>
+            <a href="/accounts/new">Open account</a>
+        </nav>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Open account</h2>
+            <form method="POST" action="/accounts/new">
+                <label>Account number <input name="account_number"></label>
+                <label>Owner <input name="owner"></label>
+                <label>Balance <input type="number" name="balance"></label>
+                <button>Open account</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

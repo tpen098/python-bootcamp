@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products · Inventory Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Inventory Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/products">Products</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Products</h2>
+        <table>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Stock</th>
+                <th>Status</th>
+            </tr>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_code }}</td>
+                <td><a href="/products/{{ product.product_code }}">{{ product.name }}</a></td>
+                <td>{{ product.stock }}</td>
+                <td>
+                    {% if product.stock == 0 %}
+                    <span class="tag tag-empty">Out of stock</span>
+                    {% else %}
+                    <span class="tag">Available</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </main>
+</body>
+</html>

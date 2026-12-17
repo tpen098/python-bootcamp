@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees · Employee Manager</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Employee Manager</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/employees">Employees</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Employees</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Leave days</th>
+                <th>Status</th>
+            </tr>
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee.employee_id }}</td>
+                <td><a href="/employees/{{ employee.employee_id }}">{{ employee.name }}</a></td>
+                <td>{{ employee.leave_days }}</td>
+                <td>
+                    {% if employee.leave_days == 0 %}
+                    <span class="tag tag-empty">No leave left</span>
+                    {% else %}
+                    <span class="tag">Can take leave</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </main>
+</body>
+</html>
