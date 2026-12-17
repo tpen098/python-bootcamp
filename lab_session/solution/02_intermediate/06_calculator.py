@@ -1,99 +1,126 @@
-import tkinter as tk
+from guizero import App, Box, PushButton, Text
+
+KEYS = [
+    ["7", "8", "9", "/"],
+    ["4", "5", "6", "*"],
+    ["1", "2", "3", "-"],
+    ["0", ".", "=", "+"],
+]
 
 
-class CalculatorApp:
-    """
-    A simple calculator GUI using Tkinter.
+def compute(first: float, operator: str, second: float) -> float:
+    if operator == "+":
+        return first + second
+    if operator == "-":
+        return first - second
+    if operator == "*":
+        return first * second
+    return first / second
 
-    Features:
-    - Supports basic arithmetic: +, -, *, /
-    - Has "Clear" and "=" functions
-    - Uses `eval()` to evaluate expressions (safe for this simple case)
-    """
 
+def format_number(number: float) -> str:
+    if number.is_integer():
+        return str(int(number))
+    return str(round(number, 10))
+
+
+class Calculator:
     def __init__(self):
-        # Create the main window
-        self.window = tk.Tk()
-        self.window.title("Simple Calculator")
+        self.clear()
 
-        # Holds the current expression as a string
-        self.expression: str = ""
+    def clear(self):
+        self.display = "0"
+        self.stored = None
+        self.operator = None
+        self.start_new = True
 
-        # Create the display label
-        self.display = tk.Label(
-            self.window,
-            text="",
-            anchor="e",
-            bg="white",
-            fg="black",
-            height=2,
-            width=25,
-            font=("Arial", 18)
-        )
-        self.display.grid(row=0, column=0, columnspan=4)
-
-        # Set up all calculator buttons
-        self.setup_buttons()
-
-    def press(self, value: str) -> None:
-        """Appends a digit or operator to the expression and updates display."""
-        self.expression += value
-        self.update_display()
-
-    def clear(self) -> None:
-        """Clears the expression."""
-        self.expression = ""
-        self.update_display()
-
-    def calculate(self) -> None:
-        """Evaluates the expression and updates the display."""
-        try:
-            result = eval(self.expression)
-            self.expression = str(result)
-        except Exception:
-            self.expression = "Error"
-        self.update_display()
-
-    def update_display(self) -> None:
-        """Updates the label to show the current expression."""
-        self.display.config(text=self.expression)
-
-    def make_button(self, text: str, row: int, column: int) -> None:
-        """Creates and places a button in the grid."""
-        if text == "C":
-            command = self.clear
-        elif text == "=":
-            command = self.calculate
+    def press_digit(self, digit: str):
+        if self.start_new:
+            self.display = digit
+            self.start_new = False
+        elif self.display == "0":
+            self.display = digit
         else:
-            command = lambda t=text: self.press(t)
+            self.display += digit
 
-        button = tk.Button(
-            self.window,
-            text=text,
-            width=5,
-            height=2,
-            font=("Arial", 16),
-            command=command
-        )
-        button.grid(row=row, column=column, padx=5, pady=5)
+    def press_point(self):
+        if self.start_new:
+            self.display = "0."
+            self.start_new = False
+        elif "." not in self.display:
+            self.display += "."
 
-    def setup_buttons(self) -> None:
-        """Creates and places all calculator buttons."""
-        buttons = [
-            ("7", 1, 0), ("8", 1, 1), ("9", 1, 2), ("/", 1, 3),
-            ("4", 2, 0), ("5", 2, 1), ("6", 2, 2), ("*", 2, 3),
-            ("1", 3, 0), ("2", 3, 1), ("3", 3, 2), ("-", 3, 3),
-            ("0", 4, 0), ("C", 4, 1), ("=", 4, 2), ("+", 4, 3),
-        ]
+    def press_operator(self, operator: str):
+        if self.operator is not None and not self.start_new:
+            self.equals()
 
-        for text, row, col in buttons:
-            self.make_button(text, row, col)
+        if self.display == "Error":
+            return
 
-    def run(self) -> None:
-        """Starts the main event loop."""
-        self.window.mainloop()
+        self.stored = float(self.display)
+        self.operator = operator
+        self.start_new = True
+
+    def equals(self):
+        if self.operator is None:
+            return
+
+        try:
+            result = compute(self.stored, self.operator, float(self.display))
+            self.display = format_number(result)
+        except ZeroDivisionError:
+            self.display = "Error"
+
+        self.stored = None
+        self.operator = None
+        self.start_new = True
+
+    def press(self, key: str):
+        if key.isdigit():
+            self.press_digit(key)
+        elif key == ".":
+            self.press_point()
+        elif key == "=":
+            self.equals()
+        elif key == "C":
+            self.clear()
+        else:
+            self.press_operator(key)
 
 
-if __name__ == "__main__":
-    app = CalculatorApp()
-    app.run()
+check = Calculator()
+for key in "12+3=":
+    check.press(key)
+print(check.display)  # 15
+
+check.clear()
+for key in "2+3*4=":
+    check.press(key)
+print(check.display)  # 20, keys run left to right like a pocket calculator
+
+check.clear()
+for key in "7/0=":
+    check.press(key)
+print(check.display)  # Error
+
+calculator = Calculator()
+
+
+def press(key: str):
+    calculator.press(key)
+    display.value = calculator.display
+
+
+app = App(title="Calculator", width=260, height=330, bg="#f1f5f9")
+
+display = Text(app, text="0", size=26, font="Arial", width="fill", align="top")
+keypad = Box(app, layout="grid")
+for row, keys in enumerate(KEYS):
+    for column, key in enumerate(keys):
+        PushButton(keypad, text=key, grid=[column, row], width=3, command=press, args=[key])
+
+clear_button = PushButton(app, text="C", width=14, command=press, args=["C"])
+clear_button.bg = "#dc2626"
+clear_button.text_color = "white"
+
+app.display()

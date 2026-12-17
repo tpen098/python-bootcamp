@@ -1,109 +1,86 @@
-import tkinter as tk
+from guizero import App, Box, PushButton, Text
+
+KEYS = [
+    ["7", "8", "9", "/"],
+    ["4", "5", "6", "*"],
+    ["1", "2", "3", "-"],
+    ["0", ".", "=", "+"],
+]
 
 
-class CalculatorApp:
-    """
-    A simple calculator GUI using Tkinter.
+def compute(first: float, operator: str, second: float) -> float:
+    """TODO: Return first + - * or / second, depending on operator"""
 
-    Features:
-    - Supports basic arithmetic: +, -, *, /
-    - Has "Clear" and "=" functions
-    - Uses `eval()` to evaluate expressions (safe for this simple case)
-    """
 
+def format_number(number: float) -> str:
+    """TODO: Return "15" for 15.0 and "0.5" for 0.5"""
+
+
+class Calculator:
     def __init__(self):
-        # Create the main window
-        self.window = tk.Tk()
-        self.window.title("Simple Calculator")
+        self.clear()
 
-        # Holds the current expression as a string
-        self.expression: str = ""
+    def clear(self):
+        self.display = "0"
+        self.stored = None
+        self.operator = None
+        self.start_new = True
 
-        # Create the display label
-        self.display = tk.Label(
-            self.window,
-            text="",
-            anchor="e",
-            bg="white",
-            fg="black",
-            height=2,
-            width=25,
-            font=("Arial", 18)
-        )
-        self.display.grid(row=0, column=0, columnspan=4)
+    def press_digit(self, digit: str):
+        """TODO: Start a new number when start_new is True, otherwise add digit to the end
 
-        # TODO: Call a method to create all the buttons
-        # self.setup_buttons()
-
-    def press(self, value: str) -> None:
+        Replace a lone "0" instead of making "07"
         """
-        Appends a digit or operator to the current expression and updates the display.
 
-        Args:
-            value: The value of the button pressed (e.g., "1", "+", etc.)
-        """
-        self.expression += value
-        self.update_display()
+    def press_point(self):
+        """TODO: Add "." once per number; start a new number as "0." """
 
-    def clear(self) -> None:
-        """
-        Clears the current expression.
-        """
-        self.expression = ""
-        self.update_display()
+    def press_operator(self, operator: str):
+        """TODO: Store the number on display and the operator, and get ready for a new number
 
-    def calculate(self) -> None:
+        If an operator is already waiting, run equals() first so 2 + 3 + shows 5
         """
-        Evaluates the current expression using eval() and updates the display with the result.
 
-        If evaluation fails, displays "Error".
-        """
-        try:
-            result = eval(self.expression)  # ⚠️ okay for this toy project
-            self.expression = str(result)
-        except Exception:
-            self.expression = "Error"
-        self.update_display()
+    def equals(self):
+        """TODO: Show the result of stored, operator, and the number on display
 
-    def update_display(self) -> None:
+        Show "Error" when dividing by zero, then forget the stored number and operator
         """
-        Updates the label to show the current expression.
-        """
-        self.display.config(text=self.expression)
 
-    def make_button(self, text: str, row: int, column: int) -> None:
-        """
-        Creates a single button and places it in the grid.
-
-        Args:
-            text: The label of the button.
-            row: The row in the grid.
-            column: The column in the grid.
-        """
-        # TODO: Bind the correct command based on the button type
-        pass
-
-    def setup_buttons(self) -> None:
-        """
-        Creates and places all calculator buttons.
-        You may use `make_button` to avoid repeating code.
-
-        Recommended layout:
-            7 | 8 | 9 | /
-            4 | 5 | 6 | *
-            1 | 2 | 3 | -
-            0 | C | = | +
-        """
-        # TODO: Call make_button(...) multiple times to create the layout
-        pass
-
-    def run(self) -> None:
-        """
-        Starts the main event loop for the app.
-        """
-        self.window.mainloop()
+    def press(self, key: str):
+        """TODO: Send key to the matching method: digits, ".", "=", "C", or an operator"""
 
 
-if __name__ == "__main__":
-    app = CalculatorApp()
-    app.run()
+check = Calculator()
+for key in "12+3=":
+    check.press(key)
+print(check.display)  # 15
+
+check.clear()
+for key in "2+3*4=":
+    check.press(key)
+print(check.display)  # 20, keys run left to right like a pocket calculator
+
+check.clear()
+for key in "7/0=":
+    check.press(key)
+print(check.display)  # Error
+
+calculator = Calculator()
+
+
+def press(key: str):
+    # TODO: Pass key to calculator, then show calculator.display in display
+    pass
+
+
+app = App(title="Calculator", width=260, height=330, bg="#f1f5f9")
+
+display = Text(app, text="0", size=26, font="Arial", width="fill", align="top")
+keypad = Box(app, layout="grid")
+# TODO: Add one PushButton per key in KEYS inside keypad, using grid=[column, row]
+# TODO: Each button runs press with its own key (command=press, args=[key])
+
+# TODO: Add a red C button under the keypad that runs press with "C"
+
+app.display()
