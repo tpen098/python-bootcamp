@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Log in</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Profile Page</h1>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Log in</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="/login">
+                <label>Username
+                    <input type="text" name="username">
+                </label>
+                <label>Password
+                    <input type="password" name="password">
+                </label>
+                <button>Log in</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
