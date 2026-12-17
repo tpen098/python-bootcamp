@@ -1,5 +1,5 @@
 example = "Hello World"
-var_example = example.lower()
+result = example.lower()
 
 print(example)
-print(var_example)
+print(result)
