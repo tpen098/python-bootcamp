@@ -1,5 +1,3 @@
-from guizero import App, Slider, Text
-
 BOILING_POINT = 100
 
 app = App(title="Thermostat", width=320, height=160)

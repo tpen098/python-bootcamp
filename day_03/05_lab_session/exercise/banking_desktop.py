@@ -1,8 +1,3 @@
-from abc import ABC, abstractmethod
-
-from guizero import App, Box, ListBox, PushButton, Text, TextBox
-
-
 class InsufficientFundsError(ValueError):
     pass
 
