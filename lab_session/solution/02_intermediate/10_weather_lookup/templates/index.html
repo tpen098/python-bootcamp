@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Lookup</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Weather Lookup</h1>
+    </header>
+    <main>
+        <form method="POST" action="/weather">
+            <input type="text" name="city" placeholder="City">
+            <button>Look up</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if report %}
+        <section class="card">
+            <h2>{{ report.place }}</h2>
+            <p>{{ report.summary }}</p>
+            <table>
+                <tr><th>Temperature</th><td>{{ report.temperature }} °C</td></tr>
+                <tr><th>Humidity</th><td>{{ report.humidity }}%</td></tr>
+                <tr><th>Wind</th><td>{{ report.wind }} km/h</td></tr>
+            </table>
+        </section>
+        {% endif %}
+
+        {% if recent %}
+        <h3>Recent searches</h3>
+        {% for place in recent %}
+        <form class="inline" method="POST" action="/weather">
+            <input type="hidden" name="city" value="{{ place.split(',')[0] }}">
+            <button class="secondary">{{ place }}</button>
+        </form>
+        {% endfor %}
+        {% endif %}
+    </main>
+</body>
+</html>
