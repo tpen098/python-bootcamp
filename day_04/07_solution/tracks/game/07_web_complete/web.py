@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, redirect, render_template, request
 
 from models.party import create_sample_party
 from models.character import Knight
@@ -125,7 +125,7 @@ def use_skill(character_id):
     except ValueError as error:
         return render_details(character, error)
 
-    return redirect(url_for("show_character", character_id=character_id, target=target.character_id))
+    return redirect(f"/characters/{character_id}")
 
 
 @app.get("/characters/<character_id>/edit")
