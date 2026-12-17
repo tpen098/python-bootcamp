@@ -1,4 +1,5 @@
 def convert_below_thousand(num: int) -> str:
+    """Helper to convert numbers from 1 to 999 into words."""
     # Word lists for single digits, teens, and tens
     ONES = ["zero", "one", "two", "three", "four", "five",
             "six", "seven", "eight", "nine"]
@@ -9,7 +10,6 @@ def convert_below_thousand(num: int) -> str:
     TENS = ["", "", "twenty", "thirty", "forty", "fifty",
             "sixty", "seventy", "eighty", "ninety"]
 
-    """Helper to convert numbers from 1 to 999 into words."""
     parts = []
 
     # Extract hundreds and remainder
