@@ -1,7 +1,7 @@
-def happy(string):
-    return string + " :D"
+def add(num1, num2):
+    result = num1 + num2
+    return result
 
 
-message = "Hello World"
-happy_message = happy(message)
-print(happy_message)
+add_result = add(1, 2)
+print(add_result)
