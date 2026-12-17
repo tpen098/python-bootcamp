@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dollar Conversion</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Dollar Conversion</h1>
+    </header>
+    <main>
+        <section class="card">
+            <form method="POST" action="/convert">
+                <label>Amount in USD
+                    <input type="text" name="amount" value="{{ amount }}">
+                </label>
+                <label>Currency
+                    <select name="code">
+                        {% for rate_code in exchange.rates %}
+                        <option {% if rate_code == code %}selected{% endif %}>{{ rate_code }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <button>Convert</button>
+            </form>
+
+            {% if result %}
+            <p class="result">{{ result }}</p>
+            {% endif %}
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+        </section>
+
+        <p class="muted">Rates from {{ exchange.updated }} ({{ exchange.source }})</p>
+        <form method="POST" action="/refresh">
+            <button class="secondary">Refresh rates</button>
+        </form>
+    </main>
+</body>
+</html>
