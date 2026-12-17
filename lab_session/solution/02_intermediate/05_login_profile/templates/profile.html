@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ account.name }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Profile Page</h1>
+    </header>
+    <main>
+        <section class="card">
+            <h2>{{ account.name }}</h2>
+            <p class="muted">@{{ account.username }}</p>
+            <p>{{ account.bio or "No bio yet" }}</p>
+        </section>
+
+        <section class="card">
+            <h2>Edit profile</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="/profile">
+                <label>Name
+                    <input type="text" name="name" value="{{ account.name }}">
+                </label>
+                <label>Bio
+                    <textarea name="bio" rows="3">{{ account.bio }}</textarea>
+                </label>
+                <button>Save</button>
+            </form>
+        </section>
+
+        <form method="POST" action="/logout">
+            <button class="secondary">Log out</button>
+        </form>
+    </main>
+</body>
+</html>

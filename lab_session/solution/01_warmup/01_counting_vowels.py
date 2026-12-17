@@ -1,6 +1,14 @@
-def count_vowels(string: str) -> int:
-    """Return the number of vowels in the given string"""
-    return sum(1 for char in string if char in "aeiou")
+def count_vowels(text: str) -> int:
+    """Return the number of vowels (a, e, i, o, u) in text, in either case"""
+    count = 0
+
+    for char in text.lower():
+        if char in "aeiou":
+            count += 1
+
+    return count
 
 
-print(count_vowels("hello"))
+print(count_vowels("hello"))  # 2
+print(count_vowels("PYTHON"))  # 1
+print(count_vowels("rhythm"))  # 0

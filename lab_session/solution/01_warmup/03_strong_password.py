@@ -1,38 +1,28 @@
 def is_strong_password(password: str) -> bool:
-    """
-    Returns True if the password meets the following criteria:
+    """Return True if password meets all of these rules:
+
     - At least 8 characters
-    - Contains at least one digit
-    - Contains at least one uppercase letter
-    - Contains at least one lowercase letter
+    - At least one digit
+    - At least one uppercase letter
+    - At least one lowercase letter
     """
+    has_digit = False
+    has_upper = False
+    has_lower = False
 
-    at_least_8_char = len(password) >= 8
-    contains_at_least_one_digit = any(char.isdigit() for char in password)
-    contains_at_least_one_uppercase_letter = any(char.isupper() for char in password)
-    contains_at_least_one_lowercase_letter = any(char.islower() for char in password)
+    for char in password:
+        if char.isdigit():
+            has_digit = True
+        elif char.isupper():
+            has_upper = True
+        elif char.islower():
+            has_lower = True
 
-    return (
-            at_least_8_char
-            and contains_at_least_one_digit
-            and contains_at_least_one_uppercase_letter
-            and contains_at_least_one_lowercase_letter
-    )
+    return len(password) >= 8 and has_digit and has_upper and has_lower
 
 
-test_passwords = {
-    "Short7": False,  # Too short
-    "longbutnocaps123": False,  # No uppercase
-    "LONGBUTNOLOWER123": False,  # No lowercase
-    "NoDigitsHere!": False,  # No digits
-    "Valid123Password": True,  # Valid
-    "12345678": False,  # No letters
-    "lowerUPPER123": True,  # Valid
-    "Mix3dCaseWithSymbols!": True,  # Valid (symbols allowed but not required)
-    "UPPERlower": False,  # No digit
-    "": False,  # Empty string
-}
-
-for pwd, expected in test_passwords.items():
-    result = is_strong_password(pwd)
-    print(f"{pwd!r:25} -> {result} (Expected: {expected})")
+print(is_strong_password("Short7"))  # False: too short
+print(is_strong_password("longbutnocaps123"))  # False: no uppercase
+print(is_strong_password("LONGBUTNOLOWER123"))  # False: no lowercase
+print(is_strong_password("NoDigitsHere"))  # False: no digit
+print(is_strong_password("Valid123Password"))  # True

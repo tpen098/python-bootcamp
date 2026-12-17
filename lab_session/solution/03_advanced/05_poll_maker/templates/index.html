@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Poll Maker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Poll Maker</h1>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Polls</h2>
+            {% for poll in polls %}
+            <p>
+                <a href="/polls/{{ loop.index }}">{{ poll.question }}</a>
+                <span class="muted">· {{ poll.total }} vote{{ "" if poll.total == 1 else "s" }}</span>
+            </p>
+            {% else %}
+            <p class="muted">No polls yet. Make the first one below.</p>
+            {% endfor %}
+        </section>
+
+        <section class="card">
+            <h2>New poll</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="/polls">
+                <label>Question
+                    <input type="text" name="question" value="{{ form.question if form else '' }}">
+                </label>
+                <label>Options, one per line
+                    <textarea name="options" rows="4">{{ form.options if form else '' }}</textarea>
+                </label>
+                <button>Create poll</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
