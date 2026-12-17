@@ -32,7 +32,8 @@ def add_top(deck, other):
 
 
 def add_bottom(deck: list[str], other: list[str]):
-    deck.extend(other)
+    for card in other:
+        deck.append(card)
 
 
 def add_random(deck, other):
