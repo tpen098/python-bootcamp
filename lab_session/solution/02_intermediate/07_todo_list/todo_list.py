@@ -71,7 +71,7 @@ def run_command(todo: TodoList, command: str) -> bool:
     if action == "add":
         todo.add(rest)
     elif action in ["done", "delete"]:
-        if not rest.isdigit():
+        if not rest.isdecimal():
             raise ValueError(f"Type a task number after {action}")
         if action == "done":
             todo.finish(int(rest))

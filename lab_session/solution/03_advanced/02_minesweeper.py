@@ -139,7 +139,7 @@ def refresh():
 
             if (row, column) in board.revealed:
                 button.bg = "#e2e8f0"
-                button.text_color = NUMBER_COLORS[int(label)] if label.isdigit() else "#1f2937"
+                button.text_color = NUMBER_COLORS[int(label)] if label.isdecimal() else "#1f2937"
                 button.disable()
             else:
                 button.bg = "#cbd5e1"

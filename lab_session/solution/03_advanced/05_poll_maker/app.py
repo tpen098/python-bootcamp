@@ -75,7 +75,7 @@ class Polls:
         return len(self.polls)
 
     def get(self, number: str) -> Poll:
-        if not number.isdigit() or not 1 <= int(number) <= len(self.polls):
+        if not number.isdecimal() or not 1 <= int(number) <= len(self.polls):
             raise ValueError(f"There is no poll {number}")
 
         return self.polls[int(number) - 1]
