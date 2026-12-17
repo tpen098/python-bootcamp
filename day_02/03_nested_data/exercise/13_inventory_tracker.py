@@ -1,7 +1,7 @@
 def add(inventory):
     """TODO:
         Ask for item name, info, and stock
-        Create a dictionary with key: name, info, stock
+        Create a dictionary with keys "Name", "Info", and "Stock"
         Add that dictionary to inventory
     """
 
@@ -33,16 +33,16 @@ def main():
     while running:
         command = input("Command: ")
         if command == "add":
-            # TODO: Use add command"""
+            # TODO: Use add command
             pass
         elif command == "remove":
-            #  TODO: Use remove command"""
+            #  TODO: Use remove command
             pass
         elif command == "read":
-            # TODO: Use read command"""
+            # TODO: Use read command
             pass
         elif command == "show":
-            # TODO: Use show command"""
+            # TODO: Use show command
             pass
         elif command == "exit":
             running = False

@@ -9,5 +9,3 @@ Student Records:
     Student: Joseph scored 81 in the exam.
 """
 print(f"Student: name scored score in the exam.")
-
-# Challenge: Print the highest scorer

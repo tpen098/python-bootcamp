@@ -2,6 +2,6 @@
 email_input = input("Enter your email address: ")
 
 if email_input.endswith('@gmail.com'):
-    print("This is a valid gmail address")
+    print("Ends with @gmail.com")
 else:
-    print("This is NOT a valid gmail address")
+    print("Does not end with @gmail.com")

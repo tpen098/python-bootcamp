@@ -18,6 +18,9 @@ def main():
         command = input("Command: ")
         if command == "spend":
             spend(current_expenses)
+        # TODO: Handle refund and show here
+        elif command == "exit":
+            running = False
 
 
 main()
