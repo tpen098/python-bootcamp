@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Shopping Cart</h1>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Products</h2>
+            <table>
+                {% for name, price in products.items() %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>PHP {{ "{:,.2f}".format(price) }}</td>
+                    <td>
+                        <form method="POST" action="/add">
+                            <input type="hidden" name="name" value="{{ name }}">
+                            <button>Add</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Your cart ({{ cart.count }})</h2>
+            {% if cart.items %}
+            <table>
+                {% for name, quantity in cart.items.items() %}
+                <tr>
+                    <td>{{ name }}</td>
+                    <td>× {{ quantity }}</td>
+                    <td>PHP {{ "{:,.2f}".format(cart.line_total(name)) }}</td>
+                    <td>
+                        <form method="POST" action="/remove">
+                            <input type="hidden" name="name" value="{{ name }}">
+                            <button class="secondary">Remove one</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                <tr>
+                    <th>Total</th>
+                    <td></td>
+                    <th>PHP {{ "{:,.2f}".format(cart.total) }}</th>
+                    <td></td>
+                </tr>
+            </table>
+            <form method="POST" action="/clear">
+                <button class="danger">Clear cart</button>
+            </form>
+            {% else %}
+            <p class="muted">Your cart is empty</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
