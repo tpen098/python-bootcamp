@@ -30,7 +30,7 @@ def add_random(deck, other):
     """Challenge: TODO: Add cards in other randomly to deck"""
 
 
-def load(filename) -> list[str]:
+def load(filename):
     """Challenge: TODO: Returns a list of cards loaded from a file"""
 
 
