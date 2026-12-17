@@ -4,7 +4,7 @@ user_input = input("Enter number: ")
 user_input = user_input.strip()
 user_input = user_input.replace(",", "")
 
-if user_input.isnumeric():
+if user_input.isdecimal():
     user_input = int(user_input)
     print(user_input + 1)
 else:
