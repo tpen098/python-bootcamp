@@ -1,8 +1,16 @@
 def is_strong_password(password: str) -> bool:
-    """
-    Returns True if the password meets the following criteria:
+    """Return True if password meets all of these rules:
+
     - At least 8 characters
-    - Contains at least one digit
-    - Contains at least one uppercase letter
-    - Contains at least one lowercase letter
+    - At least one digit
+    - At least one uppercase letter
+    - At least one lowercase letter
     """
+    pass
+
+
+print(is_strong_password("Short7"))  # False: too short
+print(is_strong_password("longbutnocaps123"))  # False: no uppercase
+print(is_strong_password("LONGBUTNOLOWER123"))  # False: no lowercase
+print(is_strong_password("NoDigitsHere"))  # False: no digit
+print(is_strong_password("Valid123Password"))  # True

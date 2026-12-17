@@ -1,5 +1,13 @@
-def anagram(first: str, second: str) -> bool:
-    """Returns True if the first and second word are anagrams.
+def is_anagram(first: str, second: str) -> bool:
+    """Return True if first and second use exactly the same letters
 
-    Note: Listen and Silent are anagrams
+    Ignore case and spaces
     """
+    pass
+
+
+print(is_anagram("listen", "silent"))  # True
+print(is_anagram("Listen", "Silent"))  # True
+print(is_anagram("Dormitory", "dirty room"))  # True
+print(is_anagram("evil", "vill"))  # False
+print(is_anagram("a", "aaa"))  # False
