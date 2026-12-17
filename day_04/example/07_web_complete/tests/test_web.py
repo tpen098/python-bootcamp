@@ -33,6 +33,15 @@ def test_create(client):
     assert web.company.find("E004") is not None
 
 
+def test_reserved_id_cannot_be_created(client):
+    data = {"employee_id": "new", "name": "Test", "leave_days": "5"}
+
+    response = client.post("/employees/new", data=data)
+
+    assert response.status_code == 400
+    assert web.company.find("new") is None
+
+
 def test_duplicate_id_keeps_collection(client):
     data = {"employee_id": "E001", "name": "Copy", "leave_days": "5"}
 

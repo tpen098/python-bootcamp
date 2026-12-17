@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, request
+from flask import Flask, redirect, render_template, request, url_for
 
 from models.party import create_sample_party
 from models.character import Knight
@@ -44,6 +44,9 @@ def create_character():
     character_id = request.form.get("character_id", "").strip()
 
     try:
+        if character_id == "new":
+            raise ValueError("Character ID 'new' is reserved")
+
         name = request.form.get("name", "")
         health = read_number("health")
         party.add(Knight(character_id, name, health))
@@ -114,12 +117,15 @@ def use_skill(character_id):
     if character is None or target is None:
         return "Character not found", 404
 
+    if target is character:
+        return render_details(character, "Choose a different character as the target")
+
     try:
         character.use_skill(target)
     except ValueError as error:
         return render_details(character, error)
 
-    return redirect(f"/characters/{character_id}")
+    return redirect(url_for("show_character", character_id=character_id, target=target.character_id))
 
 
 @app.get("/characters/<character_id>/edit")

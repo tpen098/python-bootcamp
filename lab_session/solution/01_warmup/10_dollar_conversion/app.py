@@ -1,4 +1,5 @@
 import json
+from math import isfinite
 from pathlib import Path
 
 import requests
@@ -47,6 +48,8 @@ def convert():
 
     try:
         amount = float(request.form["amount"])
+        if not isfinite(amount):
+            raise ValueError
     except ValueError:
         return render_template("index.html", exchange=exchange, code=code, error="Enter a number")
 

@@ -24,7 +24,10 @@ def new_employee():
 
 @app.post("/employees/new")
 def create_employee():
-    employee_id = request.form["employee_id"]
+    employee_id = request.form["employee_id"].strip()
+    if employee_id == "new":
+        return "Employee ID 'new' is reserved", 400
+
     name = request.form["name"]
     leave_days = int(request.form["leave_days"])
 

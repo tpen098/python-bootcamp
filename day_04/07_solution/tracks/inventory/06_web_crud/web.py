@@ -24,7 +24,10 @@ def new_product():
 
 @app.post("/products/new")
 def create_product():
-    product_code = request.form["product_code"]
+    product_code = request.form["product_code"].strip()
+    if product_code == "new":
+        return "Product code 'new' is reserved", 400
+
     name = request.form["name"]
     stock = int(request.form["stock"])
 

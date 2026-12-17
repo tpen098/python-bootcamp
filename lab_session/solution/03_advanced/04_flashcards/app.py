@@ -202,8 +202,9 @@ def flip_card():
 
 @app.post("/study/mark")
 def mark_card():
-    if study.active and not study.finished:
-        study.mark(request.form["result"] == "right")
+    result = request.form.get("result")
+    if study.active and not study.finished and study.showing_back and result in ("right", "wrong"):
+        study.mark(result == "right")
         save_json(PROGRESS_FILE, progress.results)
 
     return redirect("/study")

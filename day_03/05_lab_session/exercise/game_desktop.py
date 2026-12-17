@@ -184,6 +184,7 @@ class GameApp:
     def refresh(self):
         selected = self.character_list.value
         self.character_list.clear()
+        selected_target = self.target_combo.value
         self.target_combo.clear()
 
         for character in self.party.items:
@@ -191,6 +192,9 @@ class GameApp:
             self.target_combo.append(character.character_id)
             if selected and selected.split()[0] == character.character_id:
                 self.character_list.value = str(character)
+
+        if self.party.find(selected_target) is not None:
+            self.target_combo.value = selected_target
 
         self.show_selected()
 
@@ -203,7 +207,8 @@ class GameApp:
         self.refresh()
 
     def use_skill(self):
-        # TODO: Find the target from target_combo, call use_skill(), show the message with app.info()
+        # TODO: Find the target from target_combo and warn if it is the selected character
+        # TODO: Call use_skill() and show the message with app.info()
         self.refresh()
 
     def rest(self):

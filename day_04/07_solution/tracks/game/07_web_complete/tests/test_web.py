@@ -33,6 +33,32 @@ def test_create(client):
     assert web.party.find("C004") is not None
 
 
+def test_reserved_id_cannot_be_created(client):
+    data = {"character_id": "new", "name": "Test", "health": "5"}
+
+    response = client.post("/characters/new", data=data)
+
+    assert response.status_code == 400
+    assert web.party.find("new") is None
+
+
+def test_skill_keeps_the_selected_target(client):
+    response = client.post("/characters/C001/skill", data={"target": "C003"}, follow_redirects=True)
+    page = response.get_data(as_text=True)
+
+    assert '<option value="C003" selected>' in page
+    assert '<option value="C001"' not in page
+    assert web.party.find("C003").health == 95
+
+
+def test_self_target_does_not_spend_energy_or_health(client):
+    response = client.post("/characters/C001/skill", data={"target": "C001"})
+
+    assert response.status_code == 400
+    assert web.party.find("C001").health == 100
+    assert web.party.find("C001").energy == 50
+
+
 def test_duplicate_id_keeps_collection(client):
     data = {"character_id": "C001", "name": "Copy", "health": "5"}
 

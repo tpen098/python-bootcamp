@@ -97,8 +97,8 @@ def battle(player: Pokemon):
     2. Let the player choose a move to use.
         - If all moves have 0 PP, skip player's turn.
     3. Let the enemy randomly pick and use a usable move.
-    4. Repeat until one Pokémon is knocked out.
-    5. Print result (win or lose).
+    4. Repeat until one Pokémon is knocked out. If neither can deal damage, end in a draw.
+    5. Print the result (win, loss, or draw).
 
     Tips:
     - Use `input()` to let user select a move.
@@ -118,12 +118,13 @@ CHALLENGES (If you want extra XP):
 
 1. Multiple Rounds
     - Can you let the player fight a series of enemy Pokémon?
-    - Each round ends when one Pokémon is knocked out.
+    - Start a new battle only after a win.
     - Heal the player a bit after each win?
 
 2. Random Pokémon and Moves
     - Load data from `pokedex.json` and `moves.json`.
-    - Randomly select Pokémon and assign them appropriate moves.
+    - Pick moves that match the Pokémon's types and have positive power and PP.
+    - Skip moves with missing power. Their special effects are outside this exercise.
 
 3. Damage Randomization
     - Add randomness to damage: e.g., multiply by a random float between 0.85 and 1.0.
@@ -131,7 +132,8 @@ CHALLENGES (If you want extra XP):
 
 4. Type Effectiveness (Bonus Hard Mode)
     - Add basic type effectiveness logic (e.g., Fire > Grass).
-    - You'll need a type effectiveness table (dict of dicts or matrix).
+    - Use type_chart.json from the solution folder or make your own table.
+    - Check for immunities when deciding whether either Pokémon can deal damage.
 """
 
 # --------------------------

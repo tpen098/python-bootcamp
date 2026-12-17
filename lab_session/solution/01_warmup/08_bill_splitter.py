@@ -1,3 +1,5 @@
+from math import isfinite
+
 from guizero import App, Combo, PushButton, Slider, Text, TextBox
 
 TIPS = ["0%", "10%", "15%", "20%"]
@@ -18,7 +20,7 @@ def calculate():
     except ValueError:
         total = 0
 
-    if total <= 0:
+    if not isfinite(total) or total <= 0:
         result.value = "Enter a bill amount above 0"
         result.text_color = "#b91c1c"
         return

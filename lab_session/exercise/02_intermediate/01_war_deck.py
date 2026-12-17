@@ -43,6 +43,7 @@ def play_game(pile1: list[Card], pile2: list[Card]):
     Before each round, ask "Press Enter to flip, or type a to play the rest: " (stop asking after a)
     After each round, print "Player 1 takes the cards · Player 1: 28 · Player 2: 24"
     Finish with "Player 1 wins after 213 rounds!"
+    At the round limit, report a draw for equal piles or say who has more cards
     """
 
 

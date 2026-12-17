@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, request
+from flask import Flask, redirect, render_template, request, url_for
 
 from models.party import create_sample_party
 
@@ -71,9 +71,12 @@ def use_skill(character_id):
     if character is None or target is None:
         return "Character not found", 404
 
+    if target is character:
+        return "Choose a different character as the target", 400
+
     character.use_skill(target)
 
-    return redirect(f"/characters/{character_id}")
+    return redirect(url_for("show_character", character_id=character_id, target=target.character_id))
 
 
 if __name__ == "__main__":

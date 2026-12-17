@@ -33,6 +33,15 @@ def test_create(client):
     assert web.bank.find("A004") is not None
 
 
+def test_reserved_id_cannot_be_created(client):
+    data = {"account_number": "new", "owner": "Test", "balance": "5"}
+
+    response = client.post("/accounts/new", data=data)
+
+    assert response.status_code == 400
+    assert web.bank.find("new") is None
+
+
 def test_duplicate_id_keeps_collection(client):
     data = {"account_number": "A001", "owner": "Copy", "balance": "5"}
 

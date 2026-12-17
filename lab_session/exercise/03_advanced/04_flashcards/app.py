@@ -125,6 +125,7 @@ def show_card():
 # TODO: POST "/study/flip" flips the card, then goes back to "/study"
 
 # TODO: POST "/study/mark" marks the card right when the form's result is "right", saves the progress, then goes back to "/study"
+# TODO: Only mark a card after showing its answer, so a double click cannot score the next card
 # TODO: Skip flipping and marking when the deck is finished, so a refreshed page can't go past the last card
 
 

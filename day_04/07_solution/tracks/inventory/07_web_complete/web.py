@@ -42,6 +42,9 @@ def create_product():
     product_code = request.form.get("product_code", "").strip()
 
     try:
+        if product_code == "new":
+            raise ValueError("Product code 'new' is reserved")
+
         name = request.form.get("name", "")
         stock = read_number("stock")
         inventory.add(PhysicalProduct(product_code, name, stock))

@@ -24,7 +24,10 @@ def new_account():
 
 @app.post("/accounts/new")
 def create_account():
-    account_number = request.form["account_number"]
+    account_number = request.form["account_number"].strip()
+    if account_number == "new":
+        return "Account number 'new' is reserved", 400
+
     owner = request.form["owner"]
     balance = int(request.form["balance"])
 

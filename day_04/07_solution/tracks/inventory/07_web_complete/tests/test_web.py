@@ -33,6 +33,15 @@ def test_create(client):
     assert web.inventory.find("P004") is not None
 
 
+def test_reserved_id_cannot_be_created(client):
+    data = {"product_code": "new", "name": "Test", "stock": "5"}
+
+    response = client.post("/products/new", data=data)
+
+    assert response.status_code == 400
+    assert web.inventory.find("new") is None
+
+
 def test_duplicate_id_keeps_collection(client):
     data = {"product_code": "P001", "name": "Copy", "stock": "5"}
 

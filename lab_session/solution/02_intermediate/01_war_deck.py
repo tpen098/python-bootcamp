@@ -80,6 +80,8 @@ def play_game(pile1: list[Card], pile2: list[Card]):
         print(f"Player 1 wins after {rounds} rounds!")
     elif not pile1:
         print(f"Player 2 wins after {rounds} rounds!")
+    elif len(pile1) == len(pile2):
+        print(f"Draw after {rounds} rounds! Both players have {len(pile1)} cards.")
     else:
         leader = "Player 1" if len(pile1) > len(pile2) else "Player 2"
         print(f"No winner after {MAX_ROUNDS} rounds; {leader} has more cards")

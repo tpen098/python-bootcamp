@@ -1,7 +1,10 @@
 import json
 import random
 from enum import Enum
+from pathlib import Path
 from typing import Optional
+
+DATA_DIR = Path(__file__).parent
 
 
 class NoMorePP(ValueError):
@@ -43,7 +46,7 @@ class Move:
         Type.ROCK, Type.BUG, Type.STEEL, Type.ICE, Type.DRAGON, Type.DARK
     }
 
-    def __init__(self, name: str, type_: str, power: int, pp: int, accuracy: int):
+    def __init__(self, name: str, type_: str, power: int, pp: int, accuracy: int = 100):
         self.name = name
         self.type = type_
         self.power = power
@@ -61,6 +64,13 @@ class Move:
     def hits(self) -> bool:
         return random.random() * 100 < self.accuracy
 
+    def effectiveness(self, target_types: list[str], type_chart: dict) -> float:
+        multiplier = 1.0
+        matchups = type_chart.get(self.type, {})
+        for target_type in target_types:
+            multiplier *= matchups.get(target_type, 1.0)
+        return multiplier
+
     @classmethod
     def from_dict(cls, move: dict[str, int | str]) -> 'Move':
         return cls(
@@ -68,7 +78,7 @@ class Move:
             type_=move["type"],
             power=move.get("power", 0) or 0,
             pp=move.get("pp", 0) or 0,
-            accuracy=move.get("accuracy", 100) or 100,
+            accuracy=100 if move.get("accuracy") is None else move["accuracy"],
         )
 
 
@@ -96,29 +106,35 @@ class Pokemon:
         self.speed = speed
         self.moves = moves or []
 
-    def use(self, move: Move, other: 'Pokemon', type_chart: dict) -> None:
+    def can_damage(self, other: 'Pokemon', type_chart: dict) -> bool:
+        for move in self.moves:
+            if move.usable and move.power > 0 and move.accuracy > 0:
+                if move.effectiveness(other.types, type_chart) > 0:
+                    return True
+        return False
+
+    def use(self, move: Move, other: 'Pokemon', type_chart: Optional[dict] = None) -> None:
         if not move.usable:
             raise NoMorePP()
 
-        multiplier = random.uniform(0.85, 1.15)
-        type_multiplier = 1.0
-        move_type_chart = type_chart.get(move.type, {})
-
-        for t in other.types:
-            type_multiplier *= move_type_chart.get(t, 1.0)
+        move.pp -= 1
+        if not move.hits():
+            raise MoveMiss()
 
         stat = self.attack if move.is_physical_type else self.sp_attack
         defense = other.defense if move.is_physical_type else other.sp_defense
-        base_damage = move.power * stat
-        damage = base_damage * multiplier * type_multiplier / defense
+        damage = move.power * stat / defense
+
+        # The basic exercise uses raw damage. The full battle adds type matchups and variation.
+        if type_chart is not None:
+            multiplier = move.effectiveness(other.types, type_chart)
+            damage *= multiplier * random.uniform(0.85, 1.15)
+            if multiplier > 1:
+                print("It's super effective! (ง🔥Д🔥)ง")
+            elif multiplier < 1:
+                print("It's not very effective... (－‸ლ)")
 
         other.hp -= damage
-        move.pp -= 1
-
-        if type_multiplier > 1:
-            print("It's super effective! (ง🔥Д🔥)ง")
-        elif type_multiplier < 1:
-            print("It's not very effective... (－‸ლ)")
 
     def regenerate(self, amount: int = 20) -> int:
         regen = min(amount, self.max_hp - self.hp)
@@ -168,25 +184,25 @@ class Battle:
         while True:
             try:
                 choice = int(input("Enter move number: ")) - 1
-                if 0 <= choice < len(self.player.moves):
-                    selected_move = self.player.moves[choice]
-                    print(f"\n{self.player.name} used {selected_move.name}!")
-                    if not selected_move.usable:
-                        raise NoMorePP()
-                    if not selected_move.hits():
-                        selected_move.pp -= 1
-                        raise MoveMiss()
-                    self.player.use(selected_move, self.enemy, self.type_chart)
-                    return
-                else:
-                    print("Invalid move number.")
             except ValueError:
                 print("Please enter a valid number.")
-            except NoMorePP:
+                continue
+
+            if not 0 <= choice < len(self.player.moves):
+                print("Invalid move number.")
+                continue
+
+            selected_move = self.player.moves[choice]
+            if not selected_move.usable:
                 print("That move has no more PP!")
+                continue
+
+            print(f"\n{self.player.name} used {selected_move.name}!")
+            try:
+                self.player.use(selected_move, self.enemy, self.type_chart)
             except MoveMiss:
                 print(f"{self.player.name}'s move missed!")
-                return
+            return
 
     def enemy_turn(self):
         usable_moves = [m for m in self.enemy.moves if m.usable]
@@ -196,45 +212,56 @@ class Battle:
 
         move = random.choice(usable_moves)
         print(f"\nEnemy {self.enemy.name} used {move.name}!")
-        if move.hits():
+        try:
             self.enemy.use(move, self.player, self.type_chart)
-        else:
-            move.pp -= 1
+        except MoveMiss:
             print(f"Enemy {self.enemy.name}'s {move.name} missed!")
 
-    def run(self):
+    def run(self) -> bool:
+        """Return True only when the player wins and can face another opponent."""
         print(f"\nA wild {self.enemy.name} appeared!\n")
         while not self.enemy.knocked_out and not self.player.knocked_out:
+            player_can_attack = self.player.can_damage(self.enemy, self.type_chart)
+            enemy_can_attack = self.enemy.can_damage(self.player, self.type_chart)
+            if not player_can_attack and not enemy_can_attack:
+                print("Neither Pokémon can deal damage. It's a draw!")
+                return False
+
             self.player_turn()
             if self.enemy.knocked_out:
                 print(f"\nEnemy {self.enemy.name} fainted! You win!")
-                return
+                return True
             self.enemy_turn()
             if self.player.knocked_out:
                 print(f"\n{self.player.name} fainted! You lose!")
-                return
+        return False
 
 
 def available_moves(moves_database: list[Move], types: list[str]) -> list[Move]:
-    return [move for move in moves_database if move.type in types]
+    # This simulator only implements attacks with a damage value.
+    return [
+        move for move in moves_database
+        if move.type in types and move.usable and move.power > 0 and move.accuracy > 0
+    ]
 
 
-def load_moves(filepath: str = "moves.json") -> list[Move]:
+def load_moves(filepath: str | Path = DATA_DIR / "moves.json") -> list[Move]:
     with open(filepath, encoding='utf-8') as file:
         return [Move.from_dict(move) for move in json.load(file)]
 
 
-def load_pokemon(filepath: str = "pokedex.json") -> list[Pokemon]:
+def load_pokemon(filepath: str | Path = DATA_DIR / "pokedex.json") -> list[Pokemon]:
     with open(filepath, encoding='utf-8') as file:
         return [Pokemon.from_dict(p) for p in json.load(file)]
 
 
-def load_type_chart(filepath: str = "type_chart.json") -> dict:
+def load_type_chart(filepath: str | Path = DATA_DIR / "type_chart.json") -> dict:
     with open(filepath, encoding="utf-8") as file:
         return json.load(file)
 
 
-def random_pokemon(move_db_fp: str = "moves.json", poke_db_fp: str = "pokedex.json") -> Pokemon:
+def random_pokemon(move_db_fp: str | Path = DATA_DIR / "moves.json",
+                   poke_db_fp: str | Path = DATA_DIR / "pokedex.json") -> Pokemon:
     pokemon_database = load_pokemon(poke_db_fp)
     move_database = load_moves(move_db_fp)
     pokemon = random.choice(pokemon_database)
@@ -244,10 +271,13 @@ def random_pokemon(move_db_fp: str = "moves.json", poke_db_fp: str = "pokedex.js
     return pokemon
 
 
+def battle(player: Pokemon) -> bool:
+    return Battle(player, load_type_chart()).run()
+
+
 def main():
     print("Welcome to the Python Pokémon Battle Simulator!")
 
-    type_chart = load_type_chart()
     move_database = load_moves()
     pokemon_database = load_pokemon()
     random.shuffle(pokemon_database)
@@ -275,12 +305,9 @@ def main():
     for m in player_pokemon.moves:
         print(f"- {m.name} (Type: {m.type}, Power: {m.power}, Accuracy: {m.accuracy}%)")
 
-    while not player_pokemon.knocked_out:
-        battle = Battle(player_pokemon, type_chart)
-        battle.run()
-        if not player_pokemon.knocked_out:
-            regen = player_pokemon.regenerate()
-            print(f"\n{player_pokemon.name} regains {round(regen, 1)} HP. (Current HP: {round(player_pokemon.hp, 1)})")
+    while battle(player_pokemon):
+        regen = player_pokemon.regenerate()
+        print(f"\n{player_pokemon.name} regains {round(regen, 1)} HP. (Current HP: {round(player_pokemon.hp, 1)})")
 
 
 if __name__ == "__main__":

@@ -39,9 +39,10 @@
             </form>
             <form class="action" method="POST"
                   action="/characters/{{ character.character_id }}/skill">
-                <select name="target">
-                    {% for target in characters %}
-                    <option value="{{ target.character_id }}">{{ target.name }}</option>
+                {% set selected_target = request.values.get("target") %}
+                <select name="target" required>
+                    {% for target in characters if target != character %}
+                    <option value="{{ target.character_id }}"{% if target.character_id == selected_target %} selected{% endif %}>{{ target.name }}</option>
                     {% endfor %}
                 </select>
                 <button>Use skill</button>

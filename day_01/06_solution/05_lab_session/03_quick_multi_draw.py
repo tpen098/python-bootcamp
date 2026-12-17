@@ -37,9 +37,16 @@ def play_round():
     return result
 
 def game():
-    total_rounds = int(input("Best of how many rounds? (odd number only): "))
-    while total_rounds % 2 == 0:
-        total_rounds = int(input("Please enter an odd number: "))
+    while True:
+        try:
+            total_rounds = int(input("Best of how many rounds? (positive odd number): "))
+        except ValueError:
+            print("Please enter a whole number.")
+            continue
+
+        if total_rounds > 0 and total_rounds % 2 == 1:
+            break
+        print("Please enter a positive odd number.")
 
     player_score = 0
     cpu_score = 0

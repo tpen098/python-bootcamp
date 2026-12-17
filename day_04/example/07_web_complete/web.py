@@ -42,6 +42,9 @@ def create_employee():
     employee_id = request.form.get("employee_id", "").strip()
 
     try:
+        if employee_id == "new":
+            raise ValueError("Employee ID 'new' is reserved")
+
         name = request.form.get("name", "")
         leave_days = read_number("leave_days")
         company.add(FullTimeEmployee(employee_id, name, leave_days))

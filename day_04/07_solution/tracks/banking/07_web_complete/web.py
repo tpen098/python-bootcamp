@@ -42,6 +42,9 @@ def create_account():
     account_number = request.form.get("account_number", "").strip()
 
     try:
+        if account_number == "new":
+            raise ValueError("Account number 'new' is reserved")
+
         owner = request.form.get("owner", "")
         balance = read_number("balance")
         bank.add(SavingsAccount(account_number, owner, balance))
