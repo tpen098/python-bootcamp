@@ -19,10 +19,7 @@ class Calculator:
         self.clear()
 
     def clear(self):
-        self.display = "0"
-        self.stored = None
-        self.operator = None
-        self.start_new = True
+        """TODO: Reset display, stored, operator, and start_new for a fresh calculation"""
 
     def press_digit(self, digit):
         """TODO: Start a new number when start_new is True, otherwise add digit to the end
