@@ -11,34 +11,34 @@ SENTENCES = [
 ]
 
 
-def words_per_minute(typed: str, seconds: float) -> float:
+def words_per_minute(typed, seconds):
     """TODO: Return the typing speed, rounded to 1 decimal place
 
     A word counts as 5 characters, so 50 characters in 30 seconds is 10 words in half a minute, or 20.0
     """
 
 
-def accuracy(target: str, typed: str) -> float:
+def accuracy(target, typed):
     """TODO: Return the percent of letters typed correctly, rounded to 1 decimal place
 
     Compare the two strings letter by letter, then divide by the longer length so missing letters count as wrong
     """
 
 
-def add_score(scores: list[dict], wpm: float, percent: float):
+def add_score(scores, wpm, percent):
     """TODO: Insert {"wpm": wpm, "accuracy": percent} into scores, fastest first, and keep only the top 5"""
 
 
-def load_scores(path: Path) -> list[dict]:
+def load_scores(path):
     """TODO: Return the scores saved at path, or an empty list if the file doesn't exist yet"""
 
 
-def save_scores(path: Path, scores: list[dict]):
+def save_scores(path, scores):
     """TODO: Save scores to path as JSON"""
 
 
 class TypingTest:
-    def __init__(self, sentences: list[str]):
+    def __init__(self, sentences):
         self.sentences = sentences
         self.sentence = ""
         self.start_time = None
@@ -51,10 +51,10 @@ class TypingTest:
         """TODO: Save time.time() in start_time, but only the first time it's called for a sentence"""
 
     @property
-    def started(self) -> bool:
+    def started(self):
         """TODO: Return True once start_time is set"""
 
-    def finish(self, typed: str) -> tuple[float, float]:
+    def finish(self, typed):
         """TODO: Work out the seconds since start_time, clear start_time, and return (words per minute, accuracy)"""
 
 

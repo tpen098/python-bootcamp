@@ -6,12 +6,12 @@ COLORS = {"win": "#15803d", "lose": "#b91c1c", "draw": "#475569"}
 # TODO: Make a score dict that counts "win", "lose", and "draw", starting at 0
 
 
-def decide(player: str, computer: str) -> str:
+def decide(player, computer):
     """Return "win", "lose", or "draw" from the player's side"""
     pass
 
 
-def play(player: str):
+def play(player):
     # TODO: Pick the computer's move with random.choice(CHOICES)
     # TODO: Show "You: Rock · Computer: Scissors · You win!" in result_text, using MESSAGES and COLORS
     # TODO: Add one to the matching count in score, then call show_score()

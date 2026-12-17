@@ -2,22 +2,22 @@ DECKS_FILE = Path(__file__).parent / "decks.json"
 PROGRESS_FILE = Path(__file__).parent / "flashcard_progress.json"
 
 
-def load_json(path: Path, default: dict) -> dict:
+def load_json(path, default):
     """TODO: Return the JSON saved at path, or default if the file doesn't exist yet"""
 
 
-def save_json(path: Path, data: dict):
+def save_json(path, data):
     """TODO: Save data to path as JSON"""
 
 
 class Decks:
-    def __init__(self, decks: dict):
+    def __init__(self, decks):
         self.decks = decks
 
-    def get(self, deck_id: str) -> dict:
+    def get(self, deck_id):
         """TODO: Return the deck, or raise ValueError("There is no deck called str")"""
 
-    def add_card(self, deck_id: str, front: str, back: str):
+    def add_card(self, deck_id, front, back):
         """TODO: Add {"front": front, "back": back} to the deck's cards, without extra spaces
 
         Raise ValueError("A card needs a front and a back") when either is empty
@@ -26,27 +26,27 @@ class Decks:
 
 
 class Progress:
-    def __init__(self, results: dict):
+    def __init__(self, results):
         self.results = results
 
-    def result(self, deck_id: str, front: str) -> dict:
+    def result(self, deck_id, front):
         """TODO: Return {"right": 2, "wrong": 1} for a card, or {"right": 0, "wrong": 0} for one never studied
 
         results looks like {"keywords": {"def": {"right": 2, "wrong": 1}}}
         """
 
-    def record(self, deck_id: str, front: str, correct: bool):
+    def record(self, deck_id, front, correct):
         """TODO: Add 1 to the card's right or wrong count, creating the deck and card entries if needed"""
 
-    def needs_practice(self, deck_id: str, front: str) -> bool:
+    def needs_practice(self, deck_id, front):
         """TODO: Return True if the card has been missed more times than it was right"""
 
-    def deck_score(self, deck_id: str) -> str:
+    def deck_score(self, deck_id):
         """TODO: Return "75% right" for all the deck's answers together, or "Not studied yet" when it has no answers"""
 
 
 class Study:
-    def __init__(self, progress: Progress):
+    def __init__(self, progress):
         self.progress = progress
         self.deck_id = None
         self.cards = []
@@ -54,7 +54,7 @@ class Study:
         self.right = 0
         self.showing_back = False
 
-    def start(self, deck_id: str, cards: list[dict]):
+    def start(self, deck_id, cards):
         """TODO: Start studying a deck
 
         Shuffle the cards that need practice and put them first, then the rest shuffled
@@ -62,21 +62,21 @@ class Study:
         """
 
     @property
-    def active(self) -> bool:
+    def active(self):
         """TODO: Return True once a deck has been started"""
 
     @property
-    def finished(self) -> bool:
+    def finished(self):
         """TODO: Return True once every card has been marked"""
 
     @property
-    def current(self) -> dict:
+    def current(self):
         """TODO: Return the card at index"""
 
     def flip(self):
         """TODO: Show the back of the card"""
 
-    def mark(self, correct: bool):
+    def mark(self, correct):
         """TODO: Record the answer in progress, count it if right, then move to the front of the next card"""
 
 

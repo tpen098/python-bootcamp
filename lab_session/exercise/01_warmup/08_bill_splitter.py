@@ -1,7 +1,7 @@
 TIPS = ["0%", "10%", "15%", "20%"]
 
 
-def split_bill(total: float, tip_percent: int, people: int) -> float:
+def split_bill(total, tip_percent, people):
     """Return what each person pays after adding the tip"""
     pass
 

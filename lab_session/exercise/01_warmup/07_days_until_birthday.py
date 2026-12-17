@@ -1,4 +1,4 @@
-def next_birthday(month: int, day: int, today: date) -> date:
+def next_birthday(month, day, today):
     """Return the date of the next birthday on or after today
 
     A February 29 birthday falls on March 1 in years that are not leap years
@@ -6,7 +6,7 @@ def next_birthday(month: int, day: int, today: date) -> date:
     pass
 
 
-def days_until(month: int, day: int, today: date) -> int:
+def days_until(month, day, today):
     """Return how many days are left until the next birthday"""
     pass
 

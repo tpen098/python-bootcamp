@@ -3,7 +3,7 @@ BEST_FILE = Path(__file__).parent / "best_score.json"
 
 
 class Quiz:
-    def __init__(self, questions: list[dict]):
+    def __init__(self, questions):
         self.questions = questions
         self.restart()
 
@@ -11,26 +11,26 @@ class Quiz:
         """TODO: Shuffle the questions and set index and score back to 0"""
 
     @property
-    def current(self) -> dict:
+    def current(self):
         """TODO: Return the question at index"""
 
     @property
-    def finished(self) -> bool:
+    def finished(self):
         """TODO: Return True once every question has been answered"""
 
-    def answer(self, choice: str) -> bool:
+    def answer(self, choice):
         """TODO: Return True if choice matches the current answer, add 1 to score if so, then move to the next question"""
 
 
-def load_questions(path: Path) -> list[dict]:
+def load_questions(path):
     """TODO: Return the list of questions in the JSON file at path"""
 
 
-def load_best(path: Path) -> int:
+def load_best(path):
     """TODO: Return the saved best score, or 0 if the file doesn't exist yet"""
 
 
-def save_best(path: Path, score: int):
+def save_best(path, score):
     """TODO: Save {"best": score} to path"""
 
 
@@ -44,7 +44,7 @@ def show_question():
     pass
 
 
-def choose(number: int):
+def choose(number):
     # TODO: Answer with the text of choice_buttons[number]
     # TODO: Show "Correct!" in green, or "The answer was str" in red
     # TODO: Disable the choice buttons and enable next_button

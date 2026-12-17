@@ -1,4 +1,4 @@
-def is_anagram(first: str, second: str) -> bool:
+def is_anagram(first, second):
     """Return True if first and second use exactly the same letters
 
     Ignore case and spaces

@@ -17,23 +17,23 @@ You win by facing every card, and lose when your health reaches 0
 
 
 class Card:
-    def __init__(self, rank: str, suit: str):
+    def __init__(self, rank, suit):
         self.rank = rank
         self.suit = suit
 
     @property
-    def value(self) -> int:
+    def value(self):
         """TODO: Return 2 to 10 for number cards, J = 11, Q = 12, K = 13, A = 14"""
 
     @property
-    def kind(self) -> str:
+    def kind(self):
         """TODO: Return "monster", "weapon", or "potion" from KINDS"""
 
-    def __str__(self) -> str:
+    def __str__(self):
         """TODO: Return text such as "5 of Clubs (monster 5)" for printing"""
 
 
-def build_dungeon() -> list[Card]:
+def build_dungeon():
     """TODO: Return the 44 dungeon cards, shuffled"""
 
 
@@ -43,16 +43,16 @@ class Player:
         self.weapon = None
         self.last_slain = None
 
-    def heal(self, amount: int):
+    def heal(self, amount):
         """TODO: Add amount to health without going over MAX_HEALTH"""
 
-    def equip(self, weapon: Card):
+    def equip(self, weapon):
         """TODO: Hold the new weapon; it hasn't slain anything yet"""
 
-    def can_use_weapon(self, monster: Card) -> bool:
+    def can_use_weapon(self, monster):
         """TODO: Return True if a weapon is held and it hasn't slain a monster lower than this one"""
 
-    def fight(self, monster: Card, use_weapon: bool) -> int:
+    def fight(self, monster, use_weapon):
         """TODO: Take the damage, remember the monster's value when the weapon was used, and return the damage"""
 
 
@@ -75,7 +75,7 @@ class Game:
         Raise ValueError("You can only run before facing a card") or ValueError("You can't run from two rooms in a row")
         """
 
-    def face(self, index: int, use_weapon: bool = False) -> str:
+    def face(self, index, use_weapon=False):
         """TODO: Take card index out of the room, apply it, and return a message such as:
 
         "You equip the 6 of Diamonds (weapon 6)"
@@ -87,14 +87,14 @@ class Game:
         """
 
     @property
-    def over(self) -> bool:
+    def over(self):
         """TODO: Return True when health reaches 0 or no cards are left to face"""
 
-    def score(self) -> int:
+    def score(self):
         """TODO: Return the health left, or when dead, health minus every monster still in the dungeon and room"""
 
 
-def show(game: Game):
+def show(game):
     """TODO: Print the state and the room like this:
 
     Health 16/20 · Weapon: 6 of Diamonds (weapon 6), last slew 9 · Cards left: 37
@@ -103,7 +103,7 @@ def show(game: Game):
     """
 
 
-def take_turn(game: Game):
+def take_turn(game):
     """TODO: Ask "Pick a card, or r to run: " and play the choice
 
     Raise ValueError("Type a number from 1 to 4, or r") for anything else

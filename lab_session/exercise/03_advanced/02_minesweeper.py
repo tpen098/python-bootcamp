@@ -14,7 +14,7 @@ You win when every cell without a mine is revealed, and lose when you reveal a m
 
 
 class Board:
-    def __init__(self, rows: int, columns: int, mines: int):
+    def __init__(self, rows, columns, mines):
         self.rows = rows
         self.columns = columns
         self.mines = mines
@@ -26,19 +26,19 @@ class Board:
         Each cell is a (row, column) tuple
         """
 
-    def neighbors(self, row: int, column: int) -> list[tuple[int, int]]:
+    def neighbors(self, row, column):
         """TODO: Return the cells around (row, column) that are inside the board, not counting the cell itself"""
 
-    def place_mines(self, safe_row: int, safe_column: int):
+    def place_mines(self, safe_row, safe_column):
         """TODO: Pick self.mines random cells for mine_cells, skipping the safe cell and its neighbors
 
         random.sample(cells, count) picks count different items from a list
         """
 
-    def count_mines_near(self, row: int, column: int) -> int:
+    def count_mines_near(self, row, column):
         """TODO: Return how many neighbors are in mine_cells"""
 
-    def reveal(self, row: int, column: int):
+    def reveal(self, row, column):
         """TODO: Reveal a cell
 
         Do nothing if the cell is flagged or already revealed
@@ -48,14 +48,14 @@ class Board:
         skip revealed or flagged ones, reveal the rest, and add the neighbors of any cell with 0 mines near it
         """
 
-    def toggle_flag(self, row: int, column: int):
+    def toggle_flag(self, row, column):
         """TODO: Add the cell to flagged, or remove it if it's already there. Revealed cells can't be flagged"""
 
     @property
-    def won(self) -> bool:
+    def won(self):
         """TODO: Return True if not lost and every cell without a mine is revealed"""
 
-    def label(self, row: int, column: int) -> str:
+    def label(self, row, column):
         """TODO: Return what the cell shows
 
         "F" for a flag, "" for a hidden cell, "*" for a mine, the count for a number, "" for 0
@@ -85,7 +85,7 @@ def refresh():
     pass
 
 
-def click(row: int, column: int):
+def click(row, column):
     # TODO: Flag the cell when flag_mode is checked (its value is 1), otherwise reveal it, then refresh
     pass
 

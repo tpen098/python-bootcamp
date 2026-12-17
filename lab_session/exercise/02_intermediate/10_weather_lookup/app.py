@@ -26,7 +26,7 @@ class CityNotFoundError(Exception):
     pass
 
 
-def find_city(name: str) -> dict:
+def find_city(name):
     """TODO: Return the first result from GEOCODE_URL for name
 
     Send params={"name": name, "count": 1} and timeout=10
@@ -35,14 +35,14 @@ def find_city(name: str) -> dict:
     """
 
 
-def current_weather(latitude: float, longitude: float) -> dict:
+def current_weather(latitude, longitude):
     """TODO: Return the "current" dict from FORECAST_URL
 
     Send latitude, longitude, and current="temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code"
     """
 
 
-def describe(code: int) -> str:
+def describe(code):
     """TODO: Return the WEATHER_CODES text for code, or "Unknown weather" """
 
 

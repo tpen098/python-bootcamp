@@ -15,7 +15,7 @@ class ExchangeRates:
         # TODO: Store the "rates" and "time_last_update_utc" values, and set source to "live" or "offline"
         pass
 
-    def convert(self, amount: float, code: str) -> float:
+    def convert(self, amount, code):
         # TODO: Return amount in USD converted to code
         pass
 
