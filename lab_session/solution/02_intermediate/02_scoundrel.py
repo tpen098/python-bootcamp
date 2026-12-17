@@ -5,6 +5,18 @@ RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
 KINDS = {"Clubs": "monster", "Spades": "monster", "Diamonds": "weapon", "Hearts": "potion"}
 MAX_HEALTH = 20
 
+"""
+Rules:
+The dungeon is a deck without the red J, Q, K, and A (44 cards)
+Clubs and Spades are monsters, Diamonds are weapons, Hearts are potions; J = 11, Q = 12, K = 13, A = 14
+Each room has 4 cards. Face 3 of them one at a time; the last one stays for the next room
+You may run from a room before facing any card: its cards go to the bottom of the dungeon. You can't run twice in a row
+A weapon replaces the one you hold. A potion heals its value up to 20, but only the first potion in a room works
+A monster hits for its value. With a weapon, it hits for its value minus the weapon's, never below 0
+After a weapon slays a monster, it only works on monsters of that value or lower
+You win by facing every card, and lose when your health reaches 0
+"""
+
 
 class Card:
     def __init__(self, rank: str, suit: str):
