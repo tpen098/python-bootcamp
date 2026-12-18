@@ -57,42 +57,38 @@ def load(filepath):
 def playlist_app():
     """
     While user doesn’t want to stop, keep asking for command
-    then do the task requested
+        then do the task requested
     """
+
     playlist = []
-    while True:
+    end = False
+
+    while not end:
         print("\nCommands: add, remove, play, show, save, load, exit")
-        user_choice = input("Select command: ").strip().lower()
+        user_choice = input("Select command: ")
 
+        # Ask all inputs in the playlist_app() function to make functions simple
         if user_choice == "add":
-            new_song = input("Enter song name: ").strip()
+            new_song = input("Enter song name: ")
             add(new_song, playlist)
-
         elif user_choice == "remove":
-            song = input("Enter song name to remove: ").strip()
+            song = input("Enter song name to remove: ")
             remove(song, playlist)
-
         elif user_choice == "play":
             play(playlist)
-
         elif user_choice == "show":
             show_all(playlist)
-
         elif user_choice == "save":
-            filepath = input("Enter filename to save to: ").strip()
+            filepath = input("Enter filename to save to: ")
             save(playlist, filepath)
-
         elif user_choice == "load":
-            filepath = input("Enter filename to load from: ").strip()
+            filepath = input("Enter filename to load from: ")
             playlist = load(filepath)
-
         elif user_choice == "exit":
             print("Exiting playlist app...")
-            break
-
+            end = True
         else:
             print("Invalid command. Try again.")
 
 
-# Run the app
 playlist_app()
