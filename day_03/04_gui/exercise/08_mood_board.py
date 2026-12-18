@@ -1,3 +1,5 @@
+from guizero import App, Text
+
 app = App(title="Mood Board", width=500, height=160)
 
 # TODO: Style this Text: size 25, white text on a green background, aligned left

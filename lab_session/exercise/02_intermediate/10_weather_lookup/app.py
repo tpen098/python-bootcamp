@@ -1,3 +1,6 @@
+import requests
+from flask import Flask, render_template, request
+
 GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 WEATHER_CODES = {

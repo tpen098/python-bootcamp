@@ -1,3 +1,5 @@
+from guizero import App, Combo, PushButton, Slider, Text, TextBox
+
 TIPS = ["0%", "10%", "15%", "20%"]
 
 

@@ -1,3 +1,9 @@
+import json
+import random
+from pathlib import Path
+
+from guizero import App, Box, PushButton, Text
+
 QUESTIONS_FILE = Path(__file__).parent / "questions.json"
 BEST_FILE = Path(__file__).parent / "best_score.json"
 

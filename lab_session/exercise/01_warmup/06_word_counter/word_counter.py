@@ -1,3 +1,5 @@
+from pathlib import Path
+
 STORY_FILE = Path(__file__).parent / "story.txt"
 
 

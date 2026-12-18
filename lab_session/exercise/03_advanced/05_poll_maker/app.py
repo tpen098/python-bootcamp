@@ -1,3 +1,8 @@
+import json
+from pathlib import Path
+
+from flask import Flask, redirect, render_template, request
+
 POLLS_FILE = Path(__file__).parent / "polls.json"
 
 

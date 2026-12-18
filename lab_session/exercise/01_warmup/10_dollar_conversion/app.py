@@ -1,3 +1,9 @@
+import json
+from pathlib import Path
+
+import requests
+from flask import Flask, redirect, render_template, request
+
 URL = "https://open.er-api.com/v6/latest/USD"
 OFFLINE_FILE = Path(__file__).parent / "exchange_rates.json"
 

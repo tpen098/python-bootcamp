@@ -1,3 +1,7 @@
+import random
+
+from guizero import App, Box, PushButton, Text
+
 CHOICES = ["Rock", "Paper", "Scissors"]
 BEATS = {"Rock": "Scissors", "Paper": "Rock", "Scissors": "Paper"}
 MESSAGES = {"win": "You win!", "lose": "You lose!", "draw": "It's a draw"}

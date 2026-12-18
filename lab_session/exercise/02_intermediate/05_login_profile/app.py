@@ -1,3 +1,6 @@
+from flask import Flask, redirect, render_template, request
+
+
 class Account:
     def __init__(self, username, password, name, bio=""):
         self.username = username

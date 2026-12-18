@@ -1,3 +1,7 @@
+import random
+
+from guizero import App, Box, PushButton, Text, TextBox
+
 WORDS = [
     "apple", "brave", "chair", "crane", "dance", "eagle", "flame", "grape",
     "house", "knife", "lemon", "mango", "noble", "ocean", "piano", "queen",

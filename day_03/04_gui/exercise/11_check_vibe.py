@@ -1,3 +1,5 @@
+from guizero import App, Combo, Text
+
 vibes = {
     "Sleepy": "Get that rest",
     "Productive": "Keep it up",

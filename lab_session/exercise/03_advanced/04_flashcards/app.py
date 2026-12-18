@@ -1,3 +1,9 @@
+import json
+import random
+from pathlib import Path
+
+from flask import Flask, redirect, render_template, request
+
 DECKS_FILE = Path(__file__).parent / "decks.json"
 PROGRESS_FILE = Path(__file__).parent / "flashcard_progress.json"
 

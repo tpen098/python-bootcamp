@@ -1,3 +1,7 @@
+import random
+
+from guizero import App, Box, CheckBox, PushButton, Text
+
 ROWS = 9
 COLUMNS = 9
 MINES = 10

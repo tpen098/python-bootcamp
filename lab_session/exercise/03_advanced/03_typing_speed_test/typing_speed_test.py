@@ -1,3 +1,10 @@
+import json
+import random
+import time
+from pathlib import Path
+
+from guizero import App, PushButton, Text, TextBox
+
 SCORES_FILE = Path(__file__).parent / "high_scores.json"
 SENTENCES = [
     "The quick brown fox jumps over the lazy dog.",
