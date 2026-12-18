@@ -1,16 +1,19 @@
+import json
+from pathlib import Path
+
 SAVE_FILE = Path(__file__).parent / "todo.json"
 HELP = "Commands: add <task>, done <number>, delete <number>, quit"
 
 
 class Task:
-    def __init__(self, title: str, done: bool = False):
+    def __init__(self, title, done=False):
         self.title = title
         self.done = done
 
-    def to_dict(self) -> dict:
+    def to_dict(self):
         """TODO: Return {"title": ..., "done": ...} so the task can be saved as JSON"""
 
-    def __str__(self) -> str:
+    def __str__(self):
         """TODO: Return "[x] Buy milk" when done and "[ ] Buy milk" when not"""
 
 
@@ -18,30 +21,30 @@ class TodoList:
     def __init__(self):
         self.tasks = []
 
-    def add(self, title: str):
+    def add(self, title):
         """TODO: Add a new Task; raise ValueError("A task needs a title") for a blank title"""
 
-    def get(self, number: int) -> Task:
+    def get(self, number):
         """TODO: Return task number (1 is the first); raise ValueError("There is no task 9") if it doesn't exist"""
 
-    def finish(self, number: int):
+    def finish(self, number):
         """TODO: Mark task number as done"""
 
-    def delete(self, number: int):
+    def delete(self, number):
         """TODO: Remove task number"""
 
-    def save(self, path: Path):
+    def save(self, path):
         """TODO: Write every task to path as a JSON list of dicts"""
 
-    def load(self, path: Path):
+    def load(self, path):
         """TODO: Read the tasks back from path; do nothing if the file doesn't exist yet"""
 
 
-def show(todo: TodoList):
+def show(todo):
     """TODO: Print "1. [ ] Buy milk" for each task, or "Nothing to do!" when the list is empty"""
 
 
-def run_command(todo: TodoList, command: str) -> bool:
+def run_command(todo, command):
     """TODO: Run one command and return False when the user quits
 
     "add Buy milk" adds a task, "done 2" finishes task 2, "delete 1" removes task 1

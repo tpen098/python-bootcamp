@@ -1,3 +1,5 @@
+import random
+
 # TODO: Pick a secret number from 1 to 100
 # TODO: Keep asking "Guess a number from 1 to 100: " until the guess is right
 # TODO: Print "Too low" or "Too high" after a wrong guess

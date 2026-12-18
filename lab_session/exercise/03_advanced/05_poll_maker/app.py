@@ -1,13 +1,18 @@
+import json
+from pathlib import Path
+
+from flask import Flask, redirect, render_template, request
+
 POLLS_FILE = Path(__file__).parent / "polls.json"
 
 
 class Poll:
-    def __init__(self, question: str, options: list[str], votes: dict = None):
+    def __init__(self, question, options, votes=None):
         self.question = question
         self.options = options
         self.votes = votes if votes is not None else {}
 
-    def vote(self, name: str, option: str):
+    def vote(self, name, option):
         """TODO: Save the vote in votes as name: option, without extra spaces in the name
 
         Raise ValueError("Type your name to vote") when the name is empty
@@ -15,43 +20,43 @@ class Poll:
         Raise ValueError("Ana already voted") when the name has voted before, in any case
         """
 
-    def count(self, option: str) -> int:
+    def count(self, option):
         """TODO: Return how many votes the option has"""
 
     @property
-    def total(self) -> int:
+    def total(self):
         """TODO: Return how many people have voted"""
 
-    def percent(self, option: str) -> int:
+    def percent(self, option):
         """TODO: Return the option's share of the votes as a whole number, or 0 before anyone votes"""
 
-    def to_dict(self) -> dict:
+    def to_dict(self):
         """TODO: Return {"question": ..., "options": ..., "votes": ...} for saving"""
 
 
 class Polls:
-    def __init__(self, polls: list[Poll]):
+    def __init__(self, polls):
         self.polls = polls
 
-    def create(self, question: str, options_text: str) -> int:
+    def create(self, question, options_text):
         """TODO: Add a new poll and return its number, counting from 1
 
         options_text has one option per line. Skip blank lines and repeats, in any case
         Raise ValueError("Type a question") or ValueError("A poll needs at least 2 different options")
         """
 
-    def get(self, number: str) -> Poll:
+    def get(self, number):
         """TODO: Return the poll with this number, or raise ValueError("There is no poll 9")
 
         number comes from the address, so it's a string that might not even be a number
         """
 
 
-def load_polls(path: Path) -> Polls:
+def load_polls(path):
     """TODO: Return the polls saved at path as Poll objects, or an empty Polls if the file doesn't exist yet"""
 
 
-def save_polls(path: Path, polls: Polls):
+def save_polls(path, polls):
     """TODO: Save every poll's to_dict() to path as a JSON list"""
 
 

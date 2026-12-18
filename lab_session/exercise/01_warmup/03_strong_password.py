@@ -1,4 +1,4 @@
-def is_strong_password(password: str) -> bool:
+def is_strong_password(password):
     """Return True if password meets all of these rules:
 
     - At least 8 characters

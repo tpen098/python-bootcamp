@@ -9,12 +9,12 @@ class Move:
         pp: The number of times the move can be used.
     """
 
-    def __init__(self, name: str, type_: str, power: int, pp: int):
+    def __init__(self, name, type_, power, pp):
         # TODO: Initialize attributes
         pass
 
     @property
-    def usable(self) -> bool:
+    def usable(self):
         """
         Returns True if the move has PP remaining.
         """
@@ -40,20 +40,20 @@ class Pokemon:
 
     def __init__(
             self,
-            name: str,
-            types: list[str],
-            hp: int,
-            attack: int,
-            defense: int,
-            sp_attack: int,
-            sp_defense: int,
-            speed: int,
-            moves: list[Move],
+            name,
+            types,
+            hp,
+            attack,
+            defense,
+            sp_attack,
+            sp_defense,
+            speed,
+            moves,
     ):
         # TODO: Store all the provided stats
         pass
 
-    def use(self, move: Move, other: 'Pokemon') -> None:
+    def use(self, move, other):
         """
         Use a move against another Pokémon.
 
@@ -76,7 +76,7 @@ class Pokemon:
         pass
 
     @property
-    def knocked_out(self) -> bool:
+    def knocked_out(self):
         """
         Returns True if the Pokémon has 0 or less HP.
         """
@@ -88,7 +88,7 @@ class Pokemon:
 # Battle Simulation
 # --------------------------
 
-def battle(player: Pokemon):
+def battle(player):
     """
     Runs a basic turn-based battle.
 

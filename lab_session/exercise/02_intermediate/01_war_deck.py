@@ -1,17 +1,19 @@
+import random
+
 SUITS = ["Hearts", "Diamonds", "Clubs", "Spades"]
 RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
 MAX_ROUNDS = 1000
 
 
 class Card:
-    def __init__(self, suit: str, rank: str):
+    def __init__(self, suit, rank):
         self.suit = suit
         self.rank = rank
 
-    def value(self) -> int:
+    def value(self):
         """TODO: Return 2 to 10 for number cards, J = 11, Q = 12, K = 13, A = 14"""
 
-    def __str__(self) -> str:
+    def __str__(self):
         """TODO: Return text such as "9 of Clubs" for printing"""
 
 
@@ -22,11 +24,11 @@ class Deck:
     def shuffle(self):
         """TODO: Shuffle the cards"""
 
-    def split(self) -> tuple[list[Card], list[Card]]:
+    def split(self):
         """TODO: Return the two halves of the cards, one pile per player"""
 
 
-def play_round(pile1: list[Card], pile2: list[Card]) -> int:
+def play_round(pile1, pile2):
     """TODO: Play one round and return the winner (1 or 2), who takes every card on the table
 
     Each player flips the top card of their pile onto the table
@@ -37,7 +39,7 @@ def play_round(pile1: list[Card], pile2: list[Card]) -> int:
     """
 
 
-def play_game(pile1: list[Card], pile2: list[Card]):
+def play_game(pile1, pile2):
     """TODO: Play rounds until one pile is empty or MAX_ROUNDS is reached
 
     Before each round, ask "Press Enter to flip, or type a to play the rest: " (stop asking after a)

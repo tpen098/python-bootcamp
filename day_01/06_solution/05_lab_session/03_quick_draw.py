@@ -2,15 +2,6 @@ from random import choice
 
 options = ("rock", "paper", "scissors")
 
-def get_user_choice():
-    while True:
-        user_choice = input("Pick a choice (rock/paper/scissors): ")
-        if user_choice in options:
-            return user_choice
-
-def get_cpu_choice():
-    return choice(options)
-
 def get_winner(player, cpu):
     if player == cpu:
         return "Draw"
@@ -24,8 +15,8 @@ def get_winner(player, cpu):
         return "CPU"
 
 def game():
-    player_choice = get_user_choice()
-    cpu_choice = get_cpu_choice()
+    player_choice = input("Pick a choice (rock/paper/scissors): ")
+    cpu_choice = choice(options)
     result = get_winner(player_choice, cpu_choice)
 
     print(f"Player chose {player_choice}, CPU chose {cpu_choice}")

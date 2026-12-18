@@ -2,7 +2,7 @@ from guizero import App, Box, ListBox, PushButton, Text, TextBox
 
 
 def read_days(text):
-    if not text.strip().isdigit():
+    if not text.strip().isdecimal():
         raise ValueError("Days must be a whole number")
 
     return int(text)

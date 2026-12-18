@@ -22,18 +22,18 @@ def show(expenses):
 
 
 def save(expenses):
-    """Save the current list of expenses in a new file"""
+    """Save the expenses in a text file"""
     with open("expenses.txt", "w") as file:
         lines = [str(expense) + "\n" for expense in expenses]
         file.writelines(lines)
 
-    print(f"Saved expenses to expenses.txt")
+    print("Saved expenses to expenses.txt")
 
 
 def load():
-    """Load expenses from a file and return"""
+    """Return the list of expenses from a text file"""
     with open("expenses.txt", "r") as file:
-        print(f"Loaded expenses from expenses.txt")
+        print("Loaded expenses from expenses.txt")
         return [float(line) for line in file.read().splitlines()]
 
 

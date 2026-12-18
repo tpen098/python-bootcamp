@@ -5,7 +5,7 @@ user_choice = input("Pick a choice (rock/paper/scissors): ")
 # Note: Read the slide for this part
 cpu_choice = None
 
-# TODO: Determine if the user wins, the cpu wins, or its a draw
+# TODO: Determine if the user wins, the cpu wins, or it's a draw
 
 # Challenge: TODO: Robust Input
-# Challenge: TODO: Multi-rounds
+# Challenge: TODO: Play again

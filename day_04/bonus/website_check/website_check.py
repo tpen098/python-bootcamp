@@ -1,5 +1,3 @@
-import requests
-import cProfile
 import cProfile
 
 import requests

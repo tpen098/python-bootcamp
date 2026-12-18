@@ -1,3 +1,5 @@
+from guizero import App, Box, PushButton, Text
+
 LINES = [
     [(0, 0), (0, 1), (0, 2)],
     [(1, 0), (1, 1), (1, 2)],
@@ -10,11 +12,11 @@ LINES = [
 ]
 
 
-def winner(board: list[list[str]]) -> str | None:
+def winner(board):
     """TODO: Return "X" or "O" if they fill any of the LINES, otherwise None"""
 
 
-def is_full(board: list[list[str]]) -> bool:
+def is_full(board):
     """TODO: Return True when no cell is empty"""
 
 
@@ -27,7 +29,7 @@ print(is_full([["X", "O", "X"], ["X", "O", "O"], ["O", "X", "X"]]))  # True
 # TODO: Make a score dict that counts wins for "X" and "O", and "Draw"
 
 
-def place(row: int, column: int):
+def place(row, column):
     # TODO: Ignore the click if the cell is taken or the game is already won
     # TODO: Put the current mark on the board and on cells[row][column]
     # TODO: Show "X wins!" or "It's a draw" and update tally with "X 1 · O 0 · Draws 0"

@@ -1,4 +1,4 @@
-from guizero import App, PushButton, Text, TextBox
+from guizero import App, Box, PushButton, Text, TextBox
 
 CORRECT_PASSWORD = "pass"
 

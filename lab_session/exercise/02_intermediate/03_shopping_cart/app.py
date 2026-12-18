@@ -1,3 +1,5 @@
+from flask import Flask, redirect, render_template, request
+
 PRODUCTS = {
     "Apple": 25.00,
     "Bread": 65.00,
@@ -11,24 +13,24 @@ class Cart:
     def __init__(self):
         self.items = {}
 
-    def add(self, name: str):
+    def add(self, name):
         """TODO: Add one of name to items, a dict of name to quantity"""
 
-    def remove(self, name: str):
+    def remove(self, name):
         """TODO: Take one of name away, and drop it from items when none are left"""
 
     def clear(self):
         """TODO: Empty the cart"""
 
-    def line_total(self, name: str) -> float:
+    def line_total(self, name):
         """TODO: Return the price of name times its quantity"""
 
     @property
-    def total(self) -> float:
+    def total(self):
         """TODO: Return the sum of every line total"""
 
     @property
-    def count(self) -> int:
+    def count(self):
         """TODO: Return how many items are in the cart, counting quantities"""
 
 

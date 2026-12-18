@@ -1,3 +1,5 @@
+from guizero import App, Box, PushButton, Text
+
 KEYS = [
     ["7", "8", "9", "/"],
     ["4", "5", "6", "*"],
@@ -6,11 +8,11 @@ KEYS = [
 ]
 
 
-def compute(first: float, operator: str, second: float) -> float:
+def compute(first, operator, second):
     """TODO: Return first + - * or / second, depending on operator"""
 
 
-def format_number(number: float) -> str:
+def format_number(number):
     """TODO: Return "15" for 15.0 and "0.5" for 0.5"""
 
 
@@ -19,12 +21,9 @@ class Calculator:
         self.clear()
 
     def clear(self):
-        self.display = "0"
-        self.stored = None
-        self.operator = None
-        self.start_new = True
+        """TODO: Reset display, stored, operator, and start_new for a fresh calculation"""
 
-    def press_digit(self, digit: str):
+    def press_digit(self, digit):
         """TODO: Start a new number when start_new is True, otherwise add digit to the end
 
         Replace a lone "0" instead of making "07"
@@ -33,7 +32,7 @@ class Calculator:
     def press_point(self):
         """TODO: Add "." once per number; start a new number as "0." """
 
-    def press_operator(self, operator: str):
+    def press_operator(self, operator):
         """TODO: Store the number on display and the operator, and get ready for a new number
 
         If an operator is already waiting, run equals() first so 2 + 3 + shows 5
@@ -45,7 +44,7 @@ class Calculator:
         Show "Error" when dividing by zero, then forget the stored number and operator
         """
 
-    def press(self, key: str):
+    def press(self, key):
         """TODO: Send key to the matching method: digits, ".", "=", "C", or an operator"""
 
 
@@ -67,7 +66,7 @@ print(check.display)  # Error
 # TODO: Make a Calculator called calculator
 
 
-def press(key: str):
+def press(key):
     # TODO: Pass key to calculator, then show calculator.display in display
     pass
 

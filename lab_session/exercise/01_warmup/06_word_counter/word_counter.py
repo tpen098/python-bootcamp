@@ -1,17 +1,19 @@
+from pathlib import Path
+
 STORY_FILE = Path(__file__).parent / "story.txt"
 
 
-def clean_words(text: str) -> list[str]:
+def clean_words(text):
     """Return the words in text in lowercase, with punctuation such as . , : " removed"""
     pass
 
 
-def count_words(words: list[str]) -> dict[str, int]:
+def count_words(words):
     """Return a dict of each word and how many times it appears"""
     pass
 
 
-def top_words(counts: dict[str, int], amount: int) -> list[tuple[str, int]]:
+def top_words(counts, amount):
     """Return the amount most common (word, count) pairs, most common first
 
     Break ties alphabetically

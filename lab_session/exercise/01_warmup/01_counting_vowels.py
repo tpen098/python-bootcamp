@@ -1,4 +1,4 @@
-def count_vowels(text: str) -> int:
+def count_vowels(text):
     """Return the number of vowels (a, e, i, o, u) in text, in either case"""
     pass
 

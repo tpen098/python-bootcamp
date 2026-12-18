@@ -1,3 +1,9 @@
+import json
+from pathlib import Path
+
+import requests
+from flask import Flask, redirect, render_template, request
+
 URL = "https://open.er-api.com/v6/latest/USD"
 OFFLINE_FILE = Path(__file__).parent / "exchange_rates.json"
 
@@ -15,7 +21,7 @@ class ExchangeRates:
         # TODO: Store the "rates" and "time_last_update_utc" values, and set source to "live" or "offline"
         pass
 
-    def convert(self, amount: float, code: str) -> float:
+    def convert(self, amount, code):
         # TODO: Return amount in USD converted to code
         pass
 

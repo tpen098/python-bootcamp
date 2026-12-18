@@ -60,11 +60,13 @@ class Product(ABC):
         """Return the delivery fee for a number of units."""
         pass
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.product_code} {self.name} ({self._stock})"
 
 
 class PhysicalProduct(Product):
+    """A shipped product whose delivery fee depends on weight and quantity."""
+
     def __init__(self, product_code: str, name: str, stock: int = 0, weight: float = 1.0) -> None:
         super().__init__(product_code, name, stock)
         self.weight = weight
@@ -74,5 +76,7 @@ class PhysicalProduct(Product):
 
 
 class DigitalProduct(Product):
+    """A product delivered for free."""
+
     def calculate_delivery_fee(self, quantity: int) -> float:
         return 0

@@ -76,7 +76,7 @@ class Calculator:
         self.start_new = True
 
     def press(self, key: str):
-        if key.isdigit():
+        if key.isdecimal():
             self.press_digit(key)
         elif key == ".":
             self.press_point()

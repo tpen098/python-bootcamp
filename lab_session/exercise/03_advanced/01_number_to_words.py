@@ -1,4 +1,4 @@
-def number_to_words(n: int) -> str:
+def number_to_words(n):
     """
     Converts an integer into its English word representation.
     Example: 42 → "forty-two"

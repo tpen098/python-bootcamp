@@ -11,7 +11,7 @@ def is_strong_password(password: str) -> bool:
     has_lower = False
 
     for char in password:
-        if char.isdigit():
+        if char.isdecimal():
             has_digit = True
         elif char.isupper():
             has_upper = True

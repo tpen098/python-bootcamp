@@ -1,11 +1,14 @@
+from flask import Flask, redirect, render_template, request
+
+
 class Account:
-    def __init__(self, username: str, password: str, name: str, bio: str = ""):
+    def __init__(self, username, password, name, bio=""):
         self.username = username
         self.password = password
         self.name = name
         self.bio = bio
 
-    def update_profile(self, name: str, bio: str):
+    def update_profile(self, name, bio):
         """TODO: Save the new name and bio; raise ValueError("Name cannot be empty") for a blank name"""
 
 
@@ -14,10 +17,10 @@ class Accounts:
         self.accounts = {}
         self.current = None
 
-    def add(self, account: Account):
+    def add(self, account):
         """TODO: Store account under its username"""
 
-    def log_in(self, username: str, password: str):
+    def log_in(self, username, password):
         """TODO: Make the matching account current
 
         Raise ValueError("Wrong username or password") if the username is unknown or the password differs

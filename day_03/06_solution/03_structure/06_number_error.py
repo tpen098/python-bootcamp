@@ -8,7 +8,7 @@ class OutOfRangeError(ValueError):
 
 number = input("Enter a number from 1 to 100: ")
 
-if not number.isdigit():
+if not number.isdecimal():
     raise NotANumberError(f"{number} is not a whole number")
 
 if not 1 <= int(number) <= 100:

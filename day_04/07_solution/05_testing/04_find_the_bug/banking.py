@@ -110,4 +110,4 @@ try:
     ben.withdraw(-100)
 except ValueError as error:
     print("Withdraw failed:", error)  # Withdraw failed: Amount must be positive
-print(ben.balance)  # 1,200
+print(ben.balance)  # 1200

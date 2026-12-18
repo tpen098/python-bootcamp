@@ -7,7 +7,7 @@ while running:
         number = int(input("Enter a number: "))
         total += number
         print("Current total is:", total)
-    if command == "sub":
+    elif command == "sub":
         number = int(input("Enter a number: "))
         total -= number
         print("Current total is:", total)

@@ -1,8 +1,7 @@
-def withdraw(balance, amount):
-    if amount < 0:
-        raise ValueError("Withdraw amount must be positive")
-    if balance < amount:
-        raise ValueError("Insufficient funds")
+try:
+    user_input = int(input("Enter Number: "))
+    if user_input < 0:
+        raise ValueError()
 
-    new_balance = balance - amount
-    return new_balance
+except ValueError:
+    print("We don't accept strings or negatives!")

@@ -117,7 +117,7 @@ def create_sample_party():
 
 
 def read_amount(text):
-    if not text.strip().isdigit():
+    if not text.strip().isdecimal():
         raise ValueError("Amount must be a whole number")
 
     return int(text)

@@ -10,7 +10,7 @@ inventory = create_sample_inventory()
 def read_number(field):
     text = request.form.get(field, "").strip()
 
-    if not text.isdigit():
+    if not text.isdecimal():
         label = field.replace("_", " ").capitalize()
         raise ValueError(f"{label} must be a whole number")
 

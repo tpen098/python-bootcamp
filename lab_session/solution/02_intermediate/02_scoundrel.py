@@ -160,7 +160,7 @@ def take_turn(game: Game):
         print("You run to another room")
         return
 
-    if not choice.isdigit() or not 1 <= int(choice) <= len(game.room):
+    if not choice.isdecimal() or not 1 <= int(choice) <= len(game.room):
         raise ValueError(f"Type a number from 1 to {len(game.room)}, or r")
 
     index = int(choice) - 1

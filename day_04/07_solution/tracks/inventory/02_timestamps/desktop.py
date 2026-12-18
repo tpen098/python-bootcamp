@@ -2,7 +2,7 @@ from guizero import App, Box, ListBox, PushButton, Text, TextBox
 
 
 def read_quantity(text):
-    if not text.strip().isdigit():
+    if not text.strip().isdecimal():
         raise ValueError("Quantity must be a whole number")
 
     return int(text)

@@ -1,3 +1,7 @@
+import random
+
+from guizero import App, Box, PushButton, Text, TextBox
+
 WORDS = [
     "apple", "brave", "chair", "crane", "dance", "eagle", "flame", "grape",
     "house", "knife", "lemon", "mango", "noble", "ocean", "piano", "queen",
@@ -8,7 +12,7 @@ COLORS = {"green": "#16a34a", "yellow": "#ca8a04", "grey": "#64748b"}
 EMPTY_TILE = "#e2e8f0"
 
 
-def score_guess(guess: str, secret: str) -> list[str]:
+def score_guess(guess, secret):
     """TODO: Return a color for each of the 5 letters in guess
 
     "green": right letter in the right spot

@@ -1,5 +1,5 @@
 def get_longest_word(text):
-    """TODO: Add decoding process"""
+    """TODO: Return the longest word, ignoring special characters"""
     longest_word = None
     return longest_word
 
