@@ -60,11 +60,13 @@ class Employee(ABC):
         """Return the pay for a number of working days."""
         pass
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.employee_id} {self.name} ({self._leave_days} days)"
 
 
 class FullTimeEmployee(Employee):
+    """An employee paid a daily rate."""
+
     def __init__(
         self, employee_id: str, name: str, leave_days: int = 0, daily_rate: float = 1200.0
     ) -> None:
@@ -76,5 +78,7 @@ class FullTimeEmployee(Employee):
 
 
 class PartTimeEmployee(Employee):
+    """An employee paid PHP 600 per day."""
+
     def calculate_pay(self, days: int) -> float:
         return 600 * days

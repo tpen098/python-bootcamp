@@ -62,15 +62,19 @@ class BankAccount(ABC):
         """Return the fee for one withdrawal."""
         pass
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.account_number} {self.owner} (PHP {self._balance:,})"
 
 
 class SavingsAccount(BankAccount):
+    """An account with no withdrawal fee."""
+
     def calculate_fee(self) -> int:
         return 0
 
 
 class CurrentAccount(BankAccount):
+    """An account that charges PHP 15 per withdrawal."""
+
     def calculate_fee(self) -> int:
         return 15

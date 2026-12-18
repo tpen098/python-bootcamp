@@ -77,11 +77,13 @@ class Character(ABC):
         """Use this character's skill on a target and describe what happened."""
         pass
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.character_id} {self.name} ({self._health} HP)"
 
 
 class Knight(Character):
+    """A character whose Power Strike deals 25 damage for 20 energy."""
+
     def use_skill(self, target: Character) -> str:
         self.spend_energy(20)
         target.take_damage(25)
@@ -89,6 +91,8 @@ class Knight(Character):
 
 
 class Mage(Character):
+    """A character with less health and more energy whose Fireball deals 40 damage."""
+
     def __init__(self, character_id: str, name: str, health: int = 70, energy: int = 80) -> None:
         super().__init__(character_id, name, health, energy)
 
