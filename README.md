@@ -1,6 +1,6 @@
 # Python Fundamentals
 
-Python examples, exercises, and solutions by Stephen Singer.
+Python notes, exercises, and solutions by Stephen Singer.
 
 | Day | Online slides | Original PDF |
 | --- | --- | --- |
@@ -9,10 +9,10 @@ Python examples, exercises, and solutions by Stephen Singer.
 | 3 · Object-oriented programming | [Open](https://python3.tpen.dev) | [Download](day_03/day_03_oop.pdf) |
 | 4 · Advanced topics | [Open](https://python4.tpen.dev) | [Download](day_04/day_04_advanced.pdf) |
 
-Open the relevant `day_01/` through `day_04/` folder in PyCharm and use a Python 3 interpreter. Start with the examples, try the exercises, then check the solutions.
+Open the relevant `day_01/` through `day_04/` folder in PyCharm and use a Python 3 interpreter. Start with the notes, try the exercises, then check the solutions.
 
 Day 3's desktop apps use guizero. Install it once with `pip install guizero`, or add it under the interpreter settings in PyCharm. Day 4 adds Flask, pytest, and requests: `pip install -r day_04/requirements.txt` installs all four.
 
-Additional material is in [bonus](bonus/).
+Additional material is in [day_04/bonus](day_04/bonus/) and the [bonus PDF](bonus/bonus.pdf).
 
 [MIT License](LICENSE)
