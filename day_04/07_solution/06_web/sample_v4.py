@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.get("/")
 def home():
-    return render_template("index.html")
+    return render_template("home_styled.html")
 
 
 if __name__ == "__main__":
