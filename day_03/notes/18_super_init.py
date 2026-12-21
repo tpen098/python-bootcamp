@@ -15,6 +15,10 @@ class Student(Person):
     def introduce(self):
         return super().introduce() + f" I'm in level {self.level}."
 
+    def study(self):
+        print("Now studying")
+
 
 student = Student("Juan", "Santos", 3)
 print(student.introduce())
+student.study()

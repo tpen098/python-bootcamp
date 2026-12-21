@@ -11,6 +11,10 @@ class Student(Person):
     def introduce(self):
         return "I'm a student."
 
+    def study(self):
+        print("Now studying")
+
 
 student = Student("Juan", "Santos")
 print(student.introduce())
+student.study()
