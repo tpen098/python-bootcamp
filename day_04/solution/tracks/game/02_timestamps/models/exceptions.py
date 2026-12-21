@@ -1,2 +1,0 @@
-class InsufficientEnergyError(ValueError):
-    pass
