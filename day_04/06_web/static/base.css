@@ -1,0 +1,14 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: whitesmoke;
+    margin: 30px;
+}
+
+h1 {
+    color: navy;
+}
+
+td,
+th {
+    padding: 6px 12px;
+}

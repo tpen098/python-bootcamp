@@ -15,15 +15,15 @@ Or add Flask, pytest, requests, and guizero under the interpreter settings in Py
 | `03_multiple_tasks/` | Threads, processes, and the Task Processing Simulator |
 | `04_best_practices/` | Names, PEP 8, docstrings, and type hints |
 | `05_testing/` | Debugging and pytest |
-| `06_web/` | Flask, HTML, CSS, templates, and forms |
+| `06_web/` | Flask, HTML, CSS, and templates: `sample.py`, `first_site.py`, and shared `templates/` and `static/` |
+| `07_web_forms/` | Forms that send data back with POST |
 | `example/` | The employee app the slides build, one folder per step |
 | `tracks/` | Your Day 3 app, ready to grow into a website |
-| `07_solution/` | Solutions to every exercise and every track step |
-| `bonus/` | Extra material |
+| `solution.zip` | Solutions to every exercise and every track step; unzip it to get `solution/` |
 
 ## Track steps
 
-Every track grows in the same folder all day. If you fall behind, copy the matching folder from `07_solution/tracks/<track>/` and continue from there.
+Every track grows in the same folder all day. If you fall behind, unzip `solution.zip`, copy the matching folder from `solution/tracks/<track>/`, and continue from there.
 
 | Step | Adds |
 | --- | --- |

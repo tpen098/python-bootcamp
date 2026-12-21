@@ -65,4 +65,4 @@ if __name__ == "__main__":
     app.run(debug=True)
 
 # Challenge: Add a sign-up page that creates a new account
-# Challenge: Use Flask sessions (see day_04/bonus/sessions) so two browsers can log in as different people
+# Challenge: Use Flask sessions so two browsers can log in as different people
