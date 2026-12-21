@@ -132,13 +132,15 @@ class InventoryApp:
         self.details_text = Text(details, text="Select a product", size=13)
         Box(details, width="fill", height=8)
 
-        form = Box(details, layout="grid")
-        Text(form, text="Quantity", grid=[0, 0])
-        self.quantity_box = TextBox(form, width=10, grid=[1, 0])
-        action_button(form, "Restock", self.restock, [2, 0])
-        action_button(form, "Sell", self.sell, [3, 0])
+        inputs = Box(details, layout="grid")
+        Text(inputs, text="Quantity", grid=[0, 0])
+        self.quantity_box = TextBox(inputs, width=10, grid=[1, 0])
+        Box(details, width="fill", height=8)
 
-        action_button(form, "Remove", self.remove, [3, 1], color="#dc2626")
+        buttons = Box(details, layout="grid")
+        action_button(buttons, "Restock", self.restock, [0, 0])
+        action_button(buttons, "Sell", self.sell, [1, 0])
+        action_button(buttons, "Remove", self.remove, [2, 0], color="#dc2626")
 
         self.refresh()
 

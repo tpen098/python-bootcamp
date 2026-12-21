@@ -130,13 +130,15 @@ class BankingApp:
         self.details_text = Text(details, text="Select an account", size=13)
         Box(details, width="fill", height=8)
 
-        form = Box(details, layout="grid")
-        Text(form, text="Amount", grid=[0, 0])
-        self.amount_box = TextBox(form, width=10, grid=[1, 0])
-        action_button(form, "Deposit", self.deposit, [2, 0])
-        action_button(form, "Withdraw", self.withdraw, [3, 0])
+        inputs = Box(details, layout="grid")
+        Text(inputs, text="Amount", grid=[0, 0])
+        self.amount_box = TextBox(inputs, width=10, grid=[1, 0])
+        Box(details, width="fill", height=8)
 
-        action_button(form, "Close", self.close, [3, 1], color="#dc2626")
+        buttons = Box(details, layout="grid")
+        action_button(buttons, "Deposit", self.deposit, [0, 0])
+        action_button(buttons, "Withdraw", self.withdraw, [1, 0])
+        action_button(buttons, "Close", self.close, [2, 0], color="#dc2626")
 
         self.refresh()
 

@@ -143,18 +143,19 @@ class GameApp:
         self.details_text = Text(details, text="Select a character", size=13)
         Box(details, width="fill", height=8)
 
-        form = Box(details, layout="grid")
-        Text(form, text="Amount", grid=[0, 0])
-        self.amount_box = TextBox(form, width=10, grid=[1, 0])
-        action_button(form, "Heal", self.heal, [2, 0])
-        action_button(form, "Damage", self.damage, [3, 0])
+        inputs = Box(details, layout="grid")
+        Text(inputs, text="Amount", grid=[0, 0])
+        self.amount_box = TextBox(inputs, width=10, grid=[1, 0])
+        Text(inputs, text="Target", grid=[0, 1])
+        self.target_combo = Combo(inputs, options=[], grid=[1, 1])
+        Box(details, width="fill", height=8)
 
-        Text(form, text="Target", grid=[0, 1])
-        self.target_combo = Combo(form, options=[], grid=[1, 1])
-        action_button(form, "Use skill", self.use_skill, [2, 1])
-        action_button(form, "Rest", self.rest, [3, 1])
-
-        action_button(form, "Remove", self.remove, [3, 2], color="#dc2626")
+        buttons = Box(details, layout="grid")
+        action_button(buttons, "Heal", self.heal, [0, 0])
+        action_button(buttons, "Damage", self.damage, [1, 0])
+        action_button(buttons, "Rest", self.rest, [2, 0])
+        action_button(buttons, "Use skill", self.use_skill, [0, 1])
+        action_button(buttons, "Remove", self.remove, [1, 1], color="#dc2626")
 
         self.refresh()
 
