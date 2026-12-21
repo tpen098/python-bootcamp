@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template
+from flask import Flask, redirect, render_template, request
 
 
 class Employee:
@@ -9,6 +9,9 @@ class Employee:
     def add_leave(self, days):
         self.leave_days += days
 
+    def take_leave(self, days):
+        self.leave_days -= days
+
 
 app = Flask(__name__)
 ana = Employee("Ana Cruz", 15)
@@ -16,12 +19,18 @@ ana = Employee("Ana Cruz", 15)
 
 @app.get("/")
 def home():
-    return render_template("index.html", employee=ana)
+    return render_template("two_forms.html", employee=ana)
 
 
 @app.post("/add-leave")
 def add_leave():
-    ana.add_leave(1)
+    ana.add_leave(int(request.form["days"]))
+    return redirect("/")
+
+
+@app.post("/take-leave")
+def take_leave():
+    ana.take_leave(int(request.form["days"]))
     return redirect("/")
 
 
