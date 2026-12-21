@@ -237,3 +237,6 @@ lab_session/**/best_score.json
 lab_session/**/high_scores.json
 lab_session/**/polls.json
 lab_session/**/flashcard_progress.json
+
+# Unzipped solutions
+day_*/solution/
