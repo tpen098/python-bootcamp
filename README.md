@@ -11,14 +11,16 @@ Python notes, exercises, and solutions by Stephen Singer.
 
 Open the relevant `day_01/` through `day_04/` folder in PyCharm and use a Python 3.10 or newer interpreter. Start with the notes, try the exercises, then check the solutions.
 
-Each day has one folder per topic with `notes` and, for most topics, `exercise`, then a lab session folder and a solution folder. Days 3 and 4 also have `example`, the app the slides build, and `tracks`, the app you grow during the day. Day 4 has its own [README](day_04/README.md) with the track steps.
+Days 1 to 3 each have two folders: `notes`, numbered in teaching order, and `exercise`, which holds every exercise, the lab session's included. Day 4 keeps one folder per topic, plus `example`, the app the slides build, and `tracks`, the app you grow during the day. Its own [README](day_04/README.md) lists the folders and the track steps.
+
+Each day's solutions are in `solution.zip`. Unzip it in the day's folder to get a `solution` folder.
 
 Day 3's desktop apps use guizero. Install it once with `pip install guizero`, or add it under the interpreter settings in PyCharm. Day 4 adds Flask, pytest, and requests: `pip install -r day_04/requirements.txt` installs all four.
 
-Run pytest from the folder that holds the tests, for example `day_04/05_testing/exercise/05_discount/`. Running it from the repository root stops with errors.
+Run pytest from the folder that holds the tests, for example `day_04/05_testing/exercise/discount/`. Running it from the repository root stops with errors.
 
 For more practice, [lab_session](lab_session/) has 26 exercises in three levels: warm-up, intermediate, and advanced. Each exercise has a matching solution.
 
-Additional material is in [day_04/bonus](day_04/bonus/) and the [bonus PDF](bonus/bonus.pdf).
+Additional material is in the [bonus PDF](bonus/bonus.pdf).
 
 [MIT License](LICENSE)
