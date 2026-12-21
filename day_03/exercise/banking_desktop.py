@@ -15,19 +15,12 @@ class BankAccount(ABC):
             raise ValueError("Balance cannot be negative")
 
         self.account_number = account_number
-        self.owner = ""
-        self.rename(owner)
+        self.owner = owner
         self._balance = balance
 
     @property
     def balance(self):
         return self._balance
-
-    def rename(self, new_owner):
-        if not new_owner.strip():
-            raise ValueError("Owner cannot be empty")
-
-        self.owner = new_owner.strip()
 
     def deposit(self, amount):
         if amount <= 0:
@@ -74,15 +67,15 @@ class Bank:
 
         self.items.append(account)
 
-    def find(self, number):
+    def find(self, account_number):
         for account in self.items:
-            if account.account_number == number:
+            if account.account_number == account_number:
                 return account
 
         return None
 
-    def remove(self, number):
-        account = self.find(number)
+    def remove(self, account_number):
+        account = self.find(account_number)
 
         if account is None:
             raise ValueError("Account not found")
@@ -97,7 +90,7 @@ def create_sample_bank():
     bank = Bank()
     bank.add(SavingsAccount("A001", "Ana Reyes", 5000))
     bank.add(CurrentAccount("A002", "Ben Cruz", 1200))
-    bank.add(SavingsAccount("A003", "Carla Diaz", 0))
+    bank.add(SavingsAccount("A003", "Carla Diaz"))
     return bank
 
 
@@ -143,9 +136,6 @@ class BankingApp:
         action_button(form, "Deposit", self.deposit, [2, 0])
         action_button(form, "Withdraw", self.withdraw, [3, 0])
 
-        Text(form, text="New owner", grid=[0, 1])
-        self.owner_box = TextBox(form, width=10, grid=[1, 1])
-        action_button(form, "Rename", self.rename, [2, 1])
         action_button(form, "Close", self.close, [3, 1], color="#dc2626")
 
         self.refresh()
@@ -180,10 +170,6 @@ class BankingApp:
         # TODO: Read the amount, call withdraw(), show any ValueError with app.error()
         self.refresh()
 
-    def rename(self):
-        # TODO: Call rename() with the owner box value, show any ValueError with app.error()
-        self.refresh()
-
     def close(self):
         # TODO: Call bank.remove() with the account number, show any ValueError with app.error()
         self.refresh()
@@ -197,5 +183,4 @@ def main():
     application.run()
 
 
-if __name__ == "__main__":
-    main()
+main()

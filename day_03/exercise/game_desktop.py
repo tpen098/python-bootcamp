@@ -15,10 +15,7 @@ class Character(ABC):
             raise ValueError("Health must be positive and energy cannot be negative")
 
         self.character_id = character_id
-        self.name = ""
-        self.rename(name)
-        self.max_health = health
-        self.max_energy = energy
+        self.name = name
         self._health = health
         self._energy = energy
 
@@ -30,17 +27,11 @@ class Character(ABC):
     def energy(self):
         return self._energy
 
-    def rename(self, new_name):
-        if not new_name.strip():
-            raise ValueError("Name cannot be empty")
-
-        self.name = new_name.strip()
-
     def heal(self, amount):
         if amount <= 0:
             raise ValueError("Amount must be positive")
 
-        self._health = min(self._health + amount, self.max_health)
+        self._health += amount
 
     def take_damage(self, amount):
         if amount <= 0:
@@ -49,7 +40,7 @@ class Character(ABC):
         self._health = max(self._health - amount, 0)
 
     def rest(self):
-        self._energy = self.max_energy
+        self._energy += 10
 
     def spend_energy(self, cost):
         if cost > self._energy:
@@ -163,9 +154,6 @@ class GameApp:
         action_button(form, "Use skill", self.use_skill, [2, 1])
         action_button(form, "Rest", self.rest, [3, 1])
 
-        Text(form, text="New name", grid=[0, 2])
-        self.name_box = TextBox(form, width=10, grid=[1, 2])
-        action_button(form, "Rename", self.rename, [2, 2])
         action_button(form, "Remove", self.remove, [3, 2], color="#dc2626")
 
         self.refresh()
@@ -215,10 +203,6 @@ class GameApp:
         # TODO: Call rest() on the selected character
         self.refresh()
 
-    def rename(self):
-        # TODO: Call rename() with the name box value, show any ValueError with app.error()
-        self.refresh()
-
     def remove(self):
         # TODO: Call party.remove() with the character ID, show any ValueError with app.error()
         self.refresh()
@@ -232,5 +216,4 @@ def main():
     application.run()
 
 
-if __name__ == "__main__":
-    main()
+main()

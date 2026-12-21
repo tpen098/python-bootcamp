@@ -15,19 +15,12 @@ class Product(ABC):
             raise ValueError("Stock cannot be negative")
 
         self.product_code = product_code
-        self.name = ""
-        self.rename(name)
+        self.name = name
         self._stock = stock
 
     @property
     def stock(self):
         return self._stock
-
-    def rename(self, new_name):
-        if not new_name.strip():
-            raise ValueError("Name cannot be empty")
-
-        self.name = new_name.strip()
 
     def restock(self, quantity):
         if quantity <= 0:
@@ -76,15 +69,15 @@ class Inventory:
 
         self.items.append(product)
 
-    def find(self, code):
+    def find(self, product_code):
         for product in self.items:
-            if product.product_code == code:
+            if product.product_code == product_code:
                 return product
 
         return None
 
-    def remove(self, code):
-        product = self.find(code)
+    def remove(self, product_code):
+        product = self.find(product_code)
 
         if product is None:
             raise ValueError("Product not found")
@@ -99,7 +92,7 @@ def create_sample_inventory():
     inventory = Inventory()
     inventory.add(PhysicalProduct("P001", "Keyboard", 10, weight=1.2))
     inventory.add(PhysicalProduct("P002", "Mouse", 25, weight=0.3))
-    inventory.add(DigitalProduct("P003", "Font Pack", 0))
+    inventory.add(DigitalProduct("P003", "Font Pack"))
     return inventory
 
 
@@ -145,9 +138,6 @@ class InventoryApp:
         action_button(form, "Restock", self.restock, [2, 0])
         action_button(form, "Sell", self.sell, [3, 0])
 
-        Text(form, text="New name", grid=[0, 1])
-        self.name_box = TextBox(form, width=10, grid=[1, 1])
-        action_button(form, "Rename", self.rename, [2, 1])
         action_button(form, "Remove", self.remove, [3, 1], color="#dc2626")
 
         self.refresh()
@@ -182,10 +172,6 @@ class InventoryApp:
         # TODO: Read the quantity, call sell(), show any ValueError with app.error()
         self.refresh()
 
-    def rename(self):
-        # TODO: Call rename() with the name box value, show any ValueError with app.error()
-        self.refresh()
-
     def remove(self):
         # TODO: Call inventory.remove() with the product code, show any ValueError with app.error()
         self.refresh()
@@ -199,5 +185,4 @@ def main():
     application.run()
 
 
-if __name__ == "__main__":
-    main()
+main()
