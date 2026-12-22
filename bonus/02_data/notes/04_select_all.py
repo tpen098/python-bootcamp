@@ -1,9 +1,8 @@
-import sqlite3
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-connection = sqlite3.connect("company.db")
-rows = connection.execute("SELECT * FROM employees")
+from models import Employee, engine
 
-for row in rows:
-    print(row)
-
-connection.close()
+with Session(engine) as session:
+    for employee in session.scalars(select(Employee)):
+        print(employee)

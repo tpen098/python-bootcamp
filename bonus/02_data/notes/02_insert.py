@@ -1,9 +1,8 @@
-import sqlite3
+from sqlalchemy.orm import Session
 
-connection = sqlite3.connect("company.db")
-connection.execute(
-    "INSERT INTO employees VALUES (?, ?, ?)",
-    ("E001", "Ana Cruz", 15),
-)
-connection.commit()
-connection.close()
+from models import Employee, engine
+
+with Session(engine) as session:
+    ana = Employee(employee_id="E001", name="Ana Cruz", leave_days=15)
+    session.add(ana)
+    session.commit()

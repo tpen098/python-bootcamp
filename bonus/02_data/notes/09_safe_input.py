@@ -1,9 +1,11 @@
-import sqlite3
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-connection = sqlite3.connect("company.db")
+from models import Employee, engine
+
 typed = "x' OR 'a' = 'a"
+query = select(Employee).where(Employee.employee_id == typed)
+print(query)
 
-query = "SELECT * FROM employees WHERE employee_id = ?"
-print(connection.execute(query, (typed,)).fetchall())
-
-connection.close()
+with Session(engine) as session:
+    print(session.scalars(query).all())

@@ -1,9 +1,7 @@
-import sqlite3
+from sqlalchemy.orm import Session
 
-connection = sqlite3.connect("company.db")
-query = "SELECT name, leave_days FROM employees WHERE employee_id = ?"
+from models import Employee, engine
 
-print(connection.execute(query, ("E001",)).fetchone())
-print(connection.execute(query, ("E999",)).fetchone())
-
-connection.close()
+with Session(engine) as session:
+    print(session.get(Employee, "E001"))
+    print(session.get(Employee, "E999"))

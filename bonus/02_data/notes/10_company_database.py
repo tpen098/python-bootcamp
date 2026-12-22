@@ -1,11 +1,17 @@
-import sqlite3
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
-class Employee:
-    def __init__(self, employee_id, name, leave_days=0):
-        self.employee_id = employee_id
-        self.name = name
-        self.leave_days = leave_days
+class Base(DeclarativeBase):
+    pass
+
+
+class Employee(Base):
+    __tablename__ = "employees"
+
+    employee_id: Mapped[str] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    leave_days: Mapped[int] = mapped_column(default=0)
 
     def __str__(self):
         return f"{self.employee_id} {self.name} ({self.leave_days} days)"
@@ -13,58 +19,46 @@ class Employee:
 
 class Company:
     def __init__(self, path):
-        self.path = path
-        self.run("""
-            CREATE TABLE IF NOT EXISTS employees (
-                employee_id TEXT PRIMARY KEY,
-                name TEXT NOT NULL,
-                leave_days INTEGER NOT NULL
-            )
-        """)
-
-    def run(self, query, values=()):
-        connection = sqlite3.connect(self.path)
-        try:
-            rows = connection.execute(query, values).fetchall()
-            connection.commit()
-            return rows
-        finally:
-            connection.close()
+        engine = create_engine(f"sqlite:///{path}")
+        Base.metadata.create_all(engine)
+        self.sessions = sessionmaker(engine, expire_on_commit=False)
 
     @property
     def items(self):
-        return [Employee(*row) for row in self.run("SELECT * FROM employees")]
+        with self.sessions() as session:
+            return list(session.scalars(select(Employee)))
 
     def find(self, code):
-        rows = self.run("SELECT * FROM employees WHERE employee_id = ?", (code,))
-        return Employee(*rows[0]) if rows else None
+        with self.sessions() as session:
+            return session.get(Employee, code)
 
     def add(self, employee):
         if self.find(employee.employee_id) is not None:
             raise ValueError("Employee already exists")
 
-        self.run(
-            "INSERT INTO employees VALUES (?, ?, ?)",
-            (employee.employee_id, employee.name, employee.leave_days),
-        )
+        with self.sessions.begin() as session:
+            session.add(employee)
 
     def save(self, employee):
-        self.run(
-            "UPDATE employees SET name = ?, leave_days = ? WHERE employee_id = ?",
-            (employee.name, employee.leave_days, employee.employee_id),
-        )
+        with self.sessions.begin() as session:
+            session.merge(employee)
 
     def remove(self, code):
-        if self.find(code) is None:
-            raise ValueError("Employee not found")
+        with self.sessions.begin() as session:
+            employee = session.get(Employee, code)
+            if employee is None:
+                raise ValueError("Employee not found")
 
-        self.run("DELETE FROM employees WHERE employee_id = ?", (code,))
+            session.delete(employee)
 
 
 company = Company("saved_company.db")
 
 if company.find("E001") is None:
-    company.add(Employee("E001", "Ana Cruz", 15))
+    ana = Employee(
+        employee_id="E001", name="Ana Cruz", leave_days=15
+    )
+    company.add(ana)
 
 ana = company.find("E001")
 ana.leave_days -= 1

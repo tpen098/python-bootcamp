@@ -1,11 +1,8 @@
-import sqlite3
+from sqlalchemy.schema import CreateTable
 
-connection = sqlite3.connect("company.db")
-connection.execute("""
-    CREATE TABLE IF NOT EXISTS employees (
-        employee_id TEXT PRIMARY KEY,
-        name TEXT NOT NULL,
-        leave_days INTEGER NOT NULL
-    )
-""")
-connection.close()
+from models import Base, Employee, engine
+
+Base.metadata.create_all(engine)
+
+table = CreateTable(Employee.__table__)
+print(table.compile(engine))
