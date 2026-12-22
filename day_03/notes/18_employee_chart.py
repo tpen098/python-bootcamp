@@ -8,9 +8,19 @@ class Employee:
         self.tasks.append(task)
 
 
-# TODO: Recruiter inherits from Employee. recruit(name) adds "Recruit <name>" as a task
-# TODO: Developer inherits from Employee. code(feature) adds "Code <feature>" as a task
-# TODO: Manager inherits from Employee. manage(team) adds "Manage <team>" as a task
+class Recruiter(Employee):
+    def recruit(self, name):
+        self.work(f"Recruit {name}")
+
+
+class Developer(Employee):
+    def code(self, feature):
+        self.work(f"Code {feature}")
+
+
+class Manager(Employee):
+    def manage(self, team):
+        self.work(f"Manage {team}")
 
 
 recruiter = Recruiter("Ana", "E101")
