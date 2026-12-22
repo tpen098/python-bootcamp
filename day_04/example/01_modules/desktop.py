@@ -37,16 +37,15 @@ class EmployeeApp:
         self.details_text = Text(details, text="Select an employee", size=13)
         Box(details, width="fill", height=8)
 
-        form = Box(details, layout="grid")
-        Text(form, text="Days", grid=[0, 0])
-        self.days_box = TextBox(form, width=10, grid=[1, 0])
-        action_button(form, "Add leave", self.add_leave, [2, 0])
-        action_button(form, "Take leave", self.take_leave, [3, 0])
+        inputs = Box(details, layout="grid")
+        Text(inputs, text="Days", grid=[0, 0])
+        self.days_box = TextBox(inputs, width=10, grid=[1, 0])
+        Box(details, width="fill", height=8)
 
-        Text(form, text="New name", grid=[0, 1])
-        self.name_box = TextBox(form, width=10, grid=[1, 1])
-        action_button(form, "Rename", self.rename, [2, 1])
-        action_button(form, "Remove", self.remove, [3, 1], color="#dc2626")
+        buttons = Box(details, layout="grid")
+        action_button(buttons, "Add leave", self.add_leave, [0, 0])
+        action_button(buttons, "Take leave", self.take_leave, [1, 0])
+        action_button(buttons, "Remove", self.remove, [2, 0], color="#dc2626")
 
         self.refresh()
 
@@ -110,20 +109,6 @@ class EmployeeApp:
             employee.take_leave(days)
         except ValueError as error:
             self.app.error("Take leave failed", str(error))
-
-        self.refresh()
-
-    def rename(self):
-        employee = self.selected_employee()
-
-        if employee is None:
-            self.app.warn("Rename", "Select an employee first")
-            return
-
-        try:
-            employee.rename(self.name_box.value)
-        except ValueError as error:
-            self.app.error("Rename failed", str(error))
 
         self.refresh()
 

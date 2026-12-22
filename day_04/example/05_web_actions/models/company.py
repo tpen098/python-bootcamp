@@ -10,22 +10,23 @@ class Company:
         self.items = []
 
     def add(self, employee: Employee) -> None:
+        """Add an employee, or raise ValueError if the ID is taken."""
         if self.find(employee.employee_id) is not None:
             raise ValueError("Employee already exists")
 
         self.items.append(employee)
 
-    def find(self, code: str) -> Employee | None:
+    def find(self, employee_id: str) -> Employee | None:
         """Return the employee with this ID, or None."""
         for employee in self.items:
-            if employee.employee_id == code:
+            if employee.employee_id == employee_id:
                 return employee
 
         return None
 
-    def remove(self, code: str) -> None:
+    def remove(self, employee_id: str) -> None:
         """Remove an employee who has no leave left."""
-        employee = self.find(code)
+        employee = self.find(employee_id)
 
         if employee is None:
             raise ValueError("Employee not found")
@@ -38,7 +39,7 @@ class Company:
 
 def create_sample_company() -> Company:
     company = Company()
-    company.add(FullTimeEmployee("E001", "Ana Cruz", 15, daily_rate=1500.0))
+    company.add(FullTimeEmployee("E001", "Ana Cruz", 15, daily_rate=1500))
     company.add(FullTimeEmployee("E002", "Ben Santos", 10))
-    company.add(PartTimeEmployee("E003", "Carla Diaz", 0))
+    company.add(PartTimeEmployee("E003", "Carla Diaz"))
     return company
