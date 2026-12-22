@@ -2,9 +2,10 @@ import sqlite3
 
 products = [("P001", "Mouse", 25), ("P002", "Keyboard", 10)]
 
-connection = sqlite3.connect(":memory:")  # No file, just for practice
+# Practice database: kept in memory, with no file
+connection = sqlite3.connect(":memory:")
 
-# TODO: Create a products table with product_code, name, and stock
+# TODO: Create a products table: product_code, name, stock
 # TODO: Insert both products
 # TODO: Take 5 from the stock of P001
 # TODO: Print every row
