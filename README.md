@@ -21,6 +21,18 @@ Run pytest from the folder that holds the tests, for example `day_04/05_testing/
 
 For more practice, [lab_session](lab_session/) has 26 exercises in three levels: warm-up, intermediate, and advanced. Each exercise has a matching solution.
 
-Additional material is in the [bonus PDF](bonus/bonus.pdf).
+## Bonus
+
+For after the four days. Each folder has `notes`, `exercise`, and `solution.zip`, like Days 1 to 3.
+
+| Folder | Topic |
+| --- | --- |
+| [`01_python_plus`](bonus/01_python_plus/) | Shortcuts, common surprises, decorators, generators, `match`, and more of the standard library |
+| [`02_data`](bonus/02_data/) | SQLite, Excel, Pandas, Streamlit, and Beautiful Soup |
+| [`03_prompting`](bonus/03_prompting/) | Prompting AI for clean, tested Python |
+
+Install the packages for `02_data` once: `pip install -r bonus/02_data/requirements.txt`. Run each file from its own folder. The `batched` examples need Python 3.12 or newer.
+
+The original bonus slides are in the [bonus PDF](bonus/bonus.pdf).
 
 [MIT License](LICENSE)
