@@ -7,12 +7,14 @@ class InsufficientStockError(ValueError):
     pass
 
 
+class NegativeQuantityError(ValueError):
+    pass
+
+
 class Product(ABC):
     def __init__(self, product_code, name, stock=0):
-        if not product_code.isalnum():
-            raise ValueError("Product code must use only letters and digits")
         if stock < 0:
-            raise ValueError("Stock cannot be negative")
+            raise NegativeQuantityError("Stock cannot be negative")
 
         self.product_code = product_code
         self.name = name
@@ -23,14 +25,14 @@ class Product(ABC):
         return self._stock
 
     def restock(self, quantity):
-        if quantity <= 0:
-            raise ValueError("Quantity must be positive")
+        if quantity < 0:
+            raise NegativeQuantityError("Quantity cannot be negative")
 
         self._stock += quantity
 
     def sell(self, quantity):
-        if quantity <= 0:
-            raise ValueError("Quantity must be positive")
+        if quantity < 0:
+            raise NegativeQuantityError("Quantity cannot be negative")
 
         if quantity > self._stock:
             raise InsufficientStockError(f"Only {self._stock} in stock")

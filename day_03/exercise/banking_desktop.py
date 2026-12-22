@@ -7,12 +7,14 @@ class InsufficientFundsError(ValueError):
     pass
 
 
+class NegativeAmountError(ValueError):
+    pass
+
+
 class BankAccount(ABC):
     def __init__(self, account_number, owner, balance=0):
-        if not account_number.isalnum():
-            raise ValueError("Account number must use only letters and digits")
         if balance < 0:
-            raise ValueError("Balance cannot be negative")
+            raise NegativeAmountError("Balance cannot be negative")
 
         self.account_number = account_number
         self.owner = owner
@@ -23,14 +25,14 @@ class BankAccount(ABC):
         return self._balance
 
     def deposit(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
+        if amount < 0:
+            raise NegativeAmountError("Amount cannot be negative")
 
         self._balance += amount
 
     def withdraw(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
+        if amount < 0:
+            raise NegativeAmountError("Amount cannot be negative")
 
         total = amount + self.calculate_fee()
 

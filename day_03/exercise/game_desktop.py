@@ -7,12 +7,14 @@ class InsufficientEnergyError(ValueError):
     pass
 
 
+class NegativeAmountError(ValueError):
+    pass
+
+
 class Character(ABC):
     def __init__(self, character_id, name, health=100, energy=50):
-        if not character_id.isalnum():
-            raise ValueError("Character ID must use only letters and digits")
-        if health <= 0 or energy < 0:
-            raise ValueError("Health must be positive and energy cannot be negative")
+        if health < 0 or energy < 0:
+            raise NegativeAmountError("Health and energy cannot be negative")
 
         self.character_id = character_id
         self.name = name
@@ -28,14 +30,14 @@ class Character(ABC):
         return self._energy
 
     def heal(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
+        if amount < 0:
+            raise NegativeAmountError("Amount cannot be negative")
 
         self._health += amount
 
     def take_damage(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
+        if amount < 0:
+            raise NegativeAmountError("Amount cannot be negative")
 
         self._health = max(self._health - amount, 0)
 
