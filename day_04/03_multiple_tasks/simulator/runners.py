@@ -5,21 +5,24 @@ from work import process
 
 
 def measure(run, tasks, workers):
-    # TODO: Start a timer with perf_counter()
-    # TODO: Call run(tasks, workers) and keep its results
-    # TODO: Return the results and the seconds that passed
-    pass
+    start = perf_counter()
+    results = run(tasks, workers)
+    end = perf_counter()
+    return results, end - start
 
 
 def run_sequential(tasks, workers):
-    # TODO: Call process(task) for each task, one after another
-    # TODO: Return the results as a list. workers is not needed here
-    pass
+    results = []
+
+    for task in tasks:
+        results.append(process(task))
+
+    return results
 
 
 def run_threaded(tasks, workers):
     # TODO: Map process over the tasks with a ThreadPoolExecutor of max_workers=workers
-    # TODO: Return the results as a list
+    # TODO: Return the results as a list, like run_sequential does
     pass
 
 
