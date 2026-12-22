@@ -1,9 +1,10 @@
 from concurrent.futures import ThreadPoolExecutor
-from time import sleep
+
+import requests
 
 
 def process(task):
-    sleep(1)
+    requests.get("https://httpbin.org/delay/1", timeout=10)
     if task == 3:
         raise ValueError("Task 3 failed")
     return task

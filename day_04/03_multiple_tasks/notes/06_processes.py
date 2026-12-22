@@ -14,9 +14,8 @@ def main():
     start = perf_counter()
 
     with ProcessPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(calculate, inputs))
+        pool.map(calculate, inputs)
 
-    print(len(results), "results")
     print(f"Took {perf_counter() - start:.2f} s")
 
 

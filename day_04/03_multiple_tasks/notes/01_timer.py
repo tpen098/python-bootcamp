@@ -1,8 +1,10 @@
-from time import perf_counter, sleep
+from time import perf_counter
+
+import requests
 
 
 def process(task):
-    sleep(2)
+    requests.get("https://httpbin.org/delay/2", timeout=10)
     return task
 
 
