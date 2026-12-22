@@ -1,13 +1,18 @@
-import sqlite3
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
-products = [("P001", "Mouse", 25), ("P002", "Keyboard", 10)]
 
-# Practice database: kept in memory, with no file
-connection = sqlite3.connect(":memory:")
+class Base(DeclarativeBase):
+    pass
 
-# TODO: Create a products table: product_code, name, stock
-# TODO: Insert both products
-# TODO: Take 5 from the stock of P001
-# TODO: Print every row
 
-connection.close()
+# TODO: Define Product with product_code, name and stock
+
+
+engine = create_engine("sqlite://")  # in memory, no file
+Base.metadata.create_all(engine)
+
+with Session(engine) as session:
+    # TODO: Add Mouse (P001, 25) and Keyboard (P002, 10)
+    # TODO: Sell 5 of P001, then print every product
+    pass
