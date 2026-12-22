@@ -60,7 +60,7 @@ class Knight(Character):
     def use_skill(self, target):
         self.spend_energy(20)
         target.take_damage(25)
-        return f"{self.name} uses Power Strike on {target.name} for 25 damage"
+        return f"{self.name} attacks {target.name} for 25 damage"
 
 
 class Mage(Character):
@@ -70,7 +70,7 @@ class Mage(Character):
     def use_skill(self, target):
         self.spend_energy(35)
         target.take_damage(40)
-        return f"{self.name} casts Fireball on {target.name} for 40 damage"
+        return f"{self.name} attacks {target.name} for 40 damage"
 
 
 class Party:
