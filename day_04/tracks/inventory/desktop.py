@@ -7,37 +7,32 @@ class InsufficientStockError(ValueError):
     pass
 
 
+class NegativeQuantityError(ValueError):
+    pass
+
+
 class Product(ABC):
     def __init__(self, product_code, name, stock=0):
-        if not product_code.isalnum():
-            raise ValueError("Product code must use only letters and digits")
         if stock < 0:
-            raise ValueError("Stock cannot be negative")
+            raise NegativeQuantityError("Stock cannot be negative")
 
         self.product_code = product_code
-        self.name = ""
-        self.rename(name)
+        self.name = name
         self._stock = stock
 
     @property
     def stock(self):
         return self._stock
 
-    def rename(self, new_name):
-        if not new_name.strip():
-            raise ValueError("Name cannot be empty")
-
-        self.name = new_name.strip()
-
     def restock(self, quantity):
-        if quantity <= 0:
-            raise ValueError("Quantity must be positive")
+        if quantity < 0:
+            raise NegativeQuantityError("Quantity cannot be negative")
 
         self._stock += quantity
 
     def sell(self, quantity):
-        if quantity <= 0:
-            raise ValueError("Quantity must be positive")
+        if quantity < 0:
+            raise NegativeQuantityError("Quantity cannot be negative")
 
         if quantity > self._stock:
             raise InsufficientStockError(f"Only {self._stock} in stock")
@@ -76,15 +71,15 @@ class Inventory:
 
         self.items.append(product)
 
-    def find(self, code):
+    def find(self, product_code):
         for product in self.items:
-            if product.product_code == code:
+            if product.product_code == product_code:
                 return product
 
         return None
 
-    def remove(self, code):
-        product = self.find(code)
+    def remove(self, product_code):
+        product = self.find(product_code)
 
         if product is None:
             raise ValueError("Product not found")
@@ -99,7 +94,7 @@ def create_sample_inventory():
     inventory = Inventory()
     inventory.add(PhysicalProduct("P001", "Keyboard", 10, weight=1.2))
     inventory.add(PhysicalProduct("P002", "Mouse", 25, weight=0.3))
-    inventory.add(DigitalProduct("P003", "Font Pack", 0))
+    inventory.add(DigitalProduct("P003", "Font Pack"))
     return inventory
 
 
@@ -139,16 +134,15 @@ class InventoryApp:
         self.details_text = Text(details, text="Select a product", size=13)
         Box(details, width="fill", height=8)
 
-        form = Box(details, layout="grid")
-        Text(form, text="Quantity", grid=[0, 0])
-        self.quantity_box = TextBox(form, width=10, grid=[1, 0])
-        action_button(form, "Restock", self.restock, [2, 0])
-        action_button(form, "Sell", self.sell, [3, 0])
+        inputs = Box(details, layout="grid")
+        Text(inputs, text="Quantity", grid=[0, 0])
+        self.quantity_box = TextBox(inputs, width=10, grid=[1, 0])
+        Box(details, width="fill", height=8)
 
-        Text(form, text="New name", grid=[0, 1])
-        self.name_box = TextBox(form, width=10, grid=[1, 1])
-        action_button(form, "Rename", self.rename, [2, 1])
-        action_button(form, "Remove", self.remove, [3, 1], color="#dc2626")
+        buttons = Box(details, layout="grid")
+        action_button(buttons, "Restock", self.restock, [0, 0])
+        action_button(buttons, "Sell", self.sell, [1, 0])
+        action_button(buttons, "Remove", self.remove, [2, 0], color="#dc2626")
 
         self.refresh()
 
@@ -215,20 +209,6 @@ class InventoryApp:
 
         self.refresh()
 
-    def rename(self):
-        product = self.selected_product()
-
-        if product is None:
-            self.app.warn("Rename", "Select a product first")
-            return
-
-        try:
-            product.rename(self.name_box.value)
-        except ValueError as error:
-            self.app.error("Rename failed", str(error))
-
-        self.refresh()
-
     def remove(self):
         product = self.selected_product()
 
@@ -252,5 +232,4 @@ def main():
     application.run()
 
 
-if __name__ == "__main__":
-    main()
+main()

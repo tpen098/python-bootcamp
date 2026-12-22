@@ -11,7 +11,7 @@ def calculate(limit):
 inputs = [5_000_000] * 4
 start = perf_counter()
 
-results = [calculate(limit) for limit in inputs]
+for limit in inputs:
+    calculate(limit)
 
-print(len(results), "results")
 print(f"Took {perf_counter() - start:.2f} s")

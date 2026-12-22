@@ -1,39 +1,37 @@
 from abc import ABC, abstractmethod
 
-from models.exceptions import InsufficientLeaveError
+from models.exceptions import InsufficientLeaveError, NegativeDaysError
 
 
 class Employee(ABC):
     def __init__(self, employee_id, name, leave_days=0):
-        if not employee_id.isalnum():
-            raise ValueError("Employee ID must use only letters and digits")
         if leave_days < 0:
-            raise ValueError("Leave days cannot be negative")
+            raise NegativeDaysError("Leave days cannot be negative")
 
         self.employee_id = employee_id
-        self.name = ""
-        self.rename(name)
+        self.name = name
         self._leave_days = leave_days
 
     @property
     def leave_days(self):
         return self._leave_days
 
-    def rename(self, new_name):
-        if not new_name.strip():
-            raise ValueError("Name cannot be empty")
+    @leave_days.setter
+    def leave_days(self, days):
+        if days < 0:
+            raise NegativeDaysError("Leave days cannot be negative")
 
-        self.name = new_name.strip()
+        self._leave_days = days
 
     def add_leave(self, days):
-        if days <= 0:
-            raise ValueError("Days must be positive")
+        if days < 0:
+            raise NegativeDaysError("Days cannot be negative")
 
         self._leave_days += days
 
     def take_leave(self, days):
-        if days <= 0:
-            raise ValueError("Days must be positive")
+        if days < 0:
+            raise NegativeDaysError("Days cannot be negative")
 
         if days > self._leave_days:
             raise InsufficientLeaveError(f"Only {self._leave_days} leave days left")
@@ -49,7 +47,7 @@ class Employee(ABC):
 
 
 class FullTimeEmployee(Employee):
-    def __init__(self, employee_id, name, leave_days=0, daily_rate=1200.0):
+    def __init__(self, employee_id, name, leave_days=0, daily_rate=1200):
         super().__init__(employee_id, name, leave_days)
         self.daily_rate = daily_rate
 
