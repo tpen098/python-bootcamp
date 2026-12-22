@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Characters · Character Manager</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>Character Manager</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/characters">Characters</a>
+    </nav>
+  </header>
+  <main>
+    <a href="/characters">Back to characters</a>
+    <section class="card">
+      <!-- TODO (errors): show the error message here when there is one -->
+      <h2><!-- TODO: the name --></h2>
+      <table class="facts">
+        <tr><th>Character ID</th><td><!-- TODO --></td></tr>
+        <tr><th>Health</th><td><!-- TODO --></td></tr>
+        <tr><th>Energy</th><td><!-- TODO --></td></tr>
+      </table>
+      <!-- TODO (conditions): red energy with class="low", and a Needs rest tag -->
+
+      <!-- TODO (forms): a Heal form that posts amount to /characters/<character_id>/heal -->
+      <!-- TODO (forms): a Damage form that posts amount to /characters/<character_id>/damage -->
+      <!-- TODO (forms): a Use skill form that posts target to /characters/<character_id>/skill -->
+      <!-- TODO (forms): a Rest form that posts to /characters/<character_id>/rest -->
+    </section>
+  </main>
+</body>
+</html>

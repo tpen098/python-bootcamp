@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Accounts · Personal Banking</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>Personal Banking</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/accounts">Accounts</a>
+    </nav>
+  </header>
+  <main>
+    <a href="/accounts">Back to accounts</a>
+    <section class="card">
+      <!-- TODO (errors): show the error message here when there is one -->
+      <h2><!-- TODO: the owner --></h2>
+      <table class="facts">
+        <tr><th>Account number</th><td><!-- TODO --></td></tr>
+        <tr><th>Balance</th><td><!-- TODO --></td></tr>
+        <tr><th>Withdrawal fee</th><td><!-- TODO --></td></tr>
+      </table>
+      <!-- TODO (conditions): red balance with class="low", and a Empty tag -->
+
+      <!-- TODO (forms): a Deposit form that posts amount to /accounts/<account_number>/deposit -->
+      <!-- TODO (forms): a Withdraw form that posts amount to /accounts/<account_number>/withdraw -->
+    </section>
+  </main>
+</body>
+</html>

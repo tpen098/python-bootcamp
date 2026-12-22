@@ -7,37 +7,32 @@ class InsufficientFundsError(ValueError):
     pass
 
 
+class NegativeAmountError(ValueError):
+    pass
+
+
 class BankAccount(ABC):
     def __init__(self, account_number, owner, balance=0):
-        if not account_number.isalnum():
-            raise ValueError("Account number must use only letters and digits")
         if balance < 0:
-            raise ValueError("Balance cannot be negative")
+            raise NegativeAmountError("Balance cannot be negative")
 
         self.account_number = account_number
-        self.owner = ""
-        self.rename(owner)
+        self.owner = owner
         self._balance = balance
 
     @property
     def balance(self):
         return self._balance
 
-    def rename(self, new_owner):
-        if not new_owner.strip():
-            raise ValueError("Owner cannot be empty")
-
-        self.owner = new_owner.strip()
-
     def deposit(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
+        if amount < 0:
+            raise NegativeAmountError("Amount cannot be negative")
 
         self._balance += amount
 
     def withdraw(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
+        if amount < 0:
+            raise NegativeAmountError("Amount cannot be negative")
 
         total = amount + self.calculate_fee()
 
@@ -74,15 +69,15 @@ class Bank:
 
         self.items.append(account)
 
-    def find(self, number):
+    def find(self, account_number):
         for account in self.items:
-            if account.account_number == number:
+            if account.account_number == account_number:
                 return account
 
         return None
 
-    def remove(self, number):
-        account = self.find(number)
+    def remove(self, account_number):
+        account = self.find(account_number)
 
         if account is None:
             raise ValueError("Account not found")
@@ -97,7 +92,7 @@ def create_sample_bank():
     bank = Bank()
     bank.add(SavingsAccount("A001", "Ana Reyes", 5000))
     bank.add(CurrentAccount("A002", "Ben Cruz", 1200))
-    bank.add(SavingsAccount("A003", "Carla Diaz", 0))
+    bank.add(SavingsAccount("A003", "Carla Diaz"))
     return bank
 
 
@@ -137,16 +132,15 @@ class BankingApp:
         self.details_text = Text(details, text="Select an account", size=13)
         Box(details, width="fill", height=8)
 
-        form = Box(details, layout="grid")
-        Text(form, text="Amount", grid=[0, 0])
-        self.amount_box = TextBox(form, width=10, grid=[1, 0])
-        action_button(form, "Deposit", self.deposit, [2, 0])
-        action_button(form, "Withdraw", self.withdraw, [3, 0])
+        inputs = Box(details, layout="grid")
+        Text(inputs, text="Amount", grid=[0, 0])
+        self.amount_box = TextBox(inputs, width=10, grid=[1, 0])
+        Box(details, width="fill", height=8)
 
-        Text(form, text="New owner", grid=[0, 1])
-        self.owner_box = TextBox(form, width=10, grid=[1, 1])
-        action_button(form, "Rename", self.rename, [2, 1])
-        action_button(form, "Close", self.close, [3, 1], color="#dc2626")
+        buttons = Box(details, layout="grid")
+        action_button(buttons, "Deposit", self.deposit, [0, 0])
+        action_button(buttons, "Withdraw", self.withdraw, [1, 0])
+        action_button(buttons, "Close", self.close, [2, 0], color="#dc2626")
 
         self.refresh()
 
@@ -212,20 +206,6 @@ class BankingApp:
 
         self.refresh()
 
-    def rename(self):
-        account = self.selected_account()
-
-        if account is None:
-            self.app.warn("Rename", "Select an account first")
-            return
-
-        try:
-            account.rename(self.owner_box.value)
-        except ValueError as error:
-            self.app.error("Rename failed", str(error))
-
-        self.refresh()
-
     def close(self):
         account = self.selected_account()
 
@@ -249,5 +229,4 @@ def main():
     application.run()
 
 
-if __name__ == "__main__":
-    main()
+main()
