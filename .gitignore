@@ -240,3 +240,12 @@ lab_session/**/flashcard_progress.json
 
 # Unzipped solutions
 day_*/solution/
+bonus/*/solution/
+
+# Files the bonus code writes
+bonus/**/*.db
+bonus/*/notes/*.xlsx
+bonus/*/exercise/*.xlsx
+bonus/*/exercise/*.csv
+bonus/01_python_plus/notes/data/backup/
+bonus/01_python_plus/exercise/data/sorted/
