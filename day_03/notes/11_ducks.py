@@ -1,28 +1,28 @@
-class Duck:
+class FatDuck:
     def swim(self):
-        print("Paddling")
+        print("Paddling slowly")
 
     def quack(self):
-        print("Quack")
+        print("QUACK")
 
 
-class RubberDuck:
+class ThinDuck:
     def swim(self):
-        print("Floating")
+        print("Gliding")
 
     def quack(self):
-        print("Squeak")
+        print("quack")
 
 
-class DuckPerson:
+class LeaderDuck:
     def swim(self):
-        print("Doggy paddling")
+        print("Swimming in front")
 
     def quack(self):
-        print("Quack, I guess")
+        print("Quack! Follow me!")
 
 
-ducks = [Duck(), RubberDuck(), DuckPerson()]
+ducks = [FatDuck(), ThinDuck(), LeaderDuck()]
 
 for duck in ducks:
     duck.quack()
