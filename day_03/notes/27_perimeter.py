@@ -10,6 +10,9 @@ class Shape(ABC):
     def perimeter(self):
         pass
 
+    def describe(self):
+        print(f"Area {self.area()}, perimeter {self.perimeter()}")
+
 
 class Square(Shape):
     def __init__(self, side):
@@ -46,4 +49,4 @@ class Rectangle(Shape):
 
 
 for shape in [Square(3), Circle(2), Rectangle(4, 3)]:
-    print(shape.area(), shape.perimeter())
+    shape.describe()
