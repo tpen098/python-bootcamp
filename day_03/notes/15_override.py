@@ -8,8 +8,13 @@ class Person:
 
 
 class Student(Person):
-    pass
+    def introduce(self):
+        return "I'm a student."
+
+    def study(self):
+        print("Now studying")
 
 
 student = Student("Juan", "Santos")
 print(student.introduce())
+student.study()

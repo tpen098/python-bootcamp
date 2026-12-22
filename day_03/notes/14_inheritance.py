@@ -8,13 +8,10 @@ class Person:
 
 
 class Student(Person):
-    def __init__(self, first_name, last_name, level):
-        super().__init__(first_name, last_name)
-        self.level = level
-
-    def introduce(self):
-        return super().introduce() + f" I'm in level {self.level}."
+    def study(self):
+        print("Now studying")
 
 
-student = Student("Juan", "Santos", 3)
+student = Student("Juan", "Santos")
 print(student.introduce())
+student.study()

@@ -7,18 +7,17 @@ class InsufficientEnergyError(ValueError):
     pass
 
 
+class NegativeAmountError(ValueError):
+    pass
+
+
 class Character(ABC):
     def __init__(self, character_id, name, health=100, energy=50):
-        if not character_id.isalnum():
-            raise ValueError("Character ID must use only letters and digits")
-        if health <= 0 or energy < 0:
-            raise ValueError("Health must be positive and energy cannot be negative")
+        if health < 0 or energy < 0:
+            raise NegativeAmountError("Health and energy cannot be negative")
 
         self.character_id = character_id
-        self.name = ""
-        self.rename(name)
-        self.max_health = health
-        self.max_energy = energy
+        self.name = name
         self._health = health
         self._energy = energy
 
@@ -30,26 +29,20 @@ class Character(ABC):
     def energy(self):
         return self._energy
 
-    def rename(self, new_name):
-        if not new_name.strip():
-            raise ValueError("Name cannot be empty")
-
-        self.name = new_name.strip()
-
     def heal(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
+        if amount < 0:
+            raise NegativeAmountError("Amount cannot be negative")
 
-        self._health = min(self._health + amount, self.max_health)
+        self._health += amount
 
     def take_damage(self, amount):
-        if amount <= 0:
-            raise ValueError("Amount must be positive")
+        if amount < 0:
+            raise NegativeAmountError("Amount cannot be negative")
 
         self._health = max(self._health - amount, 0)
 
     def rest(self):
-        self._energy = self.max_energy
+        self._energy += 10
 
     def spend_energy(self, cost):
         if cost > self._energy:
@@ -69,7 +62,7 @@ class Knight(Character):
     def use_skill(self, target):
         self.spend_energy(20)
         target.take_damage(25)
-        return f"{self.name} uses Power Strike on {target.name} for 25 damage"
+        return f"{self.name} attacks {target.name} for 25 damage"
 
 
 class Mage(Character):
@@ -79,7 +72,7 @@ class Mage(Character):
     def use_skill(self, target):
         self.spend_energy(35)
         target.take_damage(40)
-        return f"{self.name} casts Fireball on {target.name} for 40 damage"
+        return f"{self.name} attacks {target.name} for 40 damage"
 
 
 class Party:
@@ -152,21 +145,19 @@ class GameApp:
         self.details_text = Text(details, text="Select a character", size=13)
         Box(details, width="fill", height=8)
 
-        form = Box(details, layout="grid")
-        Text(form, text="Amount", grid=[0, 0])
-        self.amount_box = TextBox(form, width=10, grid=[1, 0])
-        action_button(form, "Heal", self.heal, [2, 0])
-        action_button(form, "Damage", self.damage, [3, 0])
+        inputs = Box(details, layout="grid")
+        Text(inputs, text="Amount", grid=[0, 0])
+        self.amount_box = TextBox(inputs, width=10, grid=[1, 0])
+        Text(inputs, text="Target", grid=[0, 1])
+        self.target_combo = Combo(inputs, options=[], grid=[1, 1])
+        Box(details, width="fill", height=8)
 
-        Text(form, text="Target", grid=[0, 1])
-        self.target_combo = Combo(form, options=[], grid=[1, 1])
-        action_button(form, "Use skill", self.use_skill, [2, 1])
-        action_button(form, "Rest", self.rest, [3, 1])
-
-        Text(form, text="New name", grid=[0, 2])
-        self.name_box = TextBox(form, width=10, grid=[1, 2])
-        action_button(form, "Rename", self.rename, [2, 2])
-        action_button(form, "Remove", self.remove, [3, 2], color="#dc2626")
+        buttons = Box(details, layout="grid")
+        action_button(buttons, "Heal", self.heal, [0, 0])
+        action_button(buttons, "Damage", self.damage, [1, 0])
+        action_button(buttons, "Rest", self.rest, [2, 0])
+        action_button(buttons, "Use skill", self.use_skill, [0, 1])
+        action_button(buttons, "Remove", self.remove, [1, 1], color="#dc2626")
 
         self.refresh()
 
@@ -215,10 +206,6 @@ class GameApp:
         # TODO: Call rest() on the selected character
         self.refresh()
 
-    def rename(self):
-        # TODO: Call rename() with the name box value, show any ValueError with app.error()
-        self.refresh()
-
     def remove(self):
         # TODO: Call party.remove() with the character ID, show any ValueError with app.error()
         self.refresh()
@@ -232,5 +219,4 @@ def main():
     application.run()
 
 
-if __name__ == "__main__":
-    main()
+main()

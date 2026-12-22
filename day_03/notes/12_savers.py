@@ -1,3 +1,4 @@
+import csv
 import json
 
 
@@ -14,7 +15,16 @@ class TextSaver:
                 file.write(f"{key}: {value}\n")
 
 
-event = {"type": "Error", "message": "server crashed"}
+class CSVSaver:
+    def save(self, data):
+        with open("output.csv", "w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(data.keys())
+            writer.writerow(data.values())
 
-for saver in [JSONSaver(), TextSaver()]:
+
+event = {"type": "Error", "message": "server crashed"}
+savers = [JSONSaver(), TextSaver(), CSVSaver()]
+
+for saver in savers:
     saver.save(event)
