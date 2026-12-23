@@ -19,7 +19,7 @@ Day 3's desktop apps use guizero. Install it once with `pip install guizero`, or
 
 Run pytest from the folder that holds the tests, for example `day_04/05_testing/exercise/discount/`. Running it from the repository root stops with errors.
 
-For more practice, [lab_session](lab_session/) has 26 exercises in three levels: warm-up, intermediate, and advanced. Each exercise has a matching solution.
+For more practice, [lab_session](lab_session/) has 26 exercises in three levels: warm-up, intermediate, and advanced. Each exercise has a matching solution in `lab_session/solution.zip`. Unzip it in `lab_session/` to get a `solution` folder.
 
 ## Bonus
 
