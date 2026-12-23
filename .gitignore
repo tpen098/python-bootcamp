@@ -241,6 +241,7 @@ lab_session/**/flashcard_progress.json
 # Unzipped solutions
 day_*/solution/
 bonus/*/solution/
+lab_session/solution/
 
 # Files the bonus code writes
 bonus/**/*.db
