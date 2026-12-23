@@ -1,0 +1,9 @@
+Turn the code below into a report(staff) function.
+Do not change what it prints.
+
+- Use names that say what each value is.
+- Work out the days left once, in its own function.
+- Use f-strings, and keep one loop.
+- Add no libraries.
+
+<paste the code and its output>
