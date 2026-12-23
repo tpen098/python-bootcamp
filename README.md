@@ -25,11 +25,11 @@ For more practice, [lab_session](lab_session/) has 26 exercises in three levels:
 
 For after the four days. Each folder has `notes`, `exercise`, and `solution.zip`, like Days 1 to 3.
 
-| Folder | Topic | PDF |
-| --- | --- | --- |
-| [`01_python_plus`](bonus/01_python_plus/) | Shortcuts, common surprises, decorators, generators, `match`, and more of the standard library | [Download](bonus/01_python_plus/bonus_01_python_plus.pdf) |
-| [`02_data`](bonus/02_data/) | SQLAlchemy, Excel, Pandas, Streamlit, and Beautiful Soup | [Download](bonus/02_data/bonus_02_data.pdf) |
-| [`03_prompting`](bonus/03_prompting/) | Prompting AI for clean, tested Python | [Download](bonus/03_prompting/bonus_03_prompting.pdf) |
+| Folder | Topic | Slides | PDF |
+| --- | --- | --- | --- |
+| [`01_python_plus`](bonus/01_python_plus/) | Shortcuts, common surprises, decorators, generators, `match`, and more of the standard library | [bonus1.tpen.dev](https://bonus1.tpen.dev) | [Download](bonus/01_python_plus/bonus_01_python_plus.pdf) |
+| [`02_data`](bonus/02_data/) | SQLAlchemy, Excel, Pandas, Streamlit, and Beautiful Soup | [bonus2.tpen.dev](https://bonus2.tpen.dev) | [Download](bonus/02_data/bonus_02_data.pdf) |
+| [`03_prompting`](bonus/03_prompting/) | Prompting AI for clean, tested Python | [bonus3.tpen.dev](https://bonus3.tpen.dev) | [Download](bonus/03_prompting/bonus_03_prompting.pdf) |
 
 Install the packages for `02_data` once: `pip install -r bonus/02_data/requirements.txt`. Run each file from its own folder. The `batched` examples need Python 3.12 or newer.
 
