@@ -13,7 +13,7 @@ Open the relevant day's folder in `modules/` in PyCharm and use a Python 3.10 or
 
 Each day has two folders: `notes`, numbered in teaching order, and `exercises`, which holds every exercise, the day's lab included. Day 4 keeps one folder per topic inside both, plus `notes/example`, the app the slides build, and `exercises/tracks`, the app you grow during the day. Its [notes README](modules/04-advanced/notes/README.md) lists the folders and the track steps.
 
-Each day's solutions are in its `solution.zip`. Unzip it in the day's folder to get a `solutions` folder.
+Each day's solutions are in its `solution.zip`. Extract it into a folder of its own inside the day's folder, for example with `unzip solution.zip -d solutions`, so the solutions stay apart from the notes and exercises.
 
 Day 3's desktop apps use guizero. Install it once with `pip install guizero`, or add it under the interpreter settings in PyCharm. Day 4 adds Flask, pytest, and requests: `pip install -r modules/04-advanced/requirements.txt` installs all four.
 
