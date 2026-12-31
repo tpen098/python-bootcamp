@@ -232,21 +232,20 @@ dist/
 node_modules/
 
 # Lab session save files
-lab_session/**/todo.json
-lab_session/**/best_score.json
-lab_session/**/high_scores.json
-lab_session/**/polls.json
-lab_session/**/flashcard_progress.json
+modules/05-lab-session/**/todo.json
+modules/05-lab-session/**/best_score.json
+modules/05-lab-session/**/high_scores.json
+modules/05-lab-session/**/polls.json
+modules/05-lab-session/**/flashcard_progress.json
 
 # Unzipped solutions
-day_*/solution/
-bonus/*/solution/
-lab_session/solution/
+modules/*/solution/
+modules/*/solutions/
 
 # Files the bonus code writes
-bonus/**/*.db
-bonus/*/notes/*.xlsx
-bonus/*/exercise/*.xlsx
-bonus/*/exercise/*.csv
-bonus/01_python_plus/notes/data/backup/
-bonus/01_python_plus/exercise/data/sorted/
+modules/0[6-8]-bonus-*/**/*.db
+modules/0[6-8]-bonus-*/notes/*.xlsx
+modules/0[6-8]-bonus-*/exercises/*.xlsx
+modules/0[6-8]-bonus-*/exercises/*.csv
+modules/06-bonus-python-plus/notes/data/backup/
+modules/06-bonus-python-plus/exercises/data/sorted/
