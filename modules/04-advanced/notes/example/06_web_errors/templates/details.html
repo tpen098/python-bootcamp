@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ employee.name }} · Employee Manager</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>Employee Manager</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/employees">Employees</a>
+    </nav>
+  </header>
+  <main>
+    <a href="/employees">Back to employees</a>
+    <section class="card">
+      {% if error %}
+      <p class="error">{{ error }}</p>
+      {% endif %}
+      <h2>{{ employee.name }}</h2>
+      <table class="facts">
+        <tr><th>Employee ID</th><td>{{ employee.employee_id }}</td></tr>
+        <tr>
+          <th>Leave days</th>
+          {% if employee.leave_days < 5 %}
+          <td class="low">{{ employee.leave_days }}</td>
+          {% else %}
+          <td>{{ employee.leave_days }}</td>
+          {% endif %}
+        </tr>
+        <tr><th>Pay for one day</th><td>PHP {{ employee.calculate_pay(1) }}</td></tr>
+      </table>
+      {% if employee.leave_days == 0 %}
+      <p><span class="tag tag-empty">No leave left</span></p>
+      {% endif %}
+
+      <form class="action" method="POST"
+        action="/employees/{{ employee.employee_id }}/add-leave">
+        <input type="number" name="days" placeholder="Days" required>
+        <button>Add leave</button>
+      </form>
+      <form class="action" method="POST"
+        action="/employees/{{ employee.employee_id }}/take-leave">
+        <input type="number" name="days" placeholder="Days" required>
+        <button>Take leave</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

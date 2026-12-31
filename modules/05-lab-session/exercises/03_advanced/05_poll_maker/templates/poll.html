@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ poll.question }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>{{ poll.question }}</h1>
+        <nav><a href="/">All polls</a></nav>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Vote</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="/polls/{{ number }}/vote">
+                <label>Your name
+                    <input type="text" name="name">
+                </label>
+                {# TODO: Add a <label class="choice"> with an <input type="radio" name="option"> for each option #}
+                <button>Vote</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Results</h2>
+            <p class="muted">{{ poll.total }} vote{{ "" if poll.total == 1 else "s" }}</p>
+            {# TODO: For each option, show "Adobo · 3 (60%)" and a bar whose fill is that wide #}
+            {# TODO: <div class="bar"><div class="bar-fill" style="width: 60%"></div></div> #}
+        </section>
+    </main>
+</body>
+</html>

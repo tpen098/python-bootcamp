@@ -1,0 +1,9 @@
+I have an Employee class with take_leave(days) and add_leave(days).
+I want employees to cancel leave they already took.
+
+Before writing code, list:
+- the files and methods you would change
+- the new data the class needs to keep
+- the rules for invalid input
+
+Use only the Python standard library.

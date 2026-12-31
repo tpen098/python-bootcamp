@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Profile Page</h1>
+    </header>
+    <main>
+        <section class="card">
+            {# TODO: Show the account's name in <h2>, "@username" in <p class="muted">, and the bio #}
+            {# TODO: Show "No bio yet" when the bio is empty #}
+        </section>
+
+        <section class="card">
+            <h2>Edit profile</h2>
+            {# TODO: Show error in <p class="error"> when given #}
+            <form method="POST" action="/profile">
+                <label>Name
+                    {# TODO: Fill this input with the current name #}
+                    <input type="text" name="name">
+                </label>
+                <label>Bio
+                    {# TODO: Fill this box with the current bio #}
+                    <textarea name="bio" rows="3"></textarea>
+                </label>
+                <button>Save</button>
+            </form>
+        </section>
+
+        <form method="POST" action="/logout">
+            <button class="secondary">Log out</button>
+        </form>
+    </main>
+</body>
+</html>
