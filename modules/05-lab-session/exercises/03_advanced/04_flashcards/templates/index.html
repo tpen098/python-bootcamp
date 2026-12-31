@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flashcards</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Flashcards</h1>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Decks</h2>
+            <table>
+                <tr>
+                    <th>Deck</th>
+                    <th>Cards</th>
+                    <th>Progress</th>
+                    <th></th>
+                </tr>
+                {% for deck_id, deck in decks.items() %}
+                <tr>
+                    <td>{{ deck.title }}</td>
+                    <td>{{ deck.cards | length }}</td>
+                    <td class="muted">{{ progress.deck_score(deck_id) }}</td>
+                    <td>
+                        <form class="inline" method="POST" action="/decks/{{ deck_id }}/study">
+                            <button>Study</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Add a card</h2>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+            <form method="POST" action="/cards">
+                <label>Deck
+                    <select name="deck">
+                        {% for deck_id, deck in decks.items() %}
+                        <option value="{{ deck_id }}">{{ deck.title }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>Front
+                    <input type="text" name="front">
+                </label>
+                <label>Back
+                    <input type="text" name="back">
+                </label>
+                <button>Add card</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

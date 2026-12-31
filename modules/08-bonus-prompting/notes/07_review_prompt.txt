@@ -1,0 +1,7 @@
+Review this method. Do not rewrite it yet.
+
+- Which inputs break it?
+- What happens when it is called twice?
+- Which line would surprise the next reader?
+
+Answer with a short list. Give an example call for each problem.

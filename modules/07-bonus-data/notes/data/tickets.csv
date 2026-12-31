@@ -1,0 +1,7 @@
+Ticket,Department,Priority,Status,Hours
+Printer jam,HR,High,New,2
+New mouse, hr,Low,Done,1
+Server down,Tech,High,Ongoing,8
+Email setup,Legal,,New,3
+Slow laptop,tech ,Medium,,5
+Lost file,Legal,High,Done,6

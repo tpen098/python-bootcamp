@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Lookup</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Weather Lookup</h1>
+    </header>
+    <main>
+        <form method="POST" action="/weather">
+            <input type="text" name="city" placeholder="City">
+            <button>Look up</button>
+        </form>
+
+        {# TODO: Show error in <p class="error"> when given #}
+
+        {# TODO: When report is given, show a <section class="card"> with: #}
+        {# the place in <h2>, the summary, and a table of temperature (°C), humidity (%), and wind (km/h) #}
+
+        {# TODO: Under "Recent searches", one button per recent place that looks it up again #}
+        {# Each is a small form posting to /weather with a hidden "city" input #}
+    </main>
+</body>
+</html>

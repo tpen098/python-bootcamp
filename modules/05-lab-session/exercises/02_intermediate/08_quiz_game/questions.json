@@ -1,0 +1,52 @@
+[
+    {
+        "question": "What does print(7 // 2) show?",
+        "choices": ["3.5", "3", "4", "1"],
+        "answer": "3"
+    },
+    {
+        "question": "Which type does input() always return?",
+        "choices": ["int", "float", "str", "bool"],
+        "answer": "str"
+    },
+    {
+        "question": "What does len([1, [2, 3], 4]) return?",
+        "choices": ["3", "4", "2", "5"],
+        "answer": "3"
+    },
+    {
+        "question": "Which collection cannot hold the same value twice?",
+        "choices": ["list", "tuple", "set", "dict values"],
+        "answer": "set"
+    },
+    {
+        "question": "What does \"python\"[1:4] give?",
+        "choices": ["pyt", "yth", "ytho", "tho"],
+        "answer": "yth"
+    },
+    {
+        "question": "Which keyword skips to the next loop round?",
+        "choices": ["break", "pass", "continue", "return"],
+        "answer": "continue"
+    },
+    {
+        "question": "What does a function without return give back?",
+        "choices": ["0", "None", "False", "An error"],
+        "answer": "None"
+    },
+    {
+        "question": "Which method runs when you create an object?",
+        "choices": ["__str__", "__init__", "__new_object__", "create"],
+        "answer": "__init__"
+    },
+    {
+        "question": "Which error does int(\"abc\") raise?",
+        "choices": ["TypeError", "KeyError", "ValueError", "NameError"],
+        "answer": "ValueError"
+    },
+    {
+        "question": "Which decorator turns a method into a read-only attribute?",
+        "choices": ["@staticmethod", "@property", "@classmethod", "@attribute"],
+        "answer": "@property"
+    }
+]

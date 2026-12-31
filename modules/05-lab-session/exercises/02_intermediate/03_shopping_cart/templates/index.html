@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Shopping Cart</h1>
+    </header>
+    <main>
+        <section class="card">
+            <h2>Products</h2>
+            <table>
+                {# TODO: One row per product: its name, "PHP 25.00", and an Add form #}
+                {# The Add form posts to /add with a hidden input named "name" #}
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Your cart</h2>
+            {# TODO: Show the count in the heading, like "Your cart (3)" #}
+            {# TODO: One row per item: name, "× 2", its line total, and a Remove one form posting to /remove #}
+            {# TODO: A Total row and a Clear cart button posting to /clear #}
+            {# TODO: Show "Your cart is empty" in <p class="muted"> when there are no items #}
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products · Inventory Manager</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>Inventory Manager</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+    </nav>
+  </header>
+  <main>
+    <a href="/products">Back to products</a>
+    <section class="card">
+      <!-- TODO (errors): show the error message here when there is one -->
+      <h2><!-- TODO: the name --></h2>
+      <table class="facts">
+        <tr><th>Product code</th><td><!-- TODO --></td></tr>
+        <tr><th>Stock</th><td><!-- TODO --></td></tr>
+        <tr><th>Delivery fee for one</th><td><!-- TODO --></td></tr>
+      </table>
+      <!-- TODO (conditions): red stock with class="low", and a Out of stock tag -->
+
+      <!-- TODO (forms): a Restock form that posts quantity to /products/<product_code>/restock -->
+      <!-- TODO (forms): a Sell form that posts quantity to /products/<product_code>/sell -->
+    </section>
+  </main>
+</body>
+</html>
