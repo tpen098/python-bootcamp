@@ -725,11 +725,11 @@
     "modules/08-bonus-prompting/notes/leave.py": "1b68a0d2d56145fe6bd2b29b1ad3abc8be3a8cfa2827389e3dea6fec26f4ddc1",
     "modules/08-bonus-prompting/solution.zip": "e52b9e8867b92940d39169059aee5ce59102823bd027d29af434482dcd64c708",
     "slides/bonus-01-python-plus.pdf": "58799b6aa6daefb58e1ec6cd0f3c58ae15724133ead9eef0d526832bf37462dc",
-    "slides/bonus-02-data.pdf": "858a507d47c9fe2c6684b5744b3606fafa6be601287000f6b0b78602179670ce",
+    "slides/bonus-02-data.pdf": "3c1dbffc63bd284e75dc830e6036c30be72ff07840b80a4fd297be3b777a55d3",
     "slides/bonus-03-prompting.pdf": "2bc676691ae335a23c4e51318dcf4369ad749e28dd9e8a8cf51871412ec7ff83",
-    "slides/day-01-introduction.pdf": "142f43d023af80b59e6c5505c0fa98f3dc56c133d859bcbf331f37e3bc4ad70d",
-    "slides/day-02-data-structures.pdf": "2129b23bd27cde535a112c12e8cd513fd945b84d81dba6a41cf728aabaecbc67",
-    "slides/day-03-oop.pdf": "b02bed44ccf9384aa92bcc7fc603cbbcfc44826aff45afbf807a94256534f27f",
-    "slides/day-04-advanced.pdf": "c03f67bf70ce887f5d859153c2c884894e84b1cd45ea6a187a2b78fbfbe5c3de"
+    "slides/day-01-introduction.pdf": "1b2dccbd2b52545096684368393a1c97c9f40088583b2fcdff09b35370c8d0e2",
+    "slides/day-02-data-structures.pdf": "c32ecfa3091318d4a28bae67c8b89151c4ae0968015fc3a4cdb18c92240f7b6e",
+    "slides/day-03-oop.pdf": "add0fd680be98f5f46eb88d228d09bb8730076fbc285106b0e7b950e7af18db5",
+    "slides/day-04-advanced.pdf": "f2bd8a2a198cefe5247ad28ac9ab39ec2d440fc32de4754969331c54df876a6d"
   }
 }
