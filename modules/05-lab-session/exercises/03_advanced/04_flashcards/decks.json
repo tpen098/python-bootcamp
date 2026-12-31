@@ -1,0 +1,37 @@
+{
+    "keywords": {
+        "title": "Python keywords",
+        "cards": [
+            {"front": "def", "back": "Starts a function definition"},
+            {"front": "return", "back": "Sends a value back from a function and ends it"},
+            {"front": "elif", "back": "Checks another condition when the ones before it were False"},
+            {"front": "for", "back": "Repeats a block once for each item in a sequence"},
+            {"front": "while", "back": "Repeats a block as long as a condition is True"},
+            {"front": "break", "back": "Leaves the loop right away"},
+            {"front": "continue", "back": "Skips to the next round of the loop"},
+            {"front": "class", "back": "Starts a blueprint for making objects"}
+        ]
+    },
+    "builtins": {
+        "title": "Built-in functions",
+        "cards": [
+            {"front": "len()", "back": "Returns how many items are in a sequence"},
+            {"front": "range()", "back": "Makes a sequence of numbers, often for a for loop"},
+            {"front": "input()", "back": "Asks the user for text and returns it as a string"},
+            {"front": "int()", "back": "Turns a value into a whole number"},
+            {"front": "sum()", "back": "Adds up the numbers in a sequence"},
+            {"front": "sorted()", "back": "Returns a new list in order"}
+        ]
+    },
+    "errors": {
+        "title": "Common errors",
+        "cards": [
+            {"front": "ValueError", "back": "Right type, wrong value, like int(\"ten\")"},
+            {"front": "TypeError", "back": "An operation on the wrong type, like \"5\" + 5"},
+            {"front": "KeyError", "back": "Asking a dictionary for a key it doesn't have"},
+            {"front": "IndexError", "back": "Asking a list for a position past its end"},
+            {"front": "NameError", "back": "Using a variable that was never created"},
+            {"front": "ZeroDivisionError", "back": "Dividing a number by 0"}
+        ]
+    }
+}

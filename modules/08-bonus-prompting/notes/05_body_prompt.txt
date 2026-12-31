@@ -1,0 +1,8 @@
+Write only the body of cancel_leave() for the class below.
+
+- Pass the attached tests without changing them.
+- Reuse the attributes that are already there.
+- Keep each check on its own line, with a clear error message.
+- Add no other methods and no libraries.
+
+<paste the class, the signature, the docstring, and the tests>

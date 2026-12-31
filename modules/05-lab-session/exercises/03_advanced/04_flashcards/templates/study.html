@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>{{ title }}</h1>
+        <nav><a href="/">All decks</a></nav>
+    </header>
+    <main>
+        {% if study.finished %}
+        <section class="card">
+            <h2>Deck done!</h2>
+            {# TODO: Show "You got 5 out of 6 right." #}
+            <form method="POST" action="/decks/{{ study.deck_id }}/study">
+                <button>Study again</button>
+            </form>
+        </section>
+        {% else %}
+        {# TODO: Show "Card 1 of 6" in <p class="muted"> #}
+        <section class="card flashcard">
+            {# TODO: Show the card's front in <h2>, and its back in <p class="result"> once it's flipped #}
+        </section>
+
+        {% if study.showing_back %}
+        <form class="inline" method="POST" action="/study/mark">
+            <input type="hidden" name="result" value="right">
+            <button>I got it</button>
+        </form>
+        <form class="inline" method="POST" action="/study/mark">
+            <input type="hidden" name="result" value="wrong">
+            <button class="secondary">I missed it</button>
+        </form>
+        {% else %}
+        <form method="POST" action="/study/flip">
+            <button>Show answer</button>
+        </form>
+        {% endif %}
+        {% endif %}
+    </main>
+</body>
+</html>

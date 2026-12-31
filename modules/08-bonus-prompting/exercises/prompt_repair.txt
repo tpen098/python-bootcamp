@@ -1,0 +1,7 @@
+TODO: Rewrite this prompt so the answer fits your project:
+
+    make a discount function
+
+- Name the function, its inputs, and what it returns
+- Say what happens with a negative price or a discount above 100
+- Give one example call and its result

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dollar Conversion</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Dollar Conversion</h1>
+    </header>
+    <main>
+        <section class="card">
+            <form method="POST" action="/convert">
+                <label>Amount in USD
+                    <input type="text" name="amount">
+                </label>
+                <label>Currency
+                    <select name="code">
+                        {# TODO: Add one <option> per currency code in exchange.rates #}
+                        {# TODO: Keep the last code picked selected after converting #}
+                    </select>
+                </label>
+                <button>Convert</button>
+            </form>
+
+            {# TODO: Show result in <p class="result"> and error in <p class="error">, only when given #}
+        </section>
+
+        {# TODO: Show "Rates from <updated> (<source>)" in <p class="muted"> #}
+        <form method="POST" action="/refresh">
+            <button class="secondary">Refresh rates</button>
+        </form>
+    </main>
+</body>
+</html>
