@@ -33,6 +33,4 @@ For after the four days. Each folder has `notes`, `exercises`, and `solution.zip
 
 Install the packages for `07-bonus-data` once: `pip install -r modules/07-bonus-data/requirements.txt`. Run each file from its own folder. The `batched` examples need Python 3.12 or newer.
 
-The original bonus slides are in the [bonus PDF](extras/original-bonus-slides.pdf).
-
 [MIT License](LICENSE)

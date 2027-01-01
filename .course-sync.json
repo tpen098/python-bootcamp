@@ -3,7 +3,7 @@
   "course": "python-bootcamp",
   "files": {
     "CONTENTS.md": "ebc4d47fe04fc13f082759ace460e23390f0d5da0fe923cf88715d3821ddaf83",
-    "README.md": "7eb7f42a35dad8476058fb67b5fa16051694c285c65946f6557c6358cacb6f3d",
+    "README.md": "64969e573d4be49afeea4d18643d81b671bad64d81019aba06eee6fd5891c6ce",
     "extras/original-bonus-slides.pdf": "8f5239ae09849fe24deb786021c158fbf4cd6e2d9f821709b100500e1aa96315",
     "modules/01-introduction/exercises/attempt_limits.py": "58cc90a3f5414519f3f291b54f21fe0bedccfd225a88ad7917e65772ba58a5ef",
     "modules/01-introduction/exercises/bookmarks.py": "05aeaa60a9faf2df63afd115e7155de3b1859b5b86b64d4dfcb455241c7906a9",
@@ -727,9 +727,9 @@
     "slides/bonus-01-python-plus.pdf": "58799b6aa6daefb58e1ec6cd0f3c58ae15724133ead9eef0d526832bf37462dc",
     "slides/bonus-02-data.pdf": "858a507d47c9fe2c6684b5744b3606fafa6be601287000f6b0b78602179670ce",
     "slides/bonus-03-prompting.pdf": "2bc676691ae335a23c4e51318dcf4369ad749e28dd9e8a8cf51871412ec7ff83",
-    "slides/day-01-introduction.pdf": "29eb5f622bc78d88a880348c4f43bab68fa2a71ce22965ce9cc8e5837fe00cbe",
-    "slides/day-02-data-structures.pdf": "f07db2ed6781530cb238fcbd902c17aa8a1a3ce7a820ea3ff35bbfc0f32c0965",
-    "slides/day-03-oop.pdf": "e47d2657d2dbf882112bd3f046eaf4f6e555366f59e80f911174fb03a395e2ba",
-    "slides/day-04-advanced.pdf": "c03f67bf70ce887f5d859153c2c884894e84b1cd45ea6a187a2b78fbfbe5c3de"
+    "slides/day-01-introduction.pdf": "d34c46a361ad70fcee55f6e3b962f9d3a12c6283445c97752d3ff73eee838702",
+    "slides/day-02-data-structures.pdf": "b186eec52e1d417de5548b2a55899a50ed5cdf95f90a4327f58556d3747dcebe",
+    "slides/day-03-oop.pdf": "add0fd680be98f5f46eb88d228d09bb8730076fbc285106b0e7b950e7af18db5",
+    "slides/day-04-advanced.pdf": "d84059ebf464ef971c61528147bd213022e2df10e5ceea8ff22e3efc4c0131f7"
   }
 }
